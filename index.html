@@ -24,6 +24,18 @@
   </head>
   <body data-state="title">
     <div id="root"></div>
+    <!-- FILE_REDIRECT_START -->
+    <script>
+      if (window.location.protocol === "file:") {
+        window.location.replace("./play.html");
+      }
+    </script>
+    <noscript>
+      <div style="font-family: Tahoma, sans-serif; padding: 24px; color: #f4ead6; background: #1c1914; text-align: center;">
+        برای اجرای آفلاین بازی، فایل <strong>play.html</strong> را باز کنید.
+      </div>
+    </noscript>
+    <!-- FILE_REDIRECT_END -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

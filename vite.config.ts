@@ -47,6 +47,7 @@ function standaloneSingleFilePlugin(): Plugin {
       }
 
       if (jsChunks.length > 0) {
+        html = html.replace(/<!--\s*FILE_REDIRECT_START\s*-->[\s\S]*?<!--\s*FILE_REDIRECT_END\s*-->/gi, '');
         html = html.replace(/<script\b[^>]*type=["']module["'][^>]*>[\s\S]*?<\/script>/gi, '');
         html = html.replace(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi, '');
         const mergedJs = jsChunks.join('\n;\n').replace(/<\/script>/gi, '<\\/script>');
@@ -56,6 +57,14 @@ function standaloneSingleFilePlugin(): Plugin {
       htmlAsset.source = html;
       for (const key of toDelete) {
         delete bundle[key];
+      }
+    },
+    closeBundle(error?: Error): void {
+      if (error) return;
+      const builtHtml = path.resolve(__dirname, 'dist/index.html');
+      const rootPlayHtml = path.resolve(__dirname, 'play.html');
+      if (fs.existsSync(builtHtml)) {
+        fs.copyFileSync(builtHtml, rootPlayHtml);
       }
     },
   };
