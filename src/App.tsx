@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GameHud, MAX_ENEMY_MARKERS, type MinimapDomRefs } from "./components/GameHud";
+import { MobileTouchControls } from "./components/MobileTouchControls";
 import { JET_SPECS } from "./game/airCombat";
 import { CAPTURE_ZONES, PLAYABLE_RADIUS } from "./game/terrainMath";
 import { TankEngine } from "./game/TankEngine";
@@ -365,7 +366,7 @@ export default function App() {
   }, []);
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-[#1c1914]">
+    <main className="relative w-screen h-[100dvh] overflow-hidden bg-[#1c1914]">
       {/* Isolated WebGL canvas mount outside React HUD re-renders */}
       <div
         ref={mountRef}
@@ -412,6 +413,24 @@ export default function App() {
         onTriggerRepair={() => engineRef.current?.triggerFieldRepair()}
         onCallArtillery={() => engineRef.current?.callArtilleryStrike()}
         onToggleThermal={() => engineRef.current?.toggleThermal()}
+      />
+      <MobileTouchControls
+        hud={hud}
+        onVirtualKey={(code, pressed) => engineRef.current?.setVirtualKey(code, pressed)}
+        onVirtualFireHeld={(held) => engineRef.current?.setVirtualFireHeld(held)}
+        onTriggerSmoke={() => engineRef.current?.triggerSmokeScreen()}
+        onTriggerRepair={() => engineRef.current?.triggerFieldRepair()}
+        onToggleMg={(held) => engineRef.current?.setMgFiring(held)}
+        onToggleZoom={() => engineRef.current?.cycleGunnerZoom()}
+        onFireGuidedMissile={() => engineRef.current?.fireGuidedMissile()}
+        onDeployFlares={() => engineRef.current?.deployFlares()}
+        onDropBomb={() => engineRef.current?.triggerPrimaryFire()}
+        onFireHeliMissile={() => engineRef.current?.fireHeliMissile()}
+        onFireHeliRocket={() => engineRef.current?.fireHeliRocket()}
+        onSelectInfantryWeapon={(w) => engineRef.current?.selectInfantryWeapon(w)}
+        onThrowGrenade={() => engineRef.current?.throwCommandoGrenade()}
+        onUseMedkit={() => engineRef.current?.useCommandoMedkit()}
+        onToggleAds={() => engineRef.current?.toggleCommandoAds()}
       />
     </main>
   );

@@ -259,14 +259,14 @@ export function GameHud({
     ];
 
     return (
-      <div className="pointer-events-none fixed inset-0 flex flex-col justify-between p-4 md:p-6">
+      <div className="pointer-events-none fixed inset-0 flex flex-col justify-between p-3 sm:p-4 md:p-6">
         {/* Top Row: Brand + Class Switcher + CTAs (RTL Right) & Stat Card (RTL Left) */}
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col items-start gap-3 max-w-md">
-            <div className="flex items-center gap-3.5">
+        <div className="flex items-start justify-between gap-2 sm:gap-4">
+          <div className="flex flex-col items-start gap-2 sm:gap-3 w-full max-w-md">
+            <div className="flex items-center gap-2.5 sm:gap-3.5">
               <svg
                 viewBox="0 0 84 84"
-                className="w-13 h-13 md:w-15 md:h-15 shrink-0"
+                className="w-10 h-10 sm:w-13 sm:h-13 md:w-15 md:h-15 shrink-0"
                 aria-hidden="true"
               >
                 <polygon
@@ -287,10 +287,10 @@ export function GameHud({
                 <rect x="52" y="35.5" width="20" height="3.2" fill="#f4e6c8" />
               </svg>
               <div className="flex flex-col">
-                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#fbf3e2] hud-text-shadow leading-none">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#fbf3e2] hud-text-shadow leading-none">
                   آهنین
                 </h1>
-                <span className="font-tactical text-xs md:text-sm tracking-[0.24em] text-[#e3b459] hud-text-shadow mt-1" dir="ltr">
+                <span className="font-tactical text-[10px] sm:text-xs md:text-sm tracking-[0.2em] text-[#e3b459] hud-text-shadow mt-0.5 sm:mt-1" dir="ltr">
                   IRONCLAD · COMBINED ARMS
                 </span>
               </div>
@@ -470,9 +470,9 @@ export function GameHud({
         </div>
 
         {/* Bottom-Center: 6-Tank Crew Lineup OR Selected Unit Arsenal Overview */}
-        <div className="w-full flex flex-col items-center gap-2">
+        <div className="w-full flex flex-col items-center gap-1.5 sm:gap-2">
           {hud.playerClass === "tank" ? (
-            <div className="pointer-events-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 w-full max-w-[1040px]">
+            <div className="pointer-events-auto grid grid-cols-3 md:grid-cols-6 gap-1.5 sm:gap-2 w-full max-w-[1040px]">
               {TANK_ORDER.map((tid, idx) => {
                 const t = TANK_SPECS[tid];
                 const selected = hud.tankId === tid;
@@ -485,25 +485,25 @@ export function GameHud({
                       e.currentTarget.blur();
                       onSelectTank(tid);
                     }}
-                    className={`cursor-pointer p-2.5 border text-right transition-colors ${
+                    className={`cursor-pointer p-1.5 sm:p-2.5 border text-right transition-colors ${
                       selected
                         ? "hud-plate-strong border-[#e3b459] shadow-[0_0_20px_rgba(227,180,89,0.28)]"
                         : "bg-[#1a1610]/82 border-[#5c4f37]/70 hover:border-[#b59454] text-[#d5c5a2]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1.5" dir="ltr">
-                      <span className="font-tactical text-[10px] text-[#e3b459]">[F{idx + 1}]</span>
-                      <span className="font-tactical text-[10px] px-1.5 py-0.5 bg-[#0f0c08]/75 text-[#d4b882]">
+                    <div className="flex items-center justify-between gap-1" dir="ltr">
+                      <span className="font-tactical text-[9px] sm:text-[10px] text-[#e3b459] whitespace-nowrap">[F{idx + 1}]</span>
+                      <span className="font-tactical text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.5 bg-[#0f0c08]/75 text-[#d4b882] whitespace-nowrap">
                         {t.caliberLabel}
                       </span>
                     </div>
-                    <div className="flex items-baseline justify-between mt-1.5 gap-1">
-                      <span className="font-tactical text-sm font-extrabold text-[#fbf3e2]" dir="ltr">
+                    <div className="flex items-baseline justify-between mt-1 sm:mt-1.5 gap-1">
+                      <span className="font-tactical text-xs sm:text-sm font-extrabold text-[#fbf3e2] whitespace-nowrap" dir="ltr">
                         {t.code}
                       </span>
-                      <span className="text-[10px] font-semibold text-[#e3c992] truncate">{t.classFa}</span>
+                      <span className="text-[9px] sm:text-[10px] font-semibold text-[#e3c992] truncate">{t.classFa}</span>
                     </div>
-                    <div className="mt-2 h-1 bg-[#2e261c] flex overflow-hidden">
+                    <div className="mt-1.5 sm:mt-2 h-1 bg-[#2e261c] flex overflow-hidden">
                       <div className="h-full bg-[#e3b459]" style={{ width: `${t.firepowerRating}%` }} />
                     </div>
                   </button>
@@ -570,7 +570,7 @@ export function GameHud({
             </div>
           )}
 
-          <p className="text-[11px] font-medium text-[#fff4dd]/85 hud-text-shadow tracking-wide" dir="ltr">
+          <p className="hidden md:block text-[11px] font-medium text-[#fff4dd]/85 hud-text-shadow tracking-wide" dir="ltr">
             {hud.playerClass === "helicopter"
               ? "W/S Thrust · A/D Yaw · E/Q Alt · Ctrl Hover · LMB 30mm · Space Hydra · F Hellfire · X Flares · H Switch"
               : hud.playerClass === "jet"
@@ -796,18 +796,18 @@ export function GameHud({
       {hud.mode === "battle" && (
         <div
           data-battle-scoreboard="true"
-          className="pointer-events-none fixed top-3 inset-x-0 flex flex-col items-center gap-1.5"
+          className="pointer-events-none fixed top-[78px] sm:top-2.5 lg:top-3 inset-x-0 flex flex-col items-center gap-1 lg:gap-1.5"
         >
-          <div className="hud-plate-strong px-3.5 py-1.5 flex items-center gap-3 border border-[#e3b459]/45">
+          <div className="hud-plate-strong px-2 py-1 lg:px-3.5 lg:py-1.5 flex items-center gap-2 lg:gap-3 border border-[#e3b459]/45">
             {/* Allied Tickets Bar */}
-            <div className="flex flex-col items-start gap-0.5 min-w-[78px]">
-              <div className="flex items-center justify-between w-full text-[10px]">
+            <div className="flex flex-col items-start gap-0.5 min-w-[66px] lg:min-w-[78px]">
+              <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
                 <span className="font-bold text-[#65e68b]">خودی ({hud.alliesAlive})</span>
                 <span className="font-tactical font-bold text-[#e5ffec] tabular-nums" dir="ltr">
                   {hud.allyTickets}
                 </span>
               </div>
-              <div className="w-full h-1.5 bg-[#192b1f] overflow-hidden">
+              <div className="w-full h-1 lg:h-1.5 bg-[#192b1f] overflow-hidden">
                 <div
                   className="h-full bg-[#45e68b] transition-all duration-300"
                   style={{ width: `${Math.min(100, (hud.allyTickets / 1000) * 100)}%` }}
@@ -816,7 +816,7 @@ export function GameHud({
             </div>
 
             {/* Capture Zones A / B / C (LTR to match minimap West->East layout) */}
-            <div className="flex items-center gap-1.5 px-2.5 border-x border-[#5c4f37]/50" dir="ltr">
+            <div className="flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-2.5 border-x border-[#5c4f37]/50" dir="ltr">
               {hud.captureZones.map((zone) => {
                 const borderColor =
                   zone.owner === "ally"
@@ -828,7 +828,7 @@ export function GameHud({
                   <div
                     key={zone.id}
                     data-zone-badge={zone.id}
-                    className={`relative w-7 h-7 flex items-center justify-center border font-tactical text-xs font-extrabold ${borderColor} ${
+                    className={`relative w-5 h-5 lg:w-7 lg:h-7 flex items-center justify-center border font-tactical text-[10px] lg:text-xs font-extrabold ${borderColor} ${
                       zone.contested ? "animate-pulse" : ""
                     }`}
                   >
@@ -839,14 +839,14 @@ export function GameHud({
             </div>
 
             {/* Enemy Tickets Bar */}
-            <div className="flex flex-col items-end gap-0.5 min-w-[78px]">
-              <div className="flex items-center justify-between w-full text-[10px]">
+            <div className="flex flex-col items-end gap-0.5 min-w-[66px] lg:min-w-[78px]">
+              <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
                 <span className="font-tactical font-bold text-[#ffe2de] tabular-nums" dir="ltr">
                   {hud.enemyTickets}
                 </span>
                 <span className="font-bold text-[#ff5c48]">دشمن ({hud.enemiesAlive})</span>
               </div>
-              <div className="w-full h-1.5 bg-[#2e120e] overflow-hidden flex justify-end">
+              <div className="w-full h-1 lg:h-1.5 bg-[#2e120e] overflow-hidden flex justify-end">
                 <div
                   className="h-full bg-[#ff4b38] transition-all duration-300"
                   style={{ width: `${Math.min(100, (hud.enemyTickets / 1000) * 100)}%` }}
@@ -855,41 +855,41 @@ export function GameHud({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-[10px] font-bold flex-wrap justify-center">
-            <span className="hud-plate px-2.5 py-0.5 text-[#e3b459]">
-              موج {hud.wave} / {hud.maxWaves}
+          <div className="flex items-center gap-1 lg:gap-2 text-[9px] lg:text-[10px] font-bold flex-wrap justify-center">
+            <span className="hud-plate px-1.5 lg:px-2.5 py-0.5 text-[#e3b459]">
+              موج {hud.wave}/{hud.maxWaves}
             </span>
-            <span className="hud-plate px-2 py-0.5 text-[#b5f2c9]">
+            <span className="hidden lg:inline hud-plate px-2 py-0.5 text-[#b5f2c9]">
               پیاده: {hud.infantryAlliesAlive} vs {hud.infantryEnemiesAlive}
             </span>
-            <span className="hud-plate px-2.5 py-0.5 font-tactical text-[#ffe8b3]" dir="ltr">
-              KILLS: {hud.kills}
+            <span className="hud-plate px-1.5 lg:px-2.5 py-0.5 font-tactical text-[#ffe8b3]" dir="ltr">
+              K:{hud.kills}
             </span>
             <span
               data-sp-counter="true"
-              className="hud-plate px-2.5 py-0.5 font-tactical text-[#62f2ff] border-[#62f2ff]/60"
+              className="hud-plate px-1.5 lg:px-2.5 py-0.5 font-tactical text-[#62f2ff] border-[#62f2ff]/60"
               dir="ltr"
             >
-              SP: {hud.scoreSp}
+              SP:{hud.scoreSp}
             </span>
             {hud.comboCount >= 2 && (
               <span
                 data-combo-badge="true"
-                className="hud-plate-strong px-2.5 py-0.5 font-tactical text-[#ffd269] border-[#ffd269] animate-pulse"
+                className="hud-plate-strong px-2 lg:px-2.5 py-0.5 font-tactical text-[#ffd269] border-[#ffd269] animate-pulse"
                 dir="ltr"
               >
-                STREAK ×{hud.comboCount}
+                ×{hud.comboCount}
               </span>
             )}
           </div>
         </div>
       )}
 
-      {/* Live Battle Kill Feed (Top-Left below utility buttons) */}
+      {/* Live Battle Kill Feed (Top-Left below utility buttons, desktop only to avoid mobile/tablet overlap) */}
       {hud.mode === "battle" && hud.killFeed.length > 0 && (
         <div
           data-kill-feed="true"
-          className="pointer-events-none fixed top-16 left-4 flex flex-col gap-1 items-start max-w-[260px]"
+          className="hidden lg:flex pointer-events-none fixed top-16 left-4 flex-col gap-1 items-start max-w-[260px]"
         >
           {hud.killFeed.map((entry) => (
             <div
@@ -932,11 +932,11 @@ export function GameHud({
       {hud.phase === "playing" && hud.missileIncomingWarning && (
         <div
           data-missile-warning="true"
-          className="pointer-events-none fixed top-32 inset-x-0 flex justify-center"
+          className="pointer-events-none fixed top-[188px] sm:top-[116px] lg:top-32 inset-x-0 flex justify-center px-2"
         >
-          <div className="px-4 py-1.5 bg-[#380b08]/92 border-2 border-[#ff3b2f] animate-pulse flex items-center gap-2 text-[#ffe5dc] font-extrabold text-xs">
-            <Zap className="w-4 h-4 text-[#ffd269]" />
-            <span>هشدار! موشک هدایت‌شونده در حال نزدیک شدن ({hud.missileIncomingCount}) — کلید [X] فلیر</span>
+          <div className="px-3 lg:px-4 py-1 lg:py-1.5 bg-[#380b08]/92 border-2 border-[#ff3b2f] animate-pulse flex items-center gap-2 text-[#ffe5dc] font-extrabold text-[10px] lg:text-xs">
+            <Zap className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ffd269]" />
+            <span>هشدار موشک ({hud.missileIncomingCount}) — فلیر بزنید</span>
           </div>
         </div>
       )}
@@ -950,42 +950,42 @@ export function GameHud({
           <>
             <div
               data-aircraft-hud="true"
-              className="pointer-events-none fixed top-20 inset-x-0 flex justify-center"
+              className="pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2"
             >
-              <div className="hud-plate-strong px-4 py-1.5 flex flex-wrap items-center gap-4 border border-[#62f2ff]">
-                <div className="flex items-center gap-1.5 text-[#62f2ff] font-bold text-xs">
-                  <Plane className="w-4 h-4" />
+              <div className="hud-plate-strong px-2 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]">
+                <div className="flex items-center gap-1 text-[#62f2ff] font-bold text-[11px] sm:text-xs">
+                  <Plane className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span dir="ltr">{jSpec.code}</span>
                 </div>
                 <div className="flex items-center gap-1.5" dir="ltr">
-                  <div className="w-16 h-2 bg-[#231d16] border border-[#5c4f37]/70 overflow-hidden">
+                  <div className="w-12 sm:w-16 h-1.5 sm:h-2 bg-[#231d16] border border-[#5c4f37]/70 overflow-hidden">
                     <div className="h-full" style={{ width: `${jHpPct}%`, backgroundColor: jHpColor }} />
                   </div>
-                  <span className="font-tactical text-xs font-bold text-[#fbf3e2]">
+                  <span className="font-tactical text-[10px] sm:text-xs font-bold text-[#fbf3e2]">
                     {hud.aircraftHp}/{hud.aircraftMaxHp}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1 font-tactical text-sm text-[#fbf3e2]" dir="ltr">
+                <div className="flex items-baseline gap-0.5 font-tactical text-xs sm:text-sm text-[#fbf3e2]" dir="ltr">
                   <span className="font-bold">{hud.aircraftSpeedKmh}</span>
-                  <span className="text-[10px] text-[#cbb992]">KM/H</span>
+                  <span className="text-[9px] sm:text-[10px] text-[#cbb992]">KM/H</span>
                 </div>
-                <div className="flex items-baseline gap-1 font-tactical text-sm text-[#fbf3e2]" dir="ltr">
+                <div className="hidden sm:flex items-baseline gap-1 font-tactical text-sm text-[#fbf3e2]" dir="ltr">
                   <span className="font-bold">{hud.aircraftAltM}</span>
                   <span className="text-[10px] text-[#cbb992]">M</span>
                 </div>
-                <div className="flex items-baseline gap-1 font-tactical text-sm text-[#ffd269]" dir="ltr">
+                <div className="flex items-baseline gap-0.5 font-tactical text-xs sm:text-sm text-[#ffd269]" dir="ltr">
                   <span className="font-bold">{hud.aircraftMissilesLeft}</span>
-                  <span className="text-[10px] text-[#cbb992]">AAM</span>
+                  <span className="text-[9px] sm:text-[10px] text-[#cbb992]">AAM</span>
                 </div>
-                <div className="flex items-baseline gap-1 font-tactical text-sm text-[#65e68b]" dir="ltr">
+                <div className="flex items-baseline gap-0.5 font-tactical text-xs sm:text-sm text-[#65e68b]" dir="ltr">
                   <span className="font-bold">{hud.aircraftFlaresLeft}</span>
-                  <span className="text-[10px] text-[#cbb992]">FLARE</span>
+                  <span className="text-[9px] sm:text-[10px] text-[#cbb992]">FLR</span>
                 </div>
-                <div className="flex items-baseline gap-1 font-tactical text-sm text-[#ff9f5a]" dir="ltr">
+                <div className="hidden sm:flex items-baseline gap-1 font-tactical text-sm text-[#ff9f5a]" dir="ltr">
                   <span className="font-bold">{hud.aircraftBombsLeft}</span>
                   <span className="text-[10px] text-[#cbb992]">BOMB</span>
                 </div>
-                <span className="font-tactical text-[10px] text-[#ff7362]" dir="ltr">
+                <span className="hidden md:inline font-tactical text-[10px] text-[#ff7362]" dir="ltr">
                   JETS:{hud.enemyJetsAlive} SAM:{hud.enemySamsAlive}
                 </span>
                 {hud.aircraftAirbrake && (
@@ -1051,9 +1051,9 @@ export function GameHud({
       {hud.aircraftMode === "heli_pilot" && (
         <div
           data-heli-hud="true"
-          className="pointer-events-none fixed top-20 inset-x-0 flex justify-center"
+          className="pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2"
         >
-          <div className="hud-plate-strong px-4 py-1.5 flex items-center gap-4 border border-[#62f2ff]">
+          <div className="hud-plate-strong px-2.5 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]">
             <div className="flex items-center gap-1.5 text-[#62f2ff] font-bold text-xs">
               <Navigation className="w-4 h-4" />
               <span>H-52 تندر</span>
@@ -1093,11 +1093,11 @@ export function GameHud({
           key={hud.hitBanner.id}
           className={`pointer-events-none fixed ${
             hud.aircraftMode === "pilot" || hud.aircraftMode === "heli_pilot"
-              ? "top-32"
+              ? "top-[188px] sm:top-[116px] lg:top-32"
               : hud.mode === "battle"
-                ? "top-24"
-                : "top-16"
-          } inset-x-0 flex justify-center`}
+                ? "top-[146px] sm:top-[78px] lg:top-24"
+                : "top-[78px] sm:top-[68px] lg:top-16"
+          } inset-x-0 flex justify-center px-2`}
         >
           <div
             data-hit-banner={hud.hitBanner.kind}
@@ -1208,80 +1208,96 @@ export function GameHud({
         </svg>
       </div>
 
-      {/* Top-Right (RTL Start): Minimal Tactical Readouts */}
-      <div className="fixed top-4 right-4 flex items-stretch gap-2">
-        <div className="hud-plate px-3 py-2 flex flex-col justify-between min-w-[82px]">
-          <span className="text-[10px] tracking-widest text-[#e3b459] font-semibold">
-            {hud.aircraftMode === "heli_pilot"
-              ? "بالگرد تهاجمی"
-              : hud.aircraftMode === "pilot"
-                ? JET_SPECS[hud.jetId].classFa
-                : hud.playerClass === "infantry"
-                  ? "کماندو ضدزره"
-                  : activeTank.classFa}
+      {/* Top-Right (RTL Start): Minimal Tactical Readouts + Mobile/Tablet HP */}
+      <div className="fixed top-2.5 right-2.5 lg:top-4 lg:right-4 flex flex-col items-end gap-1 lg:gap-1.5">
+        <div className="flex items-stretch gap-1 lg:gap-2">
+          <div className="hud-plate px-2 py-1 lg:px-3 lg:py-2 flex flex-col justify-between min-w-[68px] lg:min-w-[82px]">
+            <span className="text-[8px] lg:text-[10px] tracking-widest text-[#e3b459] font-semibold truncate max-w-[96px] lg:max-w-none">
+              {hud.aircraftMode === "heli_pilot"
+                ? "بالگرد تهاجمی"
+                : hud.aircraftMode === "pilot"
+                  ? JET_SPECS[hud.jetId].classFa
+                  : hud.playerClass === "infantry"
+                    ? "کماندو ضدزره"
+                    : activeTank.classFa}
+            </span>
+            <div className="flex items-baseline gap-1" dir="ltr">
+              <span className="font-tactical text-sm lg:text-lg font-bold leading-none text-[#fbf3e2]">
+                {hud.aircraftMode === "heli_pilot"
+                  ? "H-52"
+                  : hud.aircraftMode === "pilot"
+                    ? JET_SPECS[hud.jetId].code
+                    : hud.playerClass === "infantry"
+                      ? "SOF"
+                      : activeTank.code}
+              </span>
+              <span className="font-tactical text-[8px] lg:text-[10px] text-[#c7b38a]">
+                {hud.aircraftMode === "heli_pilot"
+                  ? "30mm+ATGM"
+                  : hud.aircraftMode === "pilot"
+                    ? JET_SPECS[hud.jetId].armLabel.split(" · ")[0]
+                    : hud.playerClass === "infantry"
+                      ? hud.infantryWeapon === "rpg"
+                        ? "RPG-84"
+                        : "5.56mm"
+                      : activeTank.caliberLabel}
+              </span>
+            </div>
+          </div>
+
+          <div className="hud-plate px-2 py-1 lg:px-3 lg:py-2 flex flex-col justify-between min-w-[48px] lg:min-w-[70px]">
+            <span className="text-[8px] lg:text-[10px] tracking-widest text-[#d4b882] font-semibold">سرعت</span>
+            <div className="flex items-baseline gap-1" dir="ltr">
+              <span className="font-tactical text-base lg:text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums">
+                {hud.speedKmh}
+              </span>
+              <span className="hidden lg:inline font-tactical text-[10px] text-[#c7b38a]">KM/H</span>
+            </div>
+          </div>
+
+          <div className="hidden lg:flex hud-plate px-3 py-2 flex-col justify-between min-w-[68px]">
+            <span className="text-[10px] tracking-widest text-[#d4b882] font-semibold">برد</span>
+            <div className="flex items-baseline gap-1" dir="ltr">
+              <span className="font-tactical text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums">
+                {hud.rangeMeters}
+              </span>
+              <span className="font-tactical text-[10px] text-[#c7b38a]">M</span>
+            </div>
+          </div>
+
+          <div className="hidden lg:flex hud-plate px-3 py-2 flex-col justify-between min-w-[70px]">
+            <span className="text-[10px] tracking-widest text-[#d4b882] font-semibold">شلیک / هدف</span>
+            <div className="flex items-baseline gap-1 font-tactical text-2xl font-bold leading-none tabular-nums" dir="ltr">
+              <span className="text-[#fbf3e2]">{hud.shotsFired}</span>
+              <span className="text-sm text-[#e3b459]">/ {hud.hitsCount}</span>
+            </div>
+          </div>
+
+          {hud.inShellCam && (
+            <div className="hud-plate px-2.5 py-1.5 flex items-center gap-1.5 border-[#e3b459]">
+              <Crosshair className="w-3.5 h-3.5 text-[#f2c15f]" />
+              <span className="text-[11px] font-bold text-[#f2c15f]">دوربین گلوله</span>
+            </div>
+          )}
+        </div>
+
+        {/* Compact Mobile/Tablet HP Bar (shown when bottom-left desktop armor panel is hidden) */}
+        <div className="flex lg:hidden hud-plate px-2 py-0.5 items-center gap-1.5 min-w-[122px]">
+          <span className="text-[9px] text-[#d4b882] font-bold">زره</span>
+          <div className="h-1.5 flex-1 bg-[#241f18] overflow-hidden border border-[#5c4f37]/50">
+            <div
+              className="h-full transition-all duration-150"
+              style={{ width: `${hpRatio * 100}%`, backgroundColor: hpColor }}
+            />
+          </div>
+          <span className="font-tactical text-[10px] font-bold tabular-nums text-[#fbf3e2]" dir="ltr">
+            {hud.activeHp}
           </span>
-          <div className="flex items-baseline gap-1" dir="ltr">
-            <span className="font-tactical text-lg font-bold leading-none text-[#fbf3e2]">
-              {hud.aircraftMode === "heli_pilot"
-                ? "H-52"
-                : hud.aircraftMode === "pilot"
-                  ? JET_SPECS[hud.jetId].code
-                  : hud.playerClass === "infantry"
-                    ? "SOF"
-                    : activeTank.code}
-            </span>
-            <span className="font-tactical text-[10px] text-[#c7b38a]">
-              {hud.aircraftMode === "heli_pilot"
-                ? "30mm+ATGM"
-                : hud.aircraftMode === "pilot"
-                  ? JET_SPECS[hud.jetId].armLabel.split(" · ")[0]
-                  : hud.playerClass === "infantry"
-                    ? hud.infantryWeapon === "rpg"
-                      ? "RPG-84"
-                      : "5.56mm"
-                    : activeTank.caliberLabel}
-            </span>
-          </div>
         </div>
-
-        <div className="hud-plate px-3 py-2 flex flex-col justify-between min-w-[70px]">
-          <span className="text-[10px] tracking-widest text-[#d4b882] font-semibold">سرعت</span>
-          <div className="flex items-baseline gap-1" dir="ltr">
-            <span className="font-tactical text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums">
-              {hud.speedKmh}
-            </span>
-            <span className="font-tactical text-[10px] text-[#c7b38a]">KM/H</span>
-          </div>
-        </div>
-
-        <div className="hud-plate px-3 py-2 flex flex-col justify-between min-w-[68px]">
-          <span className="text-[10px] tracking-widest text-[#d4b882] font-semibold">برد</span>
-          <div className="flex items-baseline gap-1" dir="ltr">
-            <span className="font-tactical text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums">
-              {hud.rangeMeters}
-            </span>
-            <span className="font-tactical text-[10px] text-[#c7b38a]">M</span>
-          </div>
-        </div>
-
-        <div className="hud-plate px-3 py-2 flex flex-col justify-between min-w-[70px]">
-          <span className="text-[10px] tracking-widest text-[#d4b882] font-semibold">شلیک / هدف</span>
-          <div className="flex items-baseline gap-1 font-tactical text-2xl font-bold leading-none tabular-nums" dir="ltr">
-            <span className="text-[#fbf3e2]">{hud.shotsFired}</span>
-            <span className="text-sm text-[#e3b459]">/ {hud.hitsCount}</span>
-          </div>
-        </div>
-
-        {hud.inShellCam && (
-          <div className="hud-plate px-3 py-2 flex items-center gap-2 border-[#e3b459]">
-            <Crosshair className="w-4 h-4 text-[#f2c15f]" />
-            <span className="text-xs font-bold text-[#f2c15f]">دوربین گلوله</span>
-          </div>
-        )}
       </div>
 
       {/* Top-Left (RTL End): Compact Utility Icon Buttons + Instant Mid-Match Class Switcher */}
-      <div className="fixed top-4 left-4 flex items-center gap-2 pointer-events-auto">
+      <div className="fixed top-2.5 left-2.5 lg:top-4 lg:left-4 flex items-center gap-1 lg:gap-2 pointer-events-auto">
         <button
           type="button"
           tabIndex={-1}
@@ -1291,10 +1307,11 @@ export function GameHud({
             e.currentTarget.blur();
             onToggleClassSwitcher();
           }}
-          className="hud-plate px-3 h-10 flex items-center gap-1.5 text-xs font-bold text-[#e3b459] hover:border-[#e3b459] cursor-pointer"
+          className="hud-plate px-2 lg:px-3 h-9 lg:h-10 flex items-center gap-1 text-[11px] lg:text-xs font-bold text-[#e3b459] hover:border-[#e3b459] cursor-pointer whitespace-nowrap"
         >
-          <Shield className="w-4 h-4" />
-          <span>تغییر نیرو [H]</span>
+          <Shield className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+          <span className="hidden lg:inline">تغییر نیرو [H]</span>
+          <span className="lg:hidden">نیرو</span>
         </button>
 
         <button
@@ -1305,7 +1322,7 @@ export function GameHud({
             e.currentTarget.blur();
             onToggleMute();
           }}
-          className="hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
+          className="hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
         >
           {hud.muted ? <VolumeX className="w-4 h-4 text-[#e07b5a]" /> : <Volume2 className="w-4 h-4 text-[#e3b459]" />}
         </button>
@@ -1318,7 +1335,7 @@ export function GameHud({
             e.currentTarget.blur();
             onReset();
           }}
-          className="hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
+          className="hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
@@ -1331,7 +1348,7 @@ export function GameHud({
             e.currentTarget.blur();
             onTogglePause();
           }}
-          className="hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
+          className="hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer"
         >
           <Pause className="w-4 h-4" />
         </button>
@@ -1424,8 +1441,8 @@ export function GameHud({
         </div>
       )}
 
-      {/* War Thunder Bottom-Left Hull & Turret Orientation Compass + Active Tank HP Bar */}
-      <div className="hidden md:flex fixed bottom-3 left-3 flex-col gap-1.5 items-stretch">
+      {/* War Thunder Bottom-Left Hull & Turret Orientation Compass + Active Tank HP Bar (desktop only, joystick owns this corner on mobile/tablet) */}
+      <div className="hidden lg:flex fixed bottom-3 left-3 flex-col gap-1.5 items-stretch">
         <div
           data-active-hp="true"
           className="hud-plate px-2.5 py-1.5 flex flex-col gap-1 min-w-[104px]"
@@ -1488,7 +1505,7 @@ export function GameHud({
       {/* War Thunder Bottom-Right Tactical SVG Minimap (Zero-GC DOM refs!) */}
       <div
         data-tactical-minimap="true"
-        className="hidden md:flex fixed bottom-3 right-3 hud-plate-strong p-1.5 flex-col gap-1 border border-[#e3b459]/45"
+        className="hidden lg:flex fixed bottom-3 right-3 hud-plate-strong p-1.5 flex-col gap-1 border border-[#e3b459]/45"
       >
         <svg viewBox="0 0 160 160" className="w-[146px] h-[146px] bg-[#262018]" aria-label="نقشه تاکتیکی">
           {/* Playable canyon basin */}
@@ -1666,9 +1683,9 @@ export function GameHud({
         </div>
       </div>
 
-      {/* Collapsible Unified Bottom Control Dock */}
+      {/* Collapsible Unified Bottom Control Dock (Desktop only; touch devices use MobileTouchControls) */}
       <div
-        className="fixed bottom-3 inset-x-0 flex flex-col items-center pointer-events-none dock-panel px-3"
+        className="hidden lg:flex fixed bottom-3 inset-x-0 flex-col items-center pointer-events-none dock-panel px-3"
         style={{
           transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 30px))",
         }}

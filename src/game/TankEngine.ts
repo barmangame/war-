@@ -164,6 +164,17 @@ function detectSoftwareGl(): boolean {
   }
 }
 
+function detectMobileDevice(): boolean {
+  try {
+    if (typeof window === "undefined") return false;
+    const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+    const ua = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+    return coarse || ua;
+  } catch {
+    return false;
+  }
+}
+
 const MAX_ENEMY_MARKERS = 18;
 
 interface FallingBomb {
@@ -239,6 +250,7 @@ export class TankEngine {
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
   private isSoftwareGl: boolean;
+  private isMobileDevice: boolean;
   private audio = new TankAudioEngine();
   private textures: ReturnType<typeof createProceduralTextures>;
   private world: ReturnType<typeof buildWorldMap>;
@@ -543,23 +555,27 @@ export class TankEngine {
     this.container = container;
     this.callbacks = callbacks;
     this.isSoftwareGl = detectSoftwareGl();
+    this.isMobileDevice = detectMobileDevice();
 
-    // Renderer configured for studio PBR + software-WebGL safety
+    // Renderer configured for studio PBR + mobile/software-WebGL performance
     this.renderer = new THREE.WebGLRenderer({
-      antialias: !this.isSoftwareGl,
+      antialias: !this.isSoftwareGl && !this.isMobileDevice,
       powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.68;
-    this.targetMaxDpr = this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    const rawDpr = window.devicePixelRatio || 1;
+    const maxDprCap = this.isMobileDevice ? (Math.min(window.innerWidth, window.innerHeight) < 600 ? 1.0 : 1.25) : 1.5;
+    this.targetMaxDpr = this.isSoftwareGl ? 1 : Math.min(rawDpr, maxDprCap);
     this.currentDpr = this.targetMaxDpr;
     this.renderer.setPixelRatio(this.currentDpr);
-    this.renderer.shadowMap.enabled = !this.isSoftwareGl;
+    this.renderer.shadowMap.enabled = !this.isSoftwareGl && !this.isMobileDevice;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.domElement.style.width = "100%";
     this.renderer.domElement.style.height = "100%";
     this.renderer.domElement.style.display = "block";
+    this.renderer.domElement.style.touchAction = "none";
     container.appendChild(this.renderer.domElement);
 
     const w = Math.max(1, container.clientWidth);
@@ -582,9 +598,9 @@ export class TankEngine {
 
     this.sunLight = new THREE.DirectionalLight(0xffb86c, 2.55);
     this.sunLight.position.set(-42, 26, 24);
-    this.sunLight.castShadow = !this.isSoftwareGl;
-    this.sunLight.shadow.mapSize.width = 1024;
-    this.sunLight.shadow.mapSize.height = 1024;
+    this.sunLight.castShadow = !this.isSoftwareGl && !this.isMobileDevice;
+    this.sunLight.shadow.mapSize.width = this.isMobileDevice ? 512 : 1024;
+    this.sunLight.shadow.mapSize.height = this.isMobileDevice ? 512 : 1024;
     const d = 48;
     this.sunLight.shadow.camera.left = -d;
     this.sunLight.shadow.camera.right = d;
@@ -2769,17 +2785,77 @@ export class TankEngine {
     this.isDraggingOrbit = false;
   };
 
+  public setVirtualKey(code: string, pressed: boolean): void {
+    if (pressed) {
+      this.audio.unlock();
+      this.keysHeld.add(code);
+    } else {
+      this.keysHeld.delete(code);
+    }
+  }
+
+  public setVirtualFireHeld(held: boolean): void {
+    if (held) {
+      this.audio.unlock();
+      this.pointerDown = true;
+      if (this.phase === "playing") this.triggerPrimaryFire();
+    } else {
+      this.pointerDown = false;
+    }
+  }
+
+  public triggerPrimaryFire(): void {
+    if (this.phase !== "playing") return;
+    this.audio.unlock();
+    if (this.aircraftMode === "heli_pilot") {
+      if (this.helicopterState && this.helicopterState.gunCooldown <= 0) {
+        this.fireHeliChinGun();
+      }
+    } else if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
+      this.fireCommandoWeapon();
+    } else if (this.aircraftMode === "pilot") {
+      this.triggerFire();
+    } else {
+      this.triggerFire();
+    }
+  }
+
+  public toggleCommandoAds(): void {
+    if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
+      this.commandoAds = !this.commandoAds;
+      this.emitHud();
+    }
+  }
+
   private onPointerMove = (e: PointerEvent) => {
-    const rect = this.renderer.domElement.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    this.pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    const viewW = Math.max(1, this.viewWidth);
+    const viewH = Math.max(1, this.viewHeight);
+    if (e.pointerType !== "touch") {
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      this.pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
 
     if (this.isDraggingOrbit) {
       const dx = e.clientX - this.lastDragX;
       const dy = e.clientY - this.lastDragY;
       this.lastDragX = e.clientX;
       this.lastDragY = e.clientY;
+      if (e.pointerType === "touch") {
+        // Touch drag smoothly aims/steers the turret, reticle, commando, or aircraft
+        if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
+          this.commandoAimYaw = wrapAngle(this.commandoAimYaw - dx * 0.008);
+          this.commandoAimPitch = THREE.MathUtils.clamp(this.commandoAimPitch - dy * 0.0055, -0.55, 0.62);
+        } else if (this.cameraMode === "orbit" && this.aircraftMode === "none") {
+          this.orbitYaw -= dx * 0.008;
+          this.orbitPitch = THREE.MathUtils.clamp(this.orbitPitch + dy * 0.007, 0.06, 0.85);
+        } else {
+          this.pointerNdc.x = THREE.MathUtils.clamp(this.pointerNdc.x + (dx / viewW) * 2.2, -0.92, 0.92);
+          this.pointerNdc.y = THREE.MathUtils.clamp(this.pointerNdc.y - (dy / viewH) * 2.2, -0.78, 0.78);
+        }
+        return;
+      }
       if (this.cameraMode === "orbit") {
         this.orbitYaw -= dx * 0.007;
         this.orbitPitch = THREE.MathUtils.clamp(this.orbitPitch + dy * 0.006, 0.06, 0.85);
@@ -2797,6 +2873,14 @@ export class TankEngine {
     if (e.target !== this.renderer.domElement) return;
     this.audio.unlock();
     if (this.phase !== "playing") return;
+
+    // On phones/tablets, dragging on the canvas aims smoothly without accidental firing
+    if (e.pointerType === "touch") {
+      this.isDraggingOrbit = true;
+      this.lastDragX = e.clientX;
+      this.lastDragY = e.clientY;
+      return;
+    }
 
     if (e.button === 2 || (this.cameraMode === "orbit" && this.aircraftMode === "none" && this.selectedClass === "tank")) {
       this.isDraggingOrbit = true;
@@ -2831,10 +2915,12 @@ export class TankEngine {
     }
   };
 
-  private onPointerUp = () => {
-    this.pointerDown = false;
+  private onPointerUp = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") {
+      this.pointerDown = false;
+    }
     this.isDraggingOrbit = false;
-    if (this.commandoAds && this.selectedClass === "infantry") {
+    if (this.commandoAds && this.selectedClass === "infantry" && e.pointerType !== "touch") {
       this.commandoAds = false;
       this.emitHud();
     }
@@ -3086,6 +3172,9 @@ export class TankEngine {
         camElev = 4.65;
       }
 
+      if (this.camera.aspect < 1.0) {
+        dist *= Math.min(1.8, 1.0 / Math.max(0.55, this.camera.aspect));
+      }
       const cx = focusX + Math.sin(angle) * dist;
       const cz = focusZ + Math.cos(angle) * dist;
       const baseFocusH = driveSurfaceHeightAt(focusX, focusZ);
@@ -5865,11 +5954,12 @@ export class TankEngine {
       this.dprCheckTimer += rawDt;
       if (this.dprCheckTimer >= 2.0) {
         this.dprCheckTimer = 0;
-        if (this.avgFrameMs > 26 && this.currentDpr > 1.0) {
-          this.currentDpr = Math.max(1.0, this.currentDpr - 0.25);
+        const minDpr = this.isMobileDevice ? 0.75 : 1.0;
+        if (this.avgFrameMs > 26 && this.currentDpr > minDpr) {
+          this.currentDpr = Math.max(minDpr, Number((this.currentDpr - 0.15).toFixed(2)));
           this.renderer.setPixelRatio(this.currentDpr);
         } else if (this.avgFrameMs < 17.5 && this.currentDpr < this.targetMaxDpr) {
-          this.currentDpr = Math.min(this.targetMaxDpr, this.currentDpr + 0.25);
+          this.currentDpr = Math.min(this.targetMaxDpr, Number((this.currentDpr + 0.15).toFixed(2)));
           this.renderer.setPixelRatio(this.currentDpr);
         }
       }
