@@ -22,27 +22,65 @@
       rel="stylesheet"
     />
   </head>
-  <body data-state="title" style="margin:0;background:#1c1914;color:#f4ead6;">
+  <body data-state="title" style="margin:0;background:#1c1914;color:#f4ead6;font-family:Vazirmatn,Tahoma,sans-serif;">
     <div id="root"></div>
     <!-- FILE_REDIRECT_START -->
     <script>
       (function () {
-        var goStandalone = function () {
-          if (!/\/play\.html$/i.test(window.location.pathname)) {
-            window.location.replace("./play.html" + window.location.search + window.location.hash);
-          }
+        var isAlreadyStandalone = /\/play\.html$/i.test(window.location.pathname) || /\/dist\/index\.html$/i.test(window.location.pathname);
+        if (isAlreadyStandalone) return;
+
+        var showMissingNotice = function () {
+          var root = document.getElementById("root");
+          if (!root || root.children.length > 0) return;
+          root.innerHTML =
+            '<div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#1c1914;color:#f4ead6;">' +
+              '<div style="max-width:520px;width:100%;background:#14110c;border:1px solid #e3b459;padding:28px;border-radius:6px;line-height:1.9;text-align:right;box-shadow:0 16px 40px rgba(0,0,0,0.5);">' +
+                '<h1 style="margin:0 0 12px;font-size:20px;color:#e3b459;">فایل اجرایی بازی پیدا نشد</h1>' +
+                '<p style="margin:0 0 12px;font-size:14px;color:#e8dcc2;">روی گیت‌هاب فقط فایل <strong>index.html</strong> آپلود شده است. برای اجرای کامل بازی، یکی از این دو کار را انجام دهید:</p>' +
+                '<ol style="margin:0;padding-right:20px;font-size:14px;color:#fbf3e2;">' +
+                  '<li>فایل <strong>play.html</strong> را هم در کنار <strong>index.html</strong> روی گیت‌هاب آپلود کنید.</li>' +
+                  '<li>یا در تنظیمات ریپو ← <strong>Pages</strong> گزینه <strong>Source</strong> را روی <strong>GitHub Actions</strong> بگذارید تا بازی خودکار ساخته و منتشر شود.</li>' +
+                '</ol>' +
+              '</div>' +
+            '</div>';
         };
-        window.__IRONCLAD_FALLBACK__ = goStandalone;
-        var p = window.location.protocol;
-        var h = window.location.hostname;
-        if (p === "file:" || /\.github\.io$/i.test(h)) {
-          goStandalone();
+
+        var checkAndRedirect = function () {
+          if (window.location.protocol === "file:") {
+            window.location.replace("./play.html" + window.location.search + window.location.hash);
+            return;
+          }
+          var suffix = window.location.search + window.location.hash;
+          fetch("./play.html", { method: "HEAD", cache: "no-store" })
+            .then(function (r) {
+              if (r.ok) {
+                window.location.replace("./play.html" + suffix);
+                return null;
+              }
+              return fetch("./dist/index.html", { method: "HEAD", cache: "no-store" });
+            })
+            .then(function (r2) {
+              if (r2 && r2.ok) {
+                window.location.replace("./dist/index.html" + suffix);
+                return;
+              }
+              if (r2 !== null) showMissingNotice();
+            })
+            .catch(function () {
+              showMissingNotice();
+            });
+        };
+
+        window.__IRONCLAD_FALLBACK__ = checkAndRedirect;
+        if (window.location.protocol === "file:" || /\.github\.io$/i.test(window.location.hostname)) {
+          checkAndRedirect();
         }
       })();
     </script>
     <noscript>
-      <div style="font-family: Tahoma, sans-serif; padding: 24px; color: #f4ead6; background: #1c1914; text-align: center;">
-        برای اجرای بازی، فایل <a href="./play.html" style="color: #e3b459;">play.html</a> را باز کنید.
+      <div style="font-family:Tahoma,sans-serif;padding:24px;color:#f4ead6;background:#1c1914;text-align:center;">
+        برای اجرای بازی، فایل <a href="./play.html" style="color:#e3b459;">play.html</a> را باز کنید.
       </div>
     </noscript>
     <!-- FILE_REDIRECT_END -->
