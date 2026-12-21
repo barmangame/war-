@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CircularAbilityBar } from "./components/CircularAbilityBar";
 import { GameHud, MAX_ENEMY_MARKERS, type MinimapDomRefs } from "./components/GameHud";
 import { MobileTouchControls } from "./components/MobileTouchControls";
 import { JET_SPECS } from "./game/airCombat";
@@ -40,6 +41,13 @@ const INITIAL_HUD: HudSnapshot = {
   scoreSp: 120,
   allyTickets: 1000,
   enemyTickets: 1000,
+  tdmAllyKills: 0,
+  tdmEnemyKills: 0,
+  tdmTargetKills: 25,
+  z30MissilesLeft: 6,
+  z30MaxMissiles: 6,
+  z30MissileCd: 0,
+  z30ReloadTimer: 0,
   captureZones: CAPTURE_ZONES.map((z) => ({
     id: z.id,
     labelFa: z.labelFa,
@@ -414,6 +422,27 @@ export default function App() {
         onCallArtillery={() => engineRef.current?.callArtilleryStrike()}
         onToggleThermal={() => engineRef.current?.toggleThermal()}
       />
+      <CircularAbilityBar
+        hud={hud}
+        onMgHold={(held) => engineRef.current?.setMgFiring(held)}
+        onTriggerSmoke={() => engineRef.current?.triggerSmokeScreen()}
+        onTriggerRepair={() => engineRef.current?.triggerFieldRepair()}
+        onCallArtillery={() => engineRef.current?.callArtilleryStrike()}
+        onCallAirStrike={() => engineRef.current?.callAiAirstrike()}
+        onToggleZoom={() => engineRef.current?.cycleGunnerZoom()}
+        onToggleShellCam={() => engineRef.current?.toggleShellCam()}
+        onToggleSlowMo={() => engineRef.current?.toggleSlowMo()}
+        onToggleThermal={() => engineRef.current?.toggleThermal()}
+        onFireGuidedMissile={() => engineRef.current?.fireGuidedMissile()}
+        onFireZ30Sam={() => engineRef.current?.fireZ30SamMissile()}
+        onDeployFlares={() => engineRef.current?.deployFlares()}
+        onDropBomb={() => engineRef.current?.triggerPrimaryFire()}
+        onFireHeliMissile={() => engineRef.current?.fireHeliMissile()}
+        onFireHeliRocket={() => engineRef.current?.fireHeliRocket()}
+        onSelectInfantryWeapon={(w) => engineRef.current?.selectInfantryWeapon(w)}
+        onThrowGrenade={() => engineRef.current?.throwCommandoGrenade()}
+        onUseMedkit={() => engineRef.current?.useCommandoMedkit()}
+      />
       <MobileTouchControls
         hud={hud}
         onVirtualKey={(code, pressed) => engineRef.current?.setVirtualKey(code, pressed)}
@@ -423,6 +452,7 @@ export default function App() {
         onToggleMg={(held) => engineRef.current?.setMgFiring(held)}
         onToggleZoom={() => engineRef.current?.cycleGunnerZoom()}
         onFireGuidedMissile={() => engineRef.current?.fireGuidedMissile()}
+        onFireZ30Sam={() => engineRef.current?.fireZ30SamMissile()}
         onDeployFlares={() => engineRef.current?.deployFlares()}
         onDropBomb={() => engineRef.current?.triggerPrimaryFire()}
         onFireHeliMissile={() => engineRef.current?.fireHeliMissile()}

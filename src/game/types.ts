@@ -2,7 +2,7 @@ export type GamePhase = "title" | "playing" | "paused" | "victory" | "defeat";
 
 export type GameMode = "range" | "battle";
 
-export type BattleSubMode = "combined" | "ground" | "air";
+export type BattleSubMode = "combined" | "ground" | "air" | "tdm";
 
 export type PlayableClass = "tank" | "infantry" | "helicopter" | "jet";
 
@@ -465,6 +465,13 @@ export interface HudSnapshot {
   scoreSp: number; // War Thunder Spawn Points earned for aircraft & artillery!
   allyTickets: number; // 0..1000
   enemyTickets: number; // 0..1000
+  tdmAllyKills: number;
+  tdmEnemyKills: number;
+  tdmTargetKills: number;
+  z30MissilesLeft: number;
+  z30MaxMissiles: number;
+  z30MissileCd: number;
+  z30ReloadTimer: number;
   captureZones: CaptureZoneSnapshot[];
   samSites: SamSiteSnapshot[];
   aircraftMode: AircraftMode;

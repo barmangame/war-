@@ -71,6 +71,15 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
       --tw-duration: initial;
       --tw-scale-x: 1;
       --tw-scale-y: 1;
@@ -114,6 +123,7 @@
     --radius-sm: .25rem;
     --radius-md: .375rem;
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+    --blur-sm: 8px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
@@ -428,8 +438,16 @@
     inset-inline: 0;
   }
 
+  .-top-1 {
+    top: calc(var(--spacing) * -1);
+  }
+
   .top-0 {
     top: 0;
+  }
+
+  .top-2 {
+    top: calc(var(--spacing) * 2);
   }
 
   .top-2\.5 {
@@ -464,6 +482,34 @@
     top: 74px;
   }
 
+  .top-\[78px\] {
+    top: 78px;
+  }
+
+  .top-\[144px\] {
+    top: 144px;
+  }
+
+  .top-\[146px\] {
+    top: 146px;
+  }
+
+  .top-\[148px\] {
+    top: 148px;
+  }
+
+  .top-\[188px\] {
+    top: 188px;
+  }
+
+  .-right-1 {
+    right: calc(var(--spacing) * -1);
+  }
+
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+
   .right-2\.5 {
     right: calc(var(--spacing) * 2.5);
   }
@@ -474,6 +520,10 @@
 
   .right-4 {
     right: calc(var(--spacing) * 4);
+  }
+
+  .-bottom-1\.5 {
+    bottom: calc(var(--spacing) * -1.5);
   }
 
   .bottom-0 {
@@ -488,6 +538,10 @@
     bottom: 36%;
   }
 
+  .bottom-\[76px\] {
+    bottom: 76px;
+  }
+
   .left-0 {
     left: 0;
   }
@@ -500,6 +554,10 @@
     left: 50%;
   }
 
+  .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
+
   .left-2\.5 {
     left: calc(var(--spacing) * 2.5);
   }
@@ -510,6 +568,14 @@
 
   .left-4 {
     left: calc(var(--spacing) * 4);
+  }
+
+  .z-10 {
+    z-index: 10;
+  }
+
+  .z-20 {
+    z-index: 20;
   }
 
   .z-30 {
@@ -670,6 +736,10 @@
     height: calc(var(--spacing) * 10);
   }
 
+  .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
@@ -700,6 +770,10 @@
 
   .h-52 {
     height: calc(var(--spacing) * 52);
+  }
+
+  .h-\[18px\] {
+    height: 18px;
   }
 
   .h-\[100dvh\] {
@@ -750,8 +824,16 @@
     width: calc(var(--spacing) * 7);
   }
 
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+
+  .w-11 {
+    width: calc(var(--spacing) * 11);
   }
 
   .w-12 {
@@ -810,6 +892,10 @@
     width: 100vw;
   }
 
+  .max-w-\[96px\] {
+    max-width: 96px;
+  }
+
   .max-w-\[260px\] {
     max-width: 260px;
   }
@@ -842,8 +928,20 @@
     max-width: var(--container-sm);
   }
 
+  .min-w-\[18px\] {
+    min-width: 18px;
+  }
+
+  .min-w-\[48px\] {
+    min-width: 48px;
+  }
+
   .min-w-\[54px\] {
     min-width: 54px;
+  }
+
+  .min-w-\[66px\] {
+    min-width: 66px;
   }
 
   .min-w-\[68px\] {
@@ -862,16 +960,16 @@
     min-width: 78px;
   }
 
-  .min-w-\[82px\] {
-    min-width: 82px;
-  }
-
   .min-w-\[92px\] {
     min-width: 92px;
   }
 
   .min-w-\[104px\] {
     min-width: 104px;
+  }
+
+  .min-w-\[122px\] {
+    min-width: 122px;
   }
 
   .min-w-\[132px\] {
@@ -916,6 +1014,10 @@
   .-translate-y-1\/2 {
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .-rotate-90 {
+    rotate: -90deg;
   }
 
   .rotate-45 {
@@ -1026,10 +1128,6 @@
     gap: calc(var(--spacing) * 3);
   }
 
-  .gap-3\.5 {
-    gap: calc(var(--spacing) * 3.5);
-  }
-
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
@@ -1044,6 +1142,10 @@
 
   .gap-y-2 {
     row-gap: calc(var(--spacing) * 2);
+  }
+
+  .justify-self-end {
+    justify-self: flex-end;
   }
 
   .truncate {
@@ -1196,6 +1298,14 @@
     border-color: oklab(83.0176% -.149442 .0840493 / .55);
   }
 
+  .border-\[\#65e68b\]\/60 {
+    border-color: oklab(83.0176% -.149442 .0840493 / .6);
+  }
+
+  .border-\[\#65e68b\]\/65 {
+    border-color: oklab(83.0176% -.149442 .0840493 / .65);
+  }
+
   .border-\[\#65e68b\]\/70 {
     border-color: oklab(83.0176% -.149442 .0840493 / .7);
   }
@@ -1216,6 +1326,10 @@
     border-color: oklab(79.4729% .0170562 .120396 / .25);
   }
 
+  .border-\[\#e3b459\]\/35 {
+    border-color: oklab(79.4729% .0170562 .120396 / .35);
+  }
+
   .border-\[\#e3b459\]\/45 {
     border-color: oklab(79.4729% .0170562 .120396 / .45);
   }
@@ -1228,6 +1342,10 @@
     border-color: oklab(79.4729% .0170562 .120396 / .6);
   }
 
+  .border-\[\#e3b459\]\/65 {
+    border-color: oklab(79.4729% .0170562 .120396 / .65);
+  }
+
   .border-\[\#e3b459\]\/70 {
     border-color: oklab(79.4729% .0170562 .120396 / .7);
   }
@@ -1238,6 +1356,14 @@
 
   .border-\[\#f2c15f\]\/60 {
     border-color: oklab(83.5797% .0163587 .127261 / .6);
+  }
+
+  .border-\[\#f2c15f\]\/65 {
+    border-color: oklab(83.5797% .0163587 .127261 / .65);
+  }
+
+  .border-\[\#f2c15f\]\/70 {
+    border-color: oklab(83.5797% .0163587 .127261 / .7);
   }
 
   .border-\[\#ff3b2f\] {
@@ -1272,6 +1398,14 @@
     border-color: oklab(75.3653% .110663 .112606 / .6);
   }
 
+  .border-\[\#ff8b52\]\/65 {
+    border-color: oklab(75.3653% .110663 .112606 / .65);
+  }
+
+  .border-\[\#ff8b52\]\/70 {
+    border-color: oklab(75.3653% .110663 .112606 / .7);
+  }
+
   .border-\[\#ff9a73\] {
     border-color: #ff9a73;
   }
@@ -1302,6 +1436,14 @@
 
   .border-\[\#ffd269\] {
     border-color: #ffd269;
+  }
+
+  .border-\[\#ffd269\]\/60 {
+    border-color: oklab(88.2574% .00872883 .132535 / .6);
+  }
+
+  .border-\[\#ffd269\]\/65 {
+    border-color: oklab(88.2574% .00872883 .132535 / .65);
   }
 
   .border-\[\#ffd269\]\/75 {
@@ -1460,6 +1602,14 @@
     background-color: oklab(16.4071% .00579833 .0103344 / .76);
   }
 
+  .bg-\[\#120f0b\] {
+    background-color: #120f0b;
+  }
+
+  .bg-\[\#120f0b\]\/65 {
+    background-color: oklab(17.061% .00245158 .00914256 / .65);
+  }
+
   .bg-\[\#120f0b\]\/68 {
     background-color: oklab(17.061% .00245158 .00914256 / .68);
   }
@@ -1494,6 +1644,10 @@
 
   .bg-\[\#10242c\] {
     background-color: #10242c;
+  }
+
+  .bg-\[\#10242c\]\/90 {
+    background-color: oklab(24.7413% -.0208423 -.0216025 / .9);
   }
 
   .bg-\[\#14110c\] {
@@ -1728,6 +1882,10 @@
     padding-block: calc(var(--spacing) * 4);
   }
 
+  .py-\[1px\] {
+    padding-block: 1px;
+  }
+
   .pt-0 {
     padding-top: 0;
   }
@@ -1798,6 +1956,10 @@
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
 
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+
   .text-\[9px\] {
     font-size: 9px;
   }
@@ -1843,11 +2005,6 @@
   .tracking-\[0\.2em\] {
     --tw-tracking: .2em;
     letter-spacing: .2em;
-  }
-
-  .tracking-\[0\.24em\] {
-    --tw-tracking: .24em;
-    letter-spacing: .24em;
   }
 
   .tracking-tight {
@@ -2013,6 +2170,10 @@
     color: #f7ebd1;
   }
 
+  .text-\[\#f8e6bd\] {
+    color: #f8e6bd;
+  }
+
   .text-\[\#fbf3e2\] {
     color: #fbf3e2;
   }
@@ -2031,6 +2192,10 @@
 
   .text-\[\#ff7e47\] {
     color: #ff7e47;
+  }
+
+  .text-\[\#ff8b52\] {
+    color: #ff8b52;
   }
 
   .text-\[\#ff9f5a\] {
@@ -2101,6 +2266,10 @@
     color: oklab(96.9734% .00255251 .0322894 / .85);
   }
 
+  .text-\[\#fff5df\] {
+    color: #fff5df;
+  }
+
   .text-\[\#fff6df\] {
     color: #fff6df;
   }
@@ -2146,8 +2315,22 @@
     opacity: .9;
   }
 
+  .opacity-95 {
+    opacity: .95;
+  }
+
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_0_16px_rgba\(98\,242\,255\,0\.65\)\] {
+    --tw-shadow: 0 0 16px var(--tw-shadow-color, #62f2ffa6);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_0_16px_rgba\(98\,242\,255\,0\.75\)\] {
+    --tw-shadow: 0 0 16px var(--tw-shadow-color, #62f2ffbf);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -2186,6 +2369,11 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_6px_16px_rgba\(0\,0\,0\,0\.48\)\] {
+    --tw-shadow: 0 6px 16px var(--tw-shadow-color, #0000007a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[0_8px_24px_rgba\(0\,0\,0\,0\.5\)\] {
     --tw-shadow: 0 8px 24px var(--tw-shadow-color, #00000080);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2201,8 +2389,18 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_10px_28px_rgba\(0\,0\,0\,0\.45\)\] {
+    --tw-shadow: 0 10px 28px var(--tw-shadow-color, #00000073);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[0_12px_32px_rgba\(0\,0\,0\,0\.65\)\] {
     --tw-shadow: 0 12px 32px var(--tw-shadow-color, #000000a6);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -2233,6 +2431,12 @@
 
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
 
   .transition {
@@ -2320,6 +2524,13 @@
   }
 
   @media (hover: hover) {
+    .hover\:scale-105:hover {
+      --tw-scale-x: 105%;
+      --tw-scale-y: 105%;
+      --tw-scale-z: 105%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+
     .hover\:border-\[\#45e68b\]:hover {
       border-color: #45e68b;
     }
@@ -2389,6 +2600,13 @@
     }
   }
 
+  .active\:scale-90:active {
+    --tw-scale-x: 90%;
+    --tw-scale-y: 90%;
+    --tw-scale-z: 90%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
   .active\:scale-95:active {
     --tw-scale-x: 95%;
     --tw-scale-y: 95%;
@@ -2405,8 +2623,24 @@
   }
 
   @media (min-width: 40rem) {
+    .sm\:top-2\.5 {
+      top: calc(var(--spacing) * 2.5);
+    }
+
     .sm\:top-4 {
       top: calc(var(--spacing) * 4);
+    }
+
+    .sm\:top-\[68px\] {
+      top: 68px;
+    }
+
+    .sm\:top-\[78px\] {
+      top: 78px;
+    }
+
+    .sm\:top-\[116px\] {
+      top: 116px;
     }
 
     .sm\:right-4 {
@@ -2419,6 +2653,14 @@
 
     .sm\:mt-1 {
       margin-top: var(--spacing);
+    }
+
+    .sm\:mt-1\.5 {
+      margin-top: calc(var(--spacing) * 1.5);
+    }
+
+    .sm\:mt-2 {
+      margin-top: calc(var(--spacing) * 2);
     }
 
     .sm\:flex {
@@ -2457,6 +2699,10 @@
       height: calc(var(--spacing) * 22);
     }
 
+    .sm\:h-30 {
+      height: calc(var(--spacing) * 30);
+    }
+
     .sm\:h-32 {
       height: calc(var(--spacing) * 32);
     }
@@ -2481,6 +2727,10 @@
       width: calc(var(--spacing) * 22);
     }
 
+    .sm\:w-30 {
+      width: calc(var(--spacing) * 30);
+    }
+
     .sm\:w-32 {
       width: calc(var(--spacing) * 32);
     }
@@ -2495,10 +2745,6 @@
 
     .sm\:min-w-\[82px\] {
       min-width: 82px;
-    }
-
-    .sm\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .sm\:grid-cols-4 {
@@ -2521,8 +2767,16 @@
       gap: calc(var(--spacing) * 4);
     }
 
+    .sm\:p-2\.5 {
+      padding: calc(var(--spacing) * 2.5);
+    }
+
     .sm\:p-4 {
       padding: calc(var(--spacing) * 4);
+    }
+
+    .sm\:px-1\.5 {
+      padding-inline: calc(var(--spacing) * 1.5);
     }
 
     .sm\:px-3 {
@@ -2543,6 +2797,10 @@
 
     .sm\:py-2 {
       padding-block: calc(var(--spacing) * 2);
+    }
+
+    .sm\:pb-4 {
+      padding-bottom: calc(var(--spacing) * 4);
     }
 
     .sm\:pb-5 {
@@ -2632,8 +2890,160 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:top-3 {
+      top: calc(var(--spacing) * 3);
+    }
+
+    .lg\:top-4 {
+      top: calc(var(--spacing) * 4);
+    }
+
+    .lg\:top-16 {
+      top: calc(var(--spacing) * 16);
+    }
+
+    .lg\:top-20 {
+      top: calc(var(--spacing) * 20);
+    }
+
+    .lg\:top-24 {
+      top: calc(var(--spacing) * 24);
+    }
+
+    .lg\:top-32 {
+      top: calc(var(--spacing) * 32);
+    }
+
+    .lg\:right-4 {
+      right: calc(var(--spacing) * 4);
+    }
+
+    .lg\:left-4 {
+      left: calc(var(--spacing) * 4);
+    }
+
     .lg\:flex {
       display: flex;
+    }
+
+    .lg\:hidden {
+      display: none;
+    }
+
+    .lg\:inline {
+      display: inline;
+    }
+
+    .lg\:h-1\.5 {
+      height: calc(var(--spacing) * 1.5);
+    }
+
+    .lg\:h-4 {
+      height: calc(var(--spacing) * 4);
+    }
+
+    .lg\:h-7 {
+      height: calc(var(--spacing) * 7);
+    }
+
+    .lg\:h-10 {
+      height: calc(var(--spacing) * 10);
+    }
+
+    .lg\:w-4 {
+      width: calc(var(--spacing) * 4);
+    }
+
+    .lg\:w-7 {
+      width: calc(var(--spacing) * 7);
+    }
+
+    .lg\:w-10 {
+      width: calc(var(--spacing) * 10);
+    }
+
+    .lg\:max-w-none {
+      max-width: none;
+    }
+
+    .lg\:min-w-\[70px\] {
+      min-width: 70px;
+    }
+
+    .lg\:min-w-\[78px\] {
+      min-width: 78px;
+    }
+
+    .lg\:min-w-\[82px\] {
+      min-width: 82px;
+    }
+
+    .lg\:min-w-\[92px\] {
+      min-width: 92px;
+    }
+
+    .lg\:gap-1\.5 {
+      gap: calc(var(--spacing) * 1.5);
+    }
+
+    .lg\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+
+    .lg\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
+
+    .lg\:gap-4 {
+      gap: calc(var(--spacing) * 4);
+    }
+
+    .lg\:px-2\.5 {
+      padding-inline: calc(var(--spacing) * 2.5);
+    }
+
+    .lg\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
+    }
+
+    .lg\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
+    }
+
+    .lg\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+
+    .lg\:py-1\.5 {
+      padding-block: calc(var(--spacing) * 1.5);
+    }
+
+    .lg\:py-2 {
+      padding-block: calc(var(--spacing) * 2);
+    }
+
+    .lg\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+
+    .lg\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+
+    .lg\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+
+    .lg\:text-xs {
+      font-size: var(--text-xs);
+      line-height: var(--tw-leading, var(--text-xs--line-height));
+    }
+
+    .lg\:text-\[10px\] {
+      font-size: 10px;
     }
   }
 }
@@ -2902,6 +3312,51 @@
 }
 
 @property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-backdrop-sepia {
   syntax: "*";
   inherits: false
 }
@@ -14435,6 +14890,54 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var ArrowDown = createLucideIcon("arrow-down", [["path", {
+		d: "M12 5v14",
+		key: "s699le"
+	}], ["path", {
+		d: "m19 12-7 7-7-7",
+		key: "1idqje"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ArrowUp = createLucideIcon("arrow-up", [["path", {
+		d: "m5 12 7-7 7 7",
+		key: "hav0vg"
+	}], ["path", {
+		d: "M12 19V5",
+		key: "x0mq9r"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Bomb = createLucideIcon("bomb", [
+		["circle", {
+			cx: "11",
+			cy: "13",
+			r: "9",
+			key: "hd149"
+		}],
+		["path", {
+			d: "M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95",
+			key: "jp4j1b"
+		}],
+		["path", {
+			d: "m22 2-1.5 1.5",
+			key: "ay92ug"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var Camera$1 = createLucideIcon("camera", [["path", {
 		d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
 		key: "18u6gg"
@@ -14463,6 +14966,21 @@
 	var ChevronUp = createLucideIcon("chevron-up", [["path", {
 		d: "m18 15-6-6-6 6",
 		key: "153udz"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Clock = createLucideIcon("clock", [["path", {
+		d: "M12 6v6l4 2",
+		key: "mmk7yg"
+	}], ["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
 	}]]);
 	/**
 	* @license lucide-react v0.546.0 - ISC
@@ -14638,6 +15156,19 @@
 	}], ["path", {
 		d: "M3 3v5h5",
 		key: "1xhq8a"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var RotateCw = createLucideIcon("rotate-cw", [["path", {
+		d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8",
+		key: "1p45f6"
+	}], ["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
 	}]]);
 	/**
 	* @license lucide-react v0.546.0 - ISC
@@ -14857,8 +15388,725 @@
 		d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
 		key: "1xq2db"
 	}]]);
-	// src/game/terrainMath.ts
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ZoomIn = createLucideIcon("zoom-in", [
+		["circle", {
+			cx: "11",
+			cy: "11",
+			r: "8",
+			key: "4ej97u"
+		}],
+		["line", {
+			x1: "21",
+			x2: "16.65",
+			y1: "21",
+			y2: "16.65",
+			key: "13gj7c"
+		}],
+		["line", {
+			x1: "11",
+			x2: "11",
+			y1: "8",
+			y2: "14",
+			key: "1vmskp"
+		}],
+		["line", {
+			x1: "8",
+			x2: "14",
+			y1: "11",
+			y2: "11",
+			key: "durymu"
+		}]
+	]);
+	// src/game/types.ts
 	var import_client = require_client();
+	var AMMO_SPECS = {
+		apfsds: {
+			id: "apfsds",
+			code: "APFSDS",
+			labelFa: "نفوذگر سابو",
+			roleFa: "سرعت فراصوت · مسیر صاف",
+			key: "1",
+			muzzleSpeed: 108,
+			gravityScale: .42,
+			drag: .04,
+			reloadTime: 1.25,
+			blastRadius: 2.8,
+			recoilImpulse: 1,
+			flashColor: 0xffe8a8,
+			tracerColor: 0xfff3b0,
+			hasSabotPetals: true,
+			casingColor: 0xd4a44a,
+			heatGain: .28,
+			camTrauma: .58,
+			baseDamage: 62,
+			penRating: 1.35
+		},
+		he: {
+			id: "he",
+			code: "HE",
+			labelFa: "انفجاری سنگین",
+			roleFa: "موج انفجار وسیع · قوس بلند",
+			key: "2",
+			muzzleSpeed: 64,
+			gravityScale: 1,
+			drag: .08,
+			reloadTime: 1.55,
+			blastRadius: 7.4,
+			recoilImpulse: 1.35,
+			flashColor: 0xffa64d,
+			tracerColor: 0xff7b29,
+			hasSabotPetals: false,
+			casingColor: 0xc97e38,
+			heatGain: .36,
+			camTrauma: .85,
+			baseDamage: 74,
+			penRating: .85
+		},
+		inc: {
+			id: "inc",
+			code: "INC",
+			labelFa: "آتش‌زا رسام",
+			roleFa: "رد نورانی · انفجار حرارتی",
+			key: "3",
+			muzzleSpeed: 76,
+			gravityScale: .72,
+			drag: .06,
+			reloadTime: 1.05,
+			blastRadius: 5.2,
+			recoilImpulse: .82,
+			flashColor: 0xffc864,
+			tracerColor: 6484735,
+			hasSabotPetals: false,
+			casingColor: 0xd8a862,
+			heatGain: .44,
+			camTrauma: .52,
+			baseDamage: 48,
+			penRating: 1.05
+		}
+	};
+	var AMMO_ORDER = [
+		"apfsds",
+		"he",
+		"inc"
+	];
+	var TANK_SPECS = {
+		m74: {
+			id: "m74",
+			code: "M-74",
+			labelFa: "آهنین M-74",
+			classFa: "تانک اصلی",
+			caliberLabel: "120mm",
+			massTons: 62,
+			maxHp: 155,
+			armorFactor: 1,
+			firepowerRating: 78,
+			armorRating: 76,
+			mobilityRating: 70,
+			damageMult: 1,
+			maxFwd: 11.4,
+			maxBoostFwd: 16.2,
+			maxRev: 4.5,
+			accel: 4.6,
+			boostAccel: 6.5,
+			brakeDecel: 8.6,
+			coastDrag: 2.8,
+			turnRateStationary: .6,
+			turnRateSpeedPenalty: .14,
+			turretTraverseSpeed: .62,
+			elevSpeed: .38,
+			minPitch: -.14,
+			maxPitch: .36,
+			turretYawLimit: null,
+			reloadMult: 1,
+			recoilMult: 1,
+			muzzleSpeedMult: 1,
+			engineBaseFreq: 34,
+			cannonBoomMult: 1,
+			spawnX: 0,
+			spawnZ: 320,
+			spawnYaw: 0,
+			barrelLengthFromPivot: 5.52
+		},
+		vanguard: {
+			id: "vanguard",
+			code: "V-28",
+			labelFa: "وشق V-28",
+			classFa: "تانک سبک",
+			caliberLabel: "76mm",
+			massTons: 24,
+			maxHp: 105,
+			armorFactor: .72,
+			firepowerRating: 56,
+			armorRating: 44,
+			mobilityRating: 96,
+			damageMult: .72,
+			maxFwd: 16.8,
+			maxBoostFwd: 22.5,
+			maxRev: 6.8,
+			accel: 7.5,
+			boostAccel: 9.8,
+			brakeDecel: 11.5,
+			coastDrag: 3.1,
+			turnRateStationary: .96,
+			turnRateSpeedPenalty: .24,
+			turretTraverseSpeed: 1.02,
+			elevSpeed: .54,
+			minPitch: -.17,
+			maxPitch: .42,
+			turretYawLimit: null,
+			reloadMult: .58,
+			recoilMult: .65,
+			muzzleSpeedMult: 1.08,
+			engineBaseFreq: 46,
+			cannonBoomMult: .72,
+			spawnX: -22,
+			spawnZ: 326,
+			spawnYaw: -.08,
+			barrelLengthFromPivot: 4.55
+		},
+		kodiak: {
+			id: "kodiak",
+			code: "K-88",
+			labelFa: "دژ K-88",
+			classFa: "تانک سنگین",
+			caliberLabel: "130mm",
+			massTons: 78,
+			maxHp: 215,
+			armorFactor: 1.32,
+			firepowerRating: 88,
+			armorRating: 96,
+			mobilityRating: 44,
+			damageMult: 1.24,
+			maxFwd: 8.4,
+			maxBoostFwd: 11.6,
+			maxRev: 3.2,
+			accel: 3.4,
+			boostAccel: 4.6,
+			brakeDecel: 7,
+			coastDrag: 2.5,
+			turnRateStationary: .4,
+			turnRateSpeedPenalty: .08,
+			turretTraverseSpeed: .36,
+			elevSpeed: .26,
+			minPitch: -.1,
+			maxPitch: .28,
+			turretYawLimit: null,
+			reloadMult: 1.52,
+			recoilMult: 1.42,
+			muzzleSpeedMult: .96,
+			engineBaseFreq: 26,
+			cannonBoomMult: 1.24,
+			spawnX: 22,
+			spawnZ: 326,
+			spawnYaw: .08,
+			barrelLengthFromPivot: 5.85
+		},
+		strider: {
+			id: "strider",
+			code: "S-152",
+			labelFa: "پتک S-152",
+			classFa: "تانک‌شکن",
+			caliberLabel: "152mm",
+			massTons: 58,
+			maxHp: 135,
+			armorFactor: 1.12,
+			firepowerRating: 98,
+			armorRating: 68,
+			mobilityRating: 58,
+			damageMult: 1.62,
+			maxFwd: 10,
+			maxBoostFwd: 13.8,
+			maxRev: 3.8,
+			accel: 4,
+			boostAccel: 5.4,
+			brakeDecel: 7.8,
+			coastDrag: 2.6,
+			turnRateStationary: .48,
+			turnRateSpeedPenalty: .1,
+			turretTraverseSpeed: .42,
+			elevSpeed: .28,
+			minPitch: -.09,
+			maxPitch: .32,
+			turretYawLimit: .32,
+			reloadMult: 1.9,
+			recoilMult: 1.82,
+			muzzleSpeedMult: .88,
+			engineBaseFreq: 30,
+			cannonBoomMult: 1.45,
+			spawnX: 44,
+			spawnZ: 332,
+			spawnYaw: .14,
+			barrelLengthFromPivot: 4.45
+		},
+		z30: {
+			id: "z30",
+			code: "Z-30",
+			labelFa: "رعد Z-30",
+			classFa: "ضدهوایی رگباری",
+			caliberLabel: "2×30mm",
+			massTons: 32,
+			maxHp: 128,
+			armorFactor: .82,
+			firepowerRating: 82,
+			armorRating: 56,
+			mobilityRating: 88,
+			damageMult: .34,
+			isAutocannon: true,
+			maxFwd: 14.5,
+			maxBoostFwd: 19.8,
+			maxRev: 5.8,
+			accel: 6.4,
+			boostAccel: 8.6,
+			brakeDecel: 10.4,
+			coastDrag: 3,
+			turnRateStationary: .84,
+			turnRateSpeedPenalty: .2,
+			turretTraverseSpeed: 1.55,
+			elevSpeed: .92,
+			minPitch: -.14,
+			maxPitch: 1.05,
+			turretYawLimit: null,
+			reloadMult: .15,
+			recoilMult: .26,
+			muzzleSpeedMult: 1.18,
+			engineBaseFreq: 42,
+			cannonBoomMult: .48,
+			spawnX: -44,
+			spawnZ: 332,
+			spawnYaw: -.14,
+			barrelLengthFromPivot: 3.85
+		},
+		t95: {
+			id: "t95",
+			code: "T-95",
+			labelFa: "شهاب T-95",
+			classFa: "ابر‌تانک مدرن",
+			caliberLabel: "140mm",
+			massTons: 68,
+			maxHp: 245,
+			armorFactor: 1.48,
+			firepowerRating: 95,
+			armorRating: 98,
+			mobilityRating: 66,
+			damageMult: 1.38,
+			maxFwd: 10.6,
+			maxBoostFwd: 15,
+			maxRev: 4.4,
+			accel: 4.4,
+			boostAccel: 6,
+			brakeDecel: 8.4,
+			coastDrag: 2.7,
+			turnRateStationary: .56,
+			turnRateSpeedPenalty: .12,
+			turretTraverseSpeed: .68,
+			elevSpeed: .42,
+			minPitch: -.13,
+			maxPitch: .34,
+			turretYawLimit: null,
+			reloadMult: 1.24,
+			recoilMult: 1.22,
+			muzzleSpeedMult: 1.14,
+			engineBaseFreq: 29,
+			cannonBoomMult: 1.3,
+			spawnX: 66,
+			spawnZ: 338,
+			spawnYaw: .18,
+			barrelLengthFromPivot: 5.95
+		}
+	};
+	var TANK_ORDER = [
+		"m74",
+		"vanguard",
+		"kodiak",
+		"strider",
+		"z30",
+		"t95"
+	];
+	// node_modules/react/cjs/react-jsx-runtime.production.js
+	/**
+	* @license React
+	* react-jsx-runtime.production.js
+	*
+	* Copyright (c) Meta Platforms, Inc. and affiliates.
+	*
+	* This source code is licensed under the MIT license found in the
+	* LICENSE file in the root directory of this source tree.
+	*/
+	var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+		function jsxProd(type, config, maybeKey) {
+			var key = null;
+			void 0 !== maybeKey && (key = "" + maybeKey);
+			void 0 !== config.key && (key = "" + config.key);
+			if ("key" in config) {
+				maybeKey = {};
+				for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
+			} else maybeKey = config;
+			config = maybeKey.ref;
+			return {
+				$$typeof: REACT_ELEMENT_TYPE,
+				type,
+				key,
+				ref: void 0 !== config ? config : null,
+				props: maybeKey
+			};
+		}
+		exports.Fragment = Symbol.for("react.fragment");
+		exports.jsx = jsxProd;
+		exports.jsxs = jsxProd;
+	}));
+	// src/components/CircularAbilityBar.tsx
+	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = require_react_jsx_runtime_production();
+	})))();
+	var CircleAction = ({ label, keyBadge, color, progress, active = false, pulse = false, disabled = false, count, onClick, onHold, children, testId }) => {
+		const r = 22;
+		const circ = 2 * Math.PI * r;
+		const dashOffset = circ * (1 - Math.max(0, Math.min(1, progress)));
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			type: "button",
+			tabIndex: -1,
+			"data-circle-action": testId,
+			title: `${label} [${keyBadge}]`,
+			disabled,
+			onClick: (e) => {
+				e.currentTarget.blur();
+				if (!onHold && onClick) onClick();
+			},
+			onPointerDown: (e) => {
+				if (onHold) {
+					e.stopPropagation();
+					onHold(true);
+				}
+			},
+			onPointerUp: (e) => {
+				if (onHold) {
+					e.stopPropagation();
+					onHold(false);
+				}
+			},
+			onPointerLeave: () => {
+				if (onHold) onHold(false);
+			},
+			className: `group relative w-12 h-12 rounded-full flex items-center justify-center transition-transform active:scale-95 select-none ${disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer hover:scale-105"} ${pulse ? "animate-pulse" : ""}`,
+			style: {
+				backgroundColor: active ? `${color}38` : "rgba(22, 19, 14, 0.88)",
+				boxShadow: active || pulse ? `0 0 18px ${color}66` : "0 6px 16px rgba(0,0,0,0.5)"
+			},
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					viewBox: "0 0 50 50",
+					className: "absolute inset-0 w-full h-full -rotate-90 pointer-events-none",
+					"aria-hidden": "true",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "25",
+						cy: "25",
+						r,
+						fill: "none",
+						stroke: "rgba(255,255,255,0.12)",
+						strokeWidth: "2.6"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "25",
+						cy: "25",
+						r,
+						fill: "none",
+						stroke: color,
+						strokeWidth: "2.8",
+						strokeDasharray: circ,
+						strokeDashoffset: dashOffset,
+						strokeLinecap: "round"
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "relative z-10 flex flex-col items-center justify-center",
+					style: { color: active ? "#ffffff" : color },
+					children
+				}),
+				count !== void 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					dir: "ltr",
+					className: "absolute -top-1 -right-1 z-20 min-w-[18px] h-[18px] px-1 rounded-full bg-[#120f0b] border text-[9px] font-tactical font-extrabold flex items-center justify-center text-[#fff5df]",
+					style: { borderColor: color },
+					children: count
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					dir: "ltr",
+					className: "absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-[#120f0b] border border-[#e3b459]/65 text-[8px] font-tactical font-extrabold text-[#f8e6bd] leading-none whitespace-nowrap",
+					children: keyBadge
+				})
+			]
+		});
+	};
+	var CircularAbilityBar = ({ hud, onMgHold, onTriggerSmoke, onTriggerRepair, onCallArtillery, onCallAirStrike, onToggleZoom, onToggleShellCam, onToggleSlowMo, onToggleThermal, onFireGuidedMissile, onFireZ30Sam, onDeployFlares, onDropBomb, onFireHeliMissile, onFireHeliRocket, onSelectInfantryWeapon, onThrowGrenade, onUseMedkit }) => {
+		if (hud.phase !== "playing") return null;
+		const isJet = hud.aircraftMode === "pilot";
+		const isHeli = hud.aircraftMode === "heli_pilot";
+		const isInfantry = hud.playerClass === "infantry" && hud.aircraftMode === "none";
+		const isZ30 = !isJet && !isHeli && !isInfantry && hud.tankId === "z30";
+		const smokeReady = hud.smokeMaxCooldown > 0 ? 1 - hud.smokeCooldown / hud.smokeMaxCooldown : 1;
+		const repairReady = hud.repairProgress > 0 ? hud.repairProgress : hud.repairMaxCooldown > 0 ? 1 - hud.repairCooldown / hud.repairMaxCooldown : 1;
+		const artyReady = hud.artilleryMaxCooldown > 0 ? 1 - hud.artilleryCooldown / hud.artilleryMaxCooldown : 1;
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			"data-circular-ability-bar": "true",
+			className: "hidden lg:flex pointer-events-auto fixed bottom-3 left-1/2 -translate-x-1/2 z-20 items-center gap-2.5 px-3 py-2 rounded-full bg-[#120f0b]/65 border border-[#e3b459]/35 backdrop-blur-sm shadow-[0_10px_28px_rgba(0,0,0,0.45)]",
+			children: [
+				isJet && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "jet-missile",
+						label: "موشک هدایت‌شونده",
+						keyBadge: "F",
+						color: "#62f2ff",
+						progress: hud.aircraftMissilesLeft / Math.max(1, hud.aircraftMaxMissiles),
+						count: hud.aircraftMissilesLeft,
+						pulse: hud.aircraftLockState === "locked" && hud.aircraftMissilesLeft > 0,
+						disabled: hud.aircraftMissilesLeft <= 0,
+						onClick: onFireGuidedMissile,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "jet-flares",
+						label: "فلیر ضدموشک",
+						keyBadge: "X",
+						color: "#ffd269",
+						progress: hud.aircraftFlareCd > 0 ? Math.max(0, 1 - hud.aircraftFlareCd / 2.4) : 1,
+						count: hud.aircraftFlaresLeft,
+						pulse: hud.missileIncomingWarning && hud.aircraftFlaresLeft > 0,
+						disabled: hud.aircraftFlaresLeft <= 0,
+						onClick: onDeployFlares,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "jet-bomb",
+						label: "بمباران",
+						keyBadge: "SPC",
+						color: "#ff8652",
+						progress: hud.aircraftBombsLeft > 0 ? 1 : 0,
+						count: hud.aircraftBombsLeft,
+						disabled: hud.aircraftBombsLeft <= 0,
+						onClick: onDropBomb,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Bomb, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "thermal",
+						label: "دید حرارتی",
+						keyBadge: "N",
+						color: "#45f0a5",
+						progress: 1,
+						active: hud.thermalEnabled,
+						onClick: onToggleThermal,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "slowmo",
+						label: "حرکت آهسته",
+						keyBadge: "T",
+						color: "#ff9a73",
+						progress: 1,
+						active: hud.slowMoEnabled,
+						onClick: onToggleSlowMo,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-5 h-5" })
+					})
+				] }),
+				isHeli && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "heli-missile",
+						label: "موشک ضدزره",
+						keyBadge: "F",
+						color: "#ff8652",
+						progress: hud.heliMissilesLeft / 4,
+						count: hud.heliMissilesLeft,
+						disabled: hud.heliMissilesLeft <= 0,
+						onClick: onFireHeliMissile,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "heli-rocket",
+						label: "راکت هیدرا",
+						keyBadge: "2",
+						color: "#ffd269",
+						progress: hud.heliRocketsLeft / 16,
+						count: hud.heliRocketsLeft,
+						disabled: hud.heliRocketsLeft <= 0,
+						onClick: onFireHeliRocket,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "heli-flare",
+						label: "فلیر",
+						keyBadge: "X",
+						color: "#62f2ff",
+						progress: 1,
+						pulse: hud.missileIncomingWarning,
+						onClick: onDeployFlares,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "thermal",
+						label: "دید حرارتی",
+						keyBadge: "N",
+						color: "#45f0a5",
+						progress: 1,
+						active: hud.thermalEnabled,
+						onClick: onToggleThermal,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-5 h-5" })
+					})
+				] }),
+				isInfantry && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "inf-weapon",
+						label: hud.infantryWeapon === "rpg" ? "تغییر به تفنگ" : "تغییر به RPG",
+						keyBadge: hud.infantryWeapon === "rpg" ? "1" : "2",
+						color: "#ffd269",
+						progress: 1,
+						active: hud.infantryWeapon === "rpg",
+						count: hud.infantryWeapon === "rpg" ? hud.infantryRpgAmmo : void 0,
+						onClick: () => onSelectInfantryWeapon(hud.infantryWeapon === "rpg" ? "rifle" : "rpg"),
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "inf-grenade",
+						label: "نارنجک",
+						keyBadge: "Q",
+						color: "#ff8652",
+						progress: hud.infantryGrenadeCd > 0 ? Math.max(0, 1 - hud.infantryGrenadeCd / 6) : 1,
+						disabled: hud.infantryGrenadeCd > 0,
+						onClick: onThrowGrenade,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Bomb, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "inf-medkit",
+						label: "درمان",
+						keyBadge: "E",
+						color: "#65e68b",
+						progress: 1,
+						onClick: onUseMedkit,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "thermal",
+						label: "دید حرارتی",
+						keyBadge: "N",
+						color: "#45f0a5",
+						progress: 1,
+						active: hud.thermalEnabled,
+						onClick: onToggleThermal,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-5 h-5" })
+					})
+				] }),
+				!isJet && !isHeli && !isInfantry && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					isZ30 && /* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "z30-sam",
+						label: "موشک زمین‌به‌هوا Z-30",
+						keyBadge: "F",
+						color: "#62f2ff",
+						progress: hud.z30MissilesLeft < hud.z30MaxMissiles && hud.z30ReloadTimer > 0 ? Math.max(0, 1 - hud.z30ReloadTimer / 9) : hud.z30MissilesLeft / Math.max(1, hud.z30MaxMissiles),
+						count: hud.z30MissilesLeft,
+						active: hud.aircraftLockState === "locked",
+						pulse: hud.aircraftLockState === "locked" && hud.z30MissilesLeft > 0,
+						disabled: hud.z30MissilesLeft <= 0 || hud.z30MissileCd > 0,
+						onClick: onFireZ30Sam,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-mg",
+						label: "تیربار هم‌محور",
+						keyBadge: "Q",
+						color: "#ffd269",
+						progress: 1 - hud.mgHeat,
+						onHold: onMgHold,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-smoke",
+						label: "پرده دود",
+						keyBadge: "X",
+						color: "#62f2ff",
+						progress: smokeReady,
+						active: hud.smokeActive,
+						disabled: hud.smokeCooldown > 0,
+						onClick: onTriggerSmoke,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-repair",
+						label: "تعمیر میدانی",
+						keyBadge: "E",
+						color: "#65e68b",
+						progress: repairReady,
+						active: hud.repairProgress > 0,
+						disabled: hud.repairCooldown > 0 || hud.repairProgress > 0,
+						onClick: onTriggerRepair,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Wrench, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-arty",
+						label: "آتش توپخانه",
+						keyBadge: "4",
+						color: "#ff8652",
+						progress: artyReady,
+						disabled: hud.artilleryCooldown > 0 || hud.mode === "battle" && hud.scoreSp < 150,
+						onClick: onCallArtillery,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-5 h-5" })
+					}),
+					hud.mode === "battle" && hud.battleSubMode !== "ground" && /* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-airstrike",
+						label: "حمله هوایی",
+						keyBadge: "G",
+						color: "#ffd269",
+						progress: hud.scoreSp >= 220 ? 1 : hud.scoreSp / 220,
+						disabled: hud.aircraftMode !== "none" || hud.scoreSp < 220,
+						onClick: onCallAirStrike,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Plane$1, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "tank-zoom",
+						label: "زوم / هدف‌گیر (راست‌کلیک)",
+						keyBadge: "RMB",
+						color: "#e3b459",
+						progress: 1,
+						active: hud.cameraMode === "gunner",
+						onClick: onToggleZoom,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "thermal",
+						label: "دید حرارتی",
+						keyBadge: "N",
+						color: "#45f0a5",
+						progress: 1,
+						active: hud.thermalEnabled,
+						onClick: onToggleThermal,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-5 h-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "slowmo",
+						label: "حرکت آهسته",
+						keyBadge: "T",
+						color: "#ff9a73",
+						progress: 1,
+						active: hud.slowMoEnabled,
+						onClick: onToggleSlowMo,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-5 h-5" })
+					}),
+					!isZ30 && /* @__PURE__ */ import_jsx_runtime.jsx(CircleAction, {
+						testId: "shellcam",
+						label: "دوربین تعقیب گلوله",
+						keyBadge: "F",
+						color: "#62f2ff",
+						progress: 1,
+						active: hud.shellCamEnabled,
+						onClick: onToggleShellCam,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-5 h-5" })
+					})
+				] })
+			]
+		});
+	};
 	var TERRAIN_SIZE = 1400;
 	var CAPTURE_ZONES = [
 		{
@@ -15432,347 +16680,6 @@
 	function THREE_CLAMP(v, lo, hi) {
 		return Math.max(lo, Math.min(hi, v));
 	}
-	// src/game/types.ts
-	var AMMO_SPECS = {
-		apfsds: {
-			id: "apfsds",
-			code: "APFSDS",
-			labelFa: "نفوذگر سابو",
-			roleFa: "سرعت فراصوت · مسیر صاف",
-			key: "1",
-			muzzleSpeed: 108,
-			gravityScale: .42,
-			drag: .04,
-			reloadTime: 1.25,
-			blastRadius: 2.8,
-			recoilImpulse: 1,
-			flashColor: 0xffe8a8,
-			tracerColor: 0xfff3b0,
-			hasSabotPetals: true,
-			casingColor: 0xd4a44a,
-			heatGain: .28,
-			camTrauma: .58,
-			baseDamage: 62,
-			penRating: 1.35
-		},
-		he: {
-			id: "he",
-			code: "HE",
-			labelFa: "انفجاری سنگین",
-			roleFa: "موج انفجار وسیع · قوس بلند",
-			key: "2",
-			muzzleSpeed: 64,
-			gravityScale: 1,
-			drag: .08,
-			reloadTime: 1.55,
-			blastRadius: 7.4,
-			recoilImpulse: 1.35,
-			flashColor: 0xffa64d,
-			tracerColor: 0xff7b29,
-			hasSabotPetals: false,
-			casingColor: 0xc97e38,
-			heatGain: .36,
-			camTrauma: .85,
-			baseDamage: 74,
-			penRating: .85
-		},
-		inc: {
-			id: "inc",
-			code: "INC",
-			labelFa: "آتش‌زا رسام",
-			roleFa: "رد نورانی · انفجار حرارتی",
-			key: "3",
-			muzzleSpeed: 76,
-			gravityScale: .72,
-			drag: .06,
-			reloadTime: 1.05,
-			blastRadius: 5.2,
-			recoilImpulse: .82,
-			flashColor: 0xffc864,
-			tracerColor: 6484735,
-			hasSabotPetals: false,
-			casingColor: 0xd8a862,
-			heatGain: .44,
-			camTrauma: .52,
-			baseDamage: 48,
-			penRating: 1.05
-		}
-	};
-	var AMMO_ORDER = [
-		"apfsds",
-		"he",
-		"inc"
-	];
-	var TANK_SPECS = {
-		m74: {
-			id: "m74",
-			code: "M-74",
-			labelFa: "آهنین M-74",
-			classFa: "تانک اصلی",
-			caliberLabel: "120mm",
-			massTons: 62,
-			maxHp: 155,
-			armorFactor: 1,
-			firepowerRating: 78,
-			armorRating: 76,
-			mobilityRating: 70,
-			damageMult: 1,
-			maxFwd: 11.4,
-			maxBoostFwd: 16.2,
-			maxRev: 4.5,
-			accel: 4.6,
-			boostAccel: 6.5,
-			brakeDecel: 8.6,
-			coastDrag: 2.8,
-			turnRateStationary: .6,
-			turnRateSpeedPenalty: .14,
-			turretTraverseSpeed: .62,
-			elevSpeed: .38,
-			minPitch: -.14,
-			maxPitch: .36,
-			turretYawLimit: null,
-			reloadMult: 1,
-			recoilMult: 1,
-			muzzleSpeedMult: 1,
-			engineBaseFreq: 34,
-			cannonBoomMult: 1,
-			spawnX: 0,
-			spawnZ: 320,
-			spawnYaw: 0,
-			barrelLengthFromPivot: 5.52
-		},
-		vanguard: {
-			id: "vanguard",
-			code: "V-28",
-			labelFa: "وشق V-28",
-			classFa: "تانک سبک",
-			caliberLabel: "76mm",
-			massTons: 24,
-			maxHp: 105,
-			armorFactor: .72,
-			firepowerRating: 56,
-			armorRating: 44,
-			mobilityRating: 96,
-			damageMult: .72,
-			maxFwd: 16.8,
-			maxBoostFwd: 22.5,
-			maxRev: 6.8,
-			accel: 7.5,
-			boostAccel: 9.8,
-			brakeDecel: 11.5,
-			coastDrag: 3.1,
-			turnRateStationary: .96,
-			turnRateSpeedPenalty: .24,
-			turretTraverseSpeed: 1.02,
-			elevSpeed: .54,
-			minPitch: -.17,
-			maxPitch: .42,
-			turretYawLimit: null,
-			reloadMult: .58,
-			recoilMult: .65,
-			muzzleSpeedMult: 1.08,
-			engineBaseFreq: 46,
-			cannonBoomMult: .72,
-			spawnX: -22,
-			spawnZ: 326,
-			spawnYaw: -.08,
-			barrelLengthFromPivot: 4.55
-		},
-		kodiak: {
-			id: "kodiak",
-			code: "K-88",
-			labelFa: "دژ K-88",
-			classFa: "تانک سنگین",
-			caliberLabel: "130mm",
-			massTons: 78,
-			maxHp: 215,
-			armorFactor: 1.32,
-			firepowerRating: 88,
-			armorRating: 96,
-			mobilityRating: 44,
-			damageMult: 1.24,
-			maxFwd: 8.4,
-			maxBoostFwd: 11.6,
-			maxRev: 3.2,
-			accel: 3.4,
-			boostAccel: 4.6,
-			brakeDecel: 7,
-			coastDrag: 2.5,
-			turnRateStationary: .4,
-			turnRateSpeedPenalty: .08,
-			turretTraverseSpeed: .36,
-			elevSpeed: .26,
-			minPitch: -.1,
-			maxPitch: .28,
-			turretYawLimit: null,
-			reloadMult: 1.52,
-			recoilMult: 1.42,
-			muzzleSpeedMult: .96,
-			engineBaseFreq: 26,
-			cannonBoomMult: 1.24,
-			spawnX: 22,
-			spawnZ: 326,
-			spawnYaw: .08,
-			barrelLengthFromPivot: 5.85
-		},
-		strider: {
-			id: "strider",
-			code: "S-152",
-			labelFa: "پتک S-152",
-			classFa: "تانک‌شکن",
-			caliberLabel: "152mm",
-			massTons: 58,
-			maxHp: 135,
-			armorFactor: 1.12,
-			firepowerRating: 98,
-			armorRating: 68,
-			mobilityRating: 58,
-			damageMult: 1.62,
-			maxFwd: 10,
-			maxBoostFwd: 13.8,
-			maxRev: 3.8,
-			accel: 4,
-			boostAccel: 5.4,
-			brakeDecel: 7.8,
-			coastDrag: 2.6,
-			turnRateStationary: .48,
-			turnRateSpeedPenalty: .1,
-			turretTraverseSpeed: .42,
-			elevSpeed: .28,
-			minPitch: -.09,
-			maxPitch: .32,
-			turretYawLimit: .32,
-			reloadMult: 1.9,
-			recoilMult: 1.82,
-			muzzleSpeedMult: .88,
-			engineBaseFreq: 30,
-			cannonBoomMult: 1.45,
-			spawnX: 44,
-			spawnZ: 332,
-			spawnYaw: .14,
-			barrelLengthFromPivot: 4.45
-		},
-		z30: {
-			id: "z30",
-			code: "Z-30",
-			labelFa: "رعد Z-30",
-			classFa: "ضدهوایی رگباری",
-			caliberLabel: "2×30mm",
-			massTons: 32,
-			maxHp: 128,
-			armorFactor: .82,
-			firepowerRating: 82,
-			armorRating: 56,
-			mobilityRating: 88,
-			damageMult: .34,
-			isAutocannon: true,
-			maxFwd: 14.5,
-			maxBoostFwd: 19.8,
-			maxRev: 5.8,
-			accel: 6.4,
-			boostAccel: 8.6,
-			brakeDecel: 10.4,
-			coastDrag: 3,
-			turnRateStationary: .84,
-			turnRateSpeedPenalty: .2,
-			turretTraverseSpeed: 1.55,
-			elevSpeed: .92,
-			minPitch: -.14,
-			maxPitch: 1.05,
-			turretYawLimit: null,
-			reloadMult: .15,
-			recoilMult: .26,
-			muzzleSpeedMult: 1.18,
-			engineBaseFreq: 42,
-			cannonBoomMult: .48,
-			spawnX: -44,
-			spawnZ: 332,
-			spawnYaw: -.14,
-			barrelLengthFromPivot: 3.85
-		},
-		t95: {
-			id: "t95",
-			code: "T-95",
-			labelFa: "شهاب T-95",
-			classFa: "ابر‌تانک مدرن",
-			caliberLabel: "140mm",
-			massTons: 68,
-			maxHp: 245,
-			armorFactor: 1.48,
-			firepowerRating: 95,
-			armorRating: 98,
-			mobilityRating: 66,
-			damageMult: 1.38,
-			maxFwd: 10.6,
-			maxBoostFwd: 15,
-			maxRev: 4.4,
-			accel: 4.4,
-			boostAccel: 6,
-			brakeDecel: 8.4,
-			coastDrag: 2.7,
-			turnRateStationary: .56,
-			turnRateSpeedPenalty: .12,
-			turretTraverseSpeed: .68,
-			elevSpeed: .42,
-			minPitch: -.13,
-			maxPitch: .34,
-			turretYawLimit: null,
-			reloadMult: 1.24,
-			recoilMult: 1.22,
-			muzzleSpeedMult: 1.14,
-			engineBaseFreq: 29,
-			cannonBoomMult: 1.3,
-			spawnX: 66,
-			spawnZ: 338,
-			spawnYaw: .18,
-			barrelLengthFromPivot: 5.95
-		}
-	};
-	var TANK_ORDER = [
-		"m74",
-		"vanguard",
-		"kodiak",
-		"strider",
-		"z30",
-		"t95"
-	];
-	// node_modules/react/cjs/react-jsx-runtime.production.js
-	/**
-	* @license React
-	* react-jsx-runtime.production.js
-	*
-	* Copyright (c) Meta Platforms, Inc. and affiliates.
-	*
-	* This source code is licensed under the MIT license found in the
-	* LICENSE file in the root directory of this source tree.
-	*/
-	var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-		var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-		function jsxProd(type, config, maybeKey) {
-			var key = null;
-			void 0 !== maybeKey && (key = "" + maybeKey);
-			void 0 !== config.key && (key = "" + config.key);
-			if ("key" in config) {
-				maybeKey = {};
-				for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
-			} else maybeKey = config;
-			config = maybeKey.ref;
-			return {
-				$$typeof: REACT_ELEMENT_TYPE,
-				type,
-				key,
-				ref: void 0 !== config ? config : null,
-				props: maybeKey
-			};
-		}
-		exports.Fragment = Symbol.for("react.fragment");
-		exports.jsx = jsxProd;
-		exports.jsxs = jsxProd;
-	}));
-	// src/components/GameHud.tsx
-	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = require_react_jsx_runtime_production();
-	})))();
 	var MAP_HALF = 560;
 	function mapCoord(wx, wz) {
 		return [80 + wx / MAP_HALF * 76, 80 + wz / MAP_HALF * 76];
@@ -15987,7 +16894,7 @@
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								"data-battle-mode-selector": "true",
-								className: "pointer-events-auto grid grid-cols-3 gap-1.5 w-full",
+								className: "pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full",
 								children: [
 									{
 										id: "combined",
@@ -16003,6 +16910,11 @@
 										id: "air",
 										label: "تمام‌هوایی",
 										desc: "جنگ جت‌ها"
+									},
+									{
+										id: "tdm",
+										label: "تیم‌دث‌مچ",
+										desc: "۲۵ امتیاز"
 									}
 								].map((bm) => {
 									const active = hud.battleSubMode === bm.id;
@@ -16035,7 +16947,7 @@
 										onStartBattle();
 									},
 									className: "pointer-events-auto cursor-pointer flex items-center justify-center gap-2.5 px-7 py-3 text-base font-extrabold tracking-wide text-[#19120c] bg-[#e36434] hover:bg-[#f27846] active:scale-[0.98] transition-transform rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-[#ffb085]",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Swords, { className: "w-5 h-5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.battleSubMode === "air" ? "ورود به جنگ هوایی" : hud.battleSubMode === "ground" ? "ورود به جنگ زمینی" : "ورود به نبرد ترکیبی" })]
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Swords, { className: "w-5 h-5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.battleSubMode === "air" ? "ورود به جنگ هوایی" : hud.battleSubMode === "ground" ? "ورود به جنگ زمینی" : hud.battleSubMode === "tdm" ? "ورود به تیم‌دث‌مچ" : "ورود به نبرد ترکیبی" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									"data-start": "true",
@@ -16160,36 +17072,36 @@
 									e.currentTarget.blur();
 									onSelectTank(tid);
 								},
-								className: `cursor-pointer p-2.5 border text-right transition-colors ${selected ? "hud-plate-strong border-[#e3b459] shadow-[0_0_20px_rgba(227,180,89,0.28)]" : "bg-[#1a1610]/82 border-[#5c4f37]/70 hover:border-[#b59454] text-[#d5c5a2]"}`,
+								className: `cursor-pointer p-1.5 sm:p-2.5 border text-right transition-colors ${selected ? "hud-plate-strong border-[#e3b459] shadow-[0_0_20px_rgba(227,180,89,0.28)]" : "bg-[#1a1610]/82 border-[#5c4f37]/70 hover:border-[#b59454] text-[#d5c5a2]"}`,
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between gap-1.5",
+										className: "flex items-center justify-between gap-1",
 										dir: "ltr",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "font-tactical text-[10px] text-[#e3b459]",
+											className: "font-tactical text-[9px] sm:text-[10px] text-[#e3b459] whitespace-nowrap",
 											children: [
 												"[F",
 												idx + 1,
 												"]"
 											]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-tactical text-[10px] px-1.5 py-0.5 bg-[#0f0c08]/75 text-[#d4b882]",
+											className: "font-tactical text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.5 bg-[#0f0c08]/75 text-[#d4b882] whitespace-nowrap",
 											children: t.caliberLabel
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-baseline justify-between mt-1.5 gap-1",
+										className: "flex items-baseline justify-between mt-1 sm:mt-1.5 gap-1",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-tactical text-sm font-extrabold text-[#fbf3e2]",
+											className: "font-tactical text-xs sm:text-sm font-extrabold text-[#fbf3e2] whitespace-nowrap",
 											dir: "ltr",
 											children: t.code
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[10px] font-semibold text-[#e3c992] truncate",
+											className: "text-[9px] sm:text-[10px] font-semibold text-[#e3c992] truncate",
 											children: t.classFa
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "mt-2 h-1 bg-[#2e261c] flex overflow-hidden",
+										className: "mt-1.5 sm:mt-2 h-1 bg-[#2e261c] flex overflow-hidden",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											className: "h-full bg-[#e3b459]",
 											style: { width: `${t.firepowerRating}%` }
@@ -16520,14 +17432,74 @@
 				}),
 				hud.mode === "battle" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					"data-battle-scoreboard": "true",
-					className: "pointer-events-none fixed top-3 inset-x-0 flex flex-col items-center gap-1.5",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "hud-plate-strong px-3.5 py-1.5 flex items-center gap-3 border border-[#e3b459]/45",
-						children: [
+					className: "pointer-events-none fixed top-[78px] sm:top-2.5 lg:top-3 inset-x-0 flex flex-col items-center gap-1 lg:gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "hud-plate-strong px-2 py-1 lg:px-3.5 lg:py-1.5 flex items-center gap-2 lg:gap-3 border border-[#e3b459]/45",
+						children: hud.battleSubMode === "tdm" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col items-start gap-0.5 min-w-[78px]",
+								className: "flex flex-col items-start gap-0.5 min-w-[74px] lg:min-w-[92px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between w-full text-[10px]",
+									className: "flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-bold text-[#65e68b]",
+										children: "خودی"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-tactical text-xs lg:text-sm font-extrabold text-[#e5ffec] tabular-nums",
+										dir: "ltr",
+										children: [
+											hud.tdmAllyKills,
+											"/",
+											hud.tdmTargetKills
+										]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-full h-1.5 bg-[#192b1f] overflow-hidden",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-full bg-[#45e68b] transition-all duration-300",
+										style: { width: `${Math.min(100, hud.tdmAllyKills / Math.max(1, hud.tdmTargetKills) * 100)}%` }
+									})
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col items-center px-2 lg:px-3 border-x border-[#5c4f37]/50",
+								dir: "ltr",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-tactical text-[10px] lg:text-xs font-extrabold text-[#ffd269]",
+									children: "TDM"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[8px] font-bold text-[#cbb992]",
+									children: "VS"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col items-end gap-0.5 min-w-[74px] lg:min-w-[92px]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-tactical text-xs lg:text-sm font-extrabold text-[#ffe2de] tabular-nums",
+										dir: "ltr",
+										children: [
+											hud.tdmEnemyKills,
+											"/",
+											hud.tdmTargetKills
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-bold text-[#ff5c48]",
+										children: "دشمن"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-full h-1.5 bg-[#2e120e] overflow-hidden flex justify-end",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-full bg-[#ff4b38] transition-all duration-300",
+										style: { width: `${Math.min(100, hud.tdmEnemyKills / Math.max(1, hud.tdmTargetKills) * 100)}%` }
+									})
+								})]
+							})
+						] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col items-start gap-0.5 min-w-[66px] lg:min-w-[78px]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-bold text-[#65e68b]",
 										children: [
@@ -16541,7 +17513,7 @@
 										children: hud.allyTickets
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "w-full h-1.5 bg-[#192b1f] overflow-hidden",
+									className: "w-full h-1 lg:h-1.5 bg-[#192b1f] overflow-hidden",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "h-full bg-[#45e68b] transition-all duration-300",
 										style: { width: `${Math.min(100, hud.allyTickets / 1e3 * 100)}%` }
@@ -16549,21 +17521,21 @@
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center gap-1.5 px-2.5 border-x border-[#5c4f37]/50",
+								className: "flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-2.5 border-x border-[#5c4f37]/50",
 								dir: "ltr",
 								children: hud.captureZones.map((zone) => {
 									const borderColor = zone.owner === "ally" ? "border-[#45e68b] bg-[#0f2b1c] text-[#65f0a2]" : zone.owner === "enemy" ? "border-[#ff4b38] bg-[#2e120e] text-[#ff7c6b]" : "border-[#e3b459]/70 bg-[#1f1a12] text-[#f5e7c9]";
 									return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										"data-zone-badge": zone.id,
-										className: `relative w-7 h-7 flex items-center justify-center border font-tactical text-xs font-extrabold ${borderColor} ${zone.contested ? "animate-pulse" : ""}`,
+										className: `relative w-5 h-5 lg:w-7 lg:h-7 flex items-center justify-center border font-tactical text-[10px] lg:text-xs font-extrabold ${borderColor} ${zone.contested ? "animate-pulse" : ""}`,
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: zone.id })
 									}, zone.id);
 								})
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col items-end gap-0.5 min-w-[78px]",
+								className: "flex flex-col items-end gap-0.5 min-w-[66px] lg:min-w-[78px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between w-full text-[10px]",
+									className: "flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "font-tactical font-bold text-[#ffe2de] tabular-nums",
 										dir: "ltr",
@@ -16577,28 +17549,28 @@
 										]
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "w-full h-1.5 bg-[#2e120e] overflow-hidden flex justify-end",
+									className: "w-full h-1 lg:h-1.5 bg-[#2e120e] overflow-hidden flex justify-end",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "h-full bg-[#ff4b38] transition-all duration-300",
 										style: { width: `${Math.min(100, hud.enemyTickets / 1e3 * 100)}%` }
 									})
 								})]
 							})
-						]
+						] })
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2 text-[10px] font-bold flex-wrap justify-center",
+						className: "flex items-center gap-1 lg:gap-2 text-[9px] lg:text-[10px] font-bold flex-wrap justify-center",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "hud-plate px-2.5 py-0.5 text-[#e3b459]",
+								className: "hud-plate px-1.5 lg:px-2.5 py-0.5 text-[#e3b459]",
 								children: [
 									"موج ",
 									hud.wave,
-									" / ",
+									"/",
 									hud.maxWaves
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "hud-plate px-2 py-0.5 text-[#b5f2c9]",
+								className: "hidden lg:inline hud-plate px-2 py-0.5 text-[#b5f2c9]",
 								children: [
 									"پیاده: ",
 									hud.infantryAlliesAlive,
@@ -16607,28 +17579,28 @@
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "hud-plate px-2.5 py-0.5 font-tactical text-[#ffe8b3]",
+								className: "hud-plate px-1.5 lg:px-2.5 py-0.5 font-tactical text-[#ffe8b3]",
 								dir: "ltr",
-								children: ["KILLS: ", hud.kills]
+								children: ["K:", hud.kills]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								"data-sp-counter": "true",
-								className: "hud-plate px-2.5 py-0.5 font-tactical text-[#62f2ff] border-[#62f2ff]/60",
+								className: "hud-plate px-1.5 lg:px-2.5 py-0.5 font-tactical text-[#62f2ff] border-[#62f2ff]/60",
 								dir: "ltr",
-								children: ["SP: ", hud.scoreSp]
+								children: ["SP:", hud.scoreSp]
 							}),
 							hud.comboCount >= 2 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								"data-combo-badge": "true",
-								className: "hud-plate-strong px-2.5 py-0.5 font-tactical text-[#ffd269] border-[#ffd269] animate-pulse",
+								className: "hud-plate-strong px-2 lg:px-2.5 py-0.5 font-tactical text-[#ffd269] border-[#ffd269] animate-pulse",
 								dir: "ltr",
-								children: ["STREAK ×", hud.comboCount]
+								children: ["×", hud.comboCount]
 							})
 						]
 					})]
 				}),
 				hud.mode === "battle" && hud.killFeed.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"data-kill-feed": "true",
-					className: "pointer-events-none fixed top-16 left-4 flex flex-col gap-1 items-start max-w-[260px]",
+					className: "hidden lg:flex pointer-events-none fixed top-16 left-4 flex-col gap-1 items-start max-w-[260px]",
 					children: hud.killFeed.map((entry) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: `hud-plate px-2.5 py-1 flex items-center gap-1.5 text-[10px] font-bold border ${entry.team === "ally" ? "border-[#65e68b]/55 text-[#e5ffec]" : entry.team === "air" ? "border-[#62f2ff]/60 text-[#d6fbff]" : entry.team === "combo" ? "border-[#ffd269]/75 text-[#fff2c4]" : "border-[#ff5c48]/60 text-[#ffe2de]"}`,
 						children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16651,13 +17623,13 @@
 				}),
 				hud.phase === "playing" && hud.missileIncomingWarning && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"data-missile-warning": "true",
-					className: "pointer-events-none fixed top-32 inset-x-0 flex justify-center",
+					className: "pointer-events-none fixed top-[188px] sm:top-[116px] lg:top-32 inset-x-0 flex justify-center px-2",
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "px-4 py-1.5 bg-[#380b08]/92 border-2 border-[#ff3b2f] animate-pulse flex items-center gap-2 text-[#ffe5dc] font-extrabold text-xs",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "w-4 h-4 text-[#ffd269]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-							"هشدار! موشک هدایت‌شونده در حال نزدیک شدن (",
+						className: "px-3 lg:px-4 py-1 lg:py-1.5 bg-[#380b08]/92 border-2 border-[#ff3b2f] animate-pulse flex items-center gap-2 text-[#ffe5dc] font-extrabold text-[10px] lg:text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ffd269]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+							"هشدار موشک (",
 							hud.missileIncomingCount,
-							") — کلید [X] فلیر"
+							") — فلیر بزنید"
 						] })]
 					})
 				}),
@@ -16667,9 +17639,9 @@
 					const jHpColor = jHpPct > 55 ? "#65e68b" : jHpPct > 28 ? "#e3b459" : "#ff4d3b";
 					return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"data-aircraft-hud": "true",
-						className: "pointer-events-none fixed top-20 inset-x-0 flex justify-center",
+						className: "pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2",
 						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "hud-plate-strong px-2.5 sm:px-4 py-1 sm:py-1.5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 border border-[#62f2ff]",
+							className: "hud-plate-strong px-2 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-1 text-[#62f2ff] font-bold text-[11px] sm:text-xs",
@@ -16824,11 +17796,50 @@
 						})]
 					})] });
 				})(),
+				hud.phase === "playing" && hud.playerClass === "tank" && hud.tankId === "z30" && hud.aircraftMode === "none" && hud.aircraftLockState !== "none" && hud.aircraftLockTargetLabel && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "pointer-events-none fixed inset-0 flex flex-col items-center justify-center gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+						viewBox: "0 0 96 96",
+						className: "w-24 h-24 opacity-95",
+						"aria-hidden": "true",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "48",
+							cy: "48",
+							r: "34",
+							fill: "none",
+							stroke: hud.aircraftLockState === "locked" ? "#ff3b2f" : "#62f2ff",
+							strokeWidth: hud.aircraftLockState === "locked" ? "2.6" : "1.4",
+							strokeDasharray: hud.aircraftLockState === "locked" ? void 0 : "6 5"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "48",
+							cy: "48",
+							r: "24",
+							fill: "none",
+							stroke: hud.aircraftLockState === "locked" ? "#ff3b2f" : "#ffd269",
+							strokeWidth: "2.6",
+							strokeDasharray: `${Math.round(hud.aircraftLockProgress * 151)} 160`,
+							transform: "rotate(-90 48 48)"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						"data-z30-lock-badge": "true",
+						className: `px-2.5 py-0.5 border font-tactical text-[11px] font-extrabold ${hud.aircraftLockState === "locked" ? "bg-[#380b08]/92 border-[#ff3b2f] text-[#ff8675]" : "bg-[#10242c]/90 border-[#62f2ff] text-[#62f2ff]"}`,
+						dir: "ltr",
+						children: [
+							"SAM ",
+							hud.aircraftLockState === "locked" ? "LOCKED" : "LOCKING",
+							" · ",
+							hud.aircraftLockTargetLabel,
+							" · ",
+							hud.aircraftLockTargetDistM,
+							"M [F]"
+						]
+					})]
+				}),
 				hud.aircraftMode === "heli_pilot" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"data-heli-hud": "true",
-					className: "pointer-events-none fixed top-20 inset-x-0 flex justify-center",
+					className: "pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2",
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "hud-plate-strong px-4 py-1.5 flex items-center gap-4 border border-[#62f2ff]",
+						className: "hud-plate-strong px-2.5 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-1.5 text-[#62f2ff] font-bold text-xs",
@@ -16902,7 +17913,7 @@
 					})
 				}),
 				hud.hitBanner && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: `pointer-events-none fixed ${hud.aircraftMode === "pilot" || hud.aircraftMode === "heli_pilot" ? "top-32" : hud.mode === "battle" ? "top-24" : "top-16"} inset-x-0 flex justify-center`,
+					className: `pointer-events-none fixed ${hud.aircraftMode === "pilot" || hud.aircraftMode === "heli_pilot" ? "top-[188px] sm:top-[116px] lg:top-32" : hud.mode === "battle" ? "top-[146px] sm:top-[78px] lg:top-24" : "top-[78px] sm:top-[68px] lg:top-16"} inset-x-0 flex justify-center px-2`,
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						"data-hit-banner": hud.hitBanner.kind,
 						className: `hud-plate-strong px-5 py-2 flex items-center gap-3 border-2 ${hud.hitBanner.kind === "combo" ? "border-[#ffd269] bg-[#30200b]/95 shadow-[0_0_24px_rgba(255,210,105,0.35)]" : hud.hitBanner.kind === "kill" ? "border-[#ff523d] bg-[#2a120e]/94" : hud.hitBanner.kind === "damage" ? "border-[#ff3b2f] bg-[#2b0f0c]/92" : hud.hitBanner.kind === "capture" ? "border-[#45e68b] bg-[#0e2618]/94" : hud.hitBanner.kind === "air" ? "border-[#ffd269] bg-[#29210e]/94" : hud.hitBanner.kind === "tactical" ? "border-[#62f2ff] bg-[#0e2226]/94" : hud.hitBanner.kind === "steel" ? "border-[#e3b459]" : hud.hitBanner.kind === "prop" ? "border-[#ff7e47]" : "border-[#99a1a6]"}`,
@@ -16986,46 +17997,46 @@
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "fixed top-2.5 right-2.5 sm:top-4 sm:right-4 flex flex-col items-end gap-1.5",
+					className: "fixed top-2.5 right-2.5 lg:top-4 lg:right-4 flex flex-col items-end gap-1 lg:gap-1.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-stretch gap-1.5 sm:gap-2",
+						className: "flex items-stretch gap-1 lg:gap-2",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "hud-plate px-2.5 py-1.5 sm:px-3 sm:py-2 flex flex-col justify-between min-w-[74px] sm:min-w-[82px]",
+								className: "hud-plate px-2 py-1 lg:px-3 lg:py-2 flex flex-col justify-between min-w-[68px] lg:min-w-[82px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-[9px] sm:text-[10px] tracking-widest text-[#e3b459] font-semibold",
+									className: "text-[8px] lg:text-[10px] tracking-widest text-[#e3b459] font-semibold truncate max-w-[96px] lg:max-w-none",
 									children: hud.aircraftMode === "heli_pilot" ? "بالگرد تهاجمی" : hud.aircraftMode === "pilot" ? JET_SPECS[hud.jetId].classFa : hud.playerClass === "infantry" ? "کماندو ضدزره" : activeTank.classFa
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-baseline gap-1",
 									dir: "ltr",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-tactical text-base sm:text-lg font-bold leading-none text-[#fbf3e2]",
+										className: "font-tactical text-sm lg:text-lg font-bold leading-none text-[#fbf3e2]",
 										children: hud.aircraftMode === "heli_pilot" ? "H-52" : hud.aircraftMode === "pilot" ? JET_SPECS[hud.jetId].code : hud.playerClass === "infantry" ? "SOF" : activeTank.code
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-tactical text-[9px] sm:text-[10px] text-[#c7b38a]",
+										className: "font-tactical text-[8px] lg:text-[10px] text-[#c7b38a]",
 										children: hud.aircraftMode === "heli_pilot" ? "30mm+ATGM" : hud.aircraftMode === "pilot" ? JET_SPECS[hud.jetId].armLabel.split(" · ")[0] : hud.playerClass === "infantry" ? hud.infantryWeapon === "rpg" ? "RPG-84" : "5.56mm" : activeTank.caliberLabel
 									})]
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "hud-plate px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col justify-between min-w-[54px] sm:min-w-[70px]",
+								className: "hud-plate px-2 py-1 lg:px-3 lg:py-2 flex flex-col justify-between min-w-[48px] lg:min-w-[70px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-[9px] sm:text-[10px] tracking-widest text-[#d4b882] font-semibold",
+									className: "text-[8px] lg:text-[10px] tracking-widest text-[#d4b882] font-semibold",
 									children: "سرعت"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-baseline gap-1",
 									dir: "ltr",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-tactical text-lg sm:text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums",
+										className: "font-tactical text-base lg:text-2xl font-bold leading-none text-[#fbf3e2] tabular-nums",
 										children: hud.speedKmh
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "hidden sm:inline font-tactical text-[10px] text-[#c7b38a]",
+										className: "hidden lg:inline font-tactical text-[10px] text-[#c7b38a]",
 										children: "KM/H"
 									})]
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "hidden sm:flex hud-plate px-3 py-2 flex-col justify-between min-w-[68px]",
+								className: "hidden lg:flex hud-plate px-3 py-2 flex-col justify-between min-w-[68px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-[10px] tracking-widest text-[#d4b882] font-semibold",
 									children: "برد"
@@ -17042,7 +18053,7 @@
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "hidden md:flex hud-plate px-3 py-2 flex-col justify-between min-w-[70px]",
+								className: "hidden lg:flex hud-plate px-3 py-2 flex-col justify-between min-w-[70px]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-[10px] tracking-widest text-[#d4b882] font-semibold",
 									children: "شلیک / هدف"
@@ -17067,7 +18078,7 @@
 							})
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex md:hidden hud-plate px-2 py-1 items-center gap-2 min-w-[132px]",
+						className: "flex lg:hidden hud-plate px-2 py-0.5 items-center gap-1.5 min-w-[122px]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-[9px] text-[#d4b882] font-bold",
@@ -17092,7 +18103,7 @@
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "fixed top-2.5 left-2.5 sm:top-4 sm:left-4 flex items-center gap-1.5 sm:gap-2 pointer-events-auto",
+					className: "fixed top-2.5 left-2.5 lg:top-4 lg:left-4 flex items-center gap-1 lg:gap-2 pointer-events-auto",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -17103,15 +18114,15 @@
 								e.currentTarget.blur();
 								onToggleClassSwitcher();
 							},
-							className: "hud-plate px-2.5 sm:px-3 h-9 sm:h-10 flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#e3b459] hover:border-[#e3b459] cursor-pointer",
+							className: "hud-plate px-2 lg:px-3 h-9 lg:h-10 flex items-center gap-1 text-[11px] lg:text-xs font-bold text-[#e3b459] hover:border-[#e3b459] cursor-pointer whitespace-nowrap",
 							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-3.5 h-3.5 sm:w-4 sm:h-4" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-3.5 h-3.5 lg:w-4 lg:h-4" }),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "hidden sm:inline",
+									className: "hidden lg:inline",
 									children: "تغییر نیرو [H]"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "sm:hidden",
+									className: "lg:hidden",
 									children: "نیرو"
 								})
 							]
@@ -17124,7 +18135,7 @@
 								e.currentTarget.blur();
 								onToggleMute();
 							},
-							className: "hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
+							className: "hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
 							children: hud.muted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 text-[#e07b5a]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[#e3b459]" })
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -17135,7 +18146,7 @@
 								e.currentTarget.blur();
 								onReset();
 							},
-							className: "hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
+							className: "hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" })
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -17146,7 +18157,7 @@
 								e.currentTarget.blur();
 								onTogglePause();
 							},
-							className: "hud-plate w-10 h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
+							className: "hud-plate w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center text-[#f4ead6] hover:border-[#e3b459] cursor-pointer",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-4 h-4" })
 						})
 					]
@@ -17228,7 +18239,7 @@
 					]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "hidden md:flex fixed bottom-3 left-3 flex-col gap-1.5 items-stretch",
+					className: "hidden lg:flex fixed bottom-3 left-3 flex-col gap-1.5 items-stretch",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						"data-active-hp": "true",
 						className: "hud-plate px-2.5 py-1.5 flex flex-col gap-1 min-w-[104px]",
@@ -17626,8 +18637,8 @@
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "hidden lg:flex fixed bottom-3 inset-x-0 flex-col items-center pointer-events-none dock-panel px-3",
-					style: { transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 30px))" },
+					className: "hidden lg:flex fixed bottom-[76px] inset-x-0 flex-col items-center pointer-events-none dock-panel px-3",
+					style: { transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 26px))" },
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-end gap-2",
 						children: [hud.mode === "battle" && hud.dockOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -18344,23 +19355,46 @@
 		});
 	}
 	// src/components/MobileTouchControls.tsx
-	function useIsTouchViewport() {
-		const [isTouch, setIsTouch] = import_react.useState(false);
+	function useTouchState() {
+		const [state, setState] = import_react.useState({
+			isTouch: false,
+			isPortrait: false
+		});
 		import_react.useEffect(() => {
 			const check = () => {
 				const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
 				const small = window.innerWidth <= 920;
 				const hasTouch = navigator.maxTouchPoints > 0;
-				setIsTouch(coarse || hasTouch && window.innerWidth <= 1280 || small);
+				const isTouch = coarse || hasTouch && window.innerWidth <= 1280 || small;
+				const isPortrait = window.innerHeight > window.innerWidth;
+				setState({
+					isTouch,
+					isPortrait
+				});
 			};
 			check();
 			window.addEventListener("resize", check);
-			return () => window.removeEventListener("resize", check);
+			window.addEventListener("orientationchange", check);
+			return () => {
+				window.removeEventListener("resize", check);
+				window.removeEventListener("orientationchange", check);
+			};
 		}, []);
-		return isTouch;
+		return state;
 	}
-	var MobileTouchControls = ({ hud, onVirtualKey, onVirtualFireHeld, onTriggerSmoke, onTriggerRepair, onToggleMg, onToggleZoom, onFireGuidedMissile, onDeployFlares, onDropBomb, onFireHeliMissile, onFireHeliRocket, onSelectInfantryWeapon, onThrowGrenade, onUseMedkit, onToggleAds }) => {
-		const isTouch = useIsTouchViewport();
+	async function requestLandscapeRotation() {
+		try {
+			const el = document.documentElement;
+			if (!document.fullscreenElement) {
+				if (el.requestFullscreen) await el.requestFullscreen();
+				else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+			}
+			const orient = screen.orientation;
+			if (orient?.lock) await orient.lock("landscape");
+		} catch {}
+	}
+	var MobileTouchControls = ({ hud, onVirtualKey, onVirtualFireHeld, onTriggerSmoke, onTriggerRepair, onToggleMg, onToggleZoom, onFireGuidedMissile, onFireZ30Sam, onDeployFlares, onDropBomb, onFireHeliMissile, onFireHeliRocket, onSelectInfantryWeapon, onThrowGrenade, onUseMedkit, onToggleAds }) => {
+		const { isTouch, isPortrait } = useTouchState();
 		const knobRef = import_react.useRef(null);
 		const joyPointerId = import_react.useRef(null);
 		const joyCenter = import_react.useRef({
@@ -18387,7 +19421,7 @@
 				onToggleMg(false);
 			};
 		}, []);
-		if (!isTouch || hud.phase !== "playing" || hud.paused || hud.classSwitcherOpen) return null;
+		if (!isTouch || hud.phase !== "playing" || hud.classSwitcherOpen) return null;
 		const updateDirections = (dx, dy) => {
 			const dead = 14;
 			const w = dy < -14;
@@ -18452,18 +19486,28 @@
 			resetJoystick();
 		};
 		const mode = hud.aircraftMode === "pilot" ? "jet" : hud.aircraftMode === "heli_pilot" ? "heli" : hud.playerClass === "infantry" ? "infantry" : "tank";
-		const chipBtn = "pointer-events-auto select-none touch-none active:scale-95 transition-transform px-2.5 py-2 rounded-md border border-[#e3b459]/45 bg-[#16130e]/85 text-[11px] font-bold text-[#fbf3e2] min-w-[54px] text-center shadow-[0_6px_16px_rgba(0,0,0,0.45)]";
-		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		const isZ30 = mode === "tank" && hud.tankId === "z30";
+		const roundBtn = "pointer-events-auto relative select-none touch-none active:scale-90 transition-transform w-12 h-12 sm:w-13 sm:h-13 rounded-full border bg-[#16130e]/85 flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold text-[#fbf3e2] shadow-[0_6px_16px_rgba(0,0,0,0.48)]";
+		return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [isPortrait && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			type: "button",
+			"data-rotate-landscape": "true",
+			onClick: (e) => {
+				e.stopPropagation();
+				requestLandscapeRotation();
+			},
+			className: "pointer-events-auto fixed top-[148px] left-2.5 z-30 flex items-center gap-1 px-2 py-1 rounded-full bg-[#16130e]/85 border border-[#e3b459]/60 text-[10px] font-bold text-[#f8e6bd] shadow-lg active:scale-95",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCw, { className: "w-3 h-3 text-[#e3b459]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "چرخش افقی" })]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			dir: "ltr",
-			className: "pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-3 pb-3 sm:px-5 sm:pb-5",
+			className: "pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-3 pb-3 sm:px-5 sm:pb-4",
 			style: { paddingBottom: "max(12px, env(safe-area-inset-bottom))" },
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex flex-col items-center gap-1.5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-1.5",
+					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
-						className: `${chipBtn} flex items-center justify-center gap-1`,
+						className: `${roundBtn} border-[#f2c15f]/65 w-11 h-11`,
 						onPointerDown: (e) => {
 							e.stopPropagation();
 							onVirtualKey("ShiftLeft", true);
@@ -18473,10 +19517,13 @@
 							onVirtualKey("ShiftLeft", false);
 						},
 						onPointerCancel: () => onVirtualKey("ShiftLeft", false),
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "w-3.5 h-3.5 text-[#f2c15f]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "توربو" })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "w-4 h-4 text-[#f2c15f]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "leading-none",
+							children: "توربو"
+						})]
 					}), mode === "jet" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
-						className: chipBtn,
+						className: `${roundBtn} border-[#62f2ff]/60 w-11 h-11`,
 						onPointerDown: (e) => {
 							e.stopPropagation();
 							onVirtualKey("ControlLeft", true);
@@ -18486,7 +19533,10 @@
 							onVirtualKey("ControlLeft", false);
 						},
 						onPointerCancel: () => onVirtualKey("ControlLeft", false),
-						children: "ترمز"
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] leading-none",
+							children: "ترمز"
+						})
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					onPointerDown: handleJoyDown,
@@ -18494,10 +19544,10 @@
 					onPointerUp: handleJoyUp,
 					onPointerCancel: handleJoyUp,
 					onLostPointerCapture: handleJoyUp,
-					className: "pointer-events-auto touch-none relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#16130e]/60 border-2 border-[#e3b459]/45 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.45)]",
+					className: "pointer-events-auto touch-none relative w-28 h-28 sm:w-30 sm:h-30 rounded-full bg-[#16130e]/60 border-2 border-[#e3b459]/45 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.45)]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-12 h-12 rounded-full border border-[#e3b459]/25 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						ref: knobRef,
-						className: "absolute w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#e3b459]/75 border-2 border-[#fff4d8] shadow-[0_4px_12px_rgba(0,0,0,0.5)] pointer-events-none"
+						className: "absolute w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#e3b459]/75 border-2 border-[#fff4d8] shadow-[0_4px_12px_rgba(0,0,0,0.5)] pointer-events-none"
 					})]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -18508,48 +19558,36 @@
 						mode === "jet" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} border-[#62f2ff]/60 text-[#dcfbff]`,
+								className: `${roundBtn} border-[#62f2ff]/70 text-[#dcfbff] ${hud.aircraftLockState === "locked" ? "animate-pulse shadow-[0_0_16px_rgba(98,242,255,0.65)]" : ""}`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onFireGuidedMissile();
 								},
-								children: [
-									"موشک (",
-									hud.aircraftMissilesLeft,
-									")"
-								]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-4 h-4 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.aircraftMissilesLeft })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} border-[#f2c15f]/60 text-[#fff3cf]`,
+								className: `${roundBtn} border-[#f2c15f]/70 text-[#fff3cf] ${hud.missileIncomingWarning ? "animate-pulse" : ""}`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onDeployFlares();
 								},
-								children: [
-									"فلیر (",
-									hud.aircraftFlaresLeft,
-									")"
-								]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-4 h-4 text-[#f2c15f]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.aircraftFlaresLeft })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} col-span-2 border-[#ff8b52]/60 text-[#ffe6d6]`,
+								className: `${roundBtn} border-[#ff8b52]/70 text-[#ffe6d6] col-span-2 justify-self-end`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onDropBomb();
 								},
-								children: [
-									"بمب (",
-									hud.aircraftBombsLeft,
-									")"
-								]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bomb, { className: "w-4 h-4 text-[#ff8b52]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.aircraftBombsLeft })]
 							})
 						] }),
 						mode === "heli" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#e3b459]/55`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onVirtualKey("KeyE", true);
@@ -18559,11 +19597,11 @@
 									onVirtualKey("KeyE", false);
 								},
 								onPointerCancel: () => onVirtualKey("KeyE", false),
-								children: "بالا ▲"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, { className: "w-4 h-4 text-[#e3b459]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "بالا" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#e3b459]/55`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onVirtualKey("KeyQ", true);
@@ -18573,77 +19611,78 @@
 									onVirtualKey("KeyQ", false);
 								},
 								onPointerCancel: () => onVirtualKey("KeyQ", false),
-								children: "پایین ▼"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-4 h-4 text-[#e3b459]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "پایین" })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} border-[#62f2ff]/60 text-[#dcfbff]`,
+								className: `${roundBtn} border-[#62f2ff]/70 text-[#dcfbff]`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onFireHeliMissile();
 								},
-								children: [
-									"موشک (",
-									hud.heliMissilesLeft,
-									")"
-								]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-4 h-4 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.heliMissilesLeft })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} border-[#ff8b52]/60 text-[#ffe6d6]`,
+								className: `${roundBtn} border-[#ff8b52]/70 text-[#ffe6d6]`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onFireHeliRocket();
 								},
-								children: [
-									"راکت (",
-									hud.heliRocketsLeft,
-									")"
-								]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4 h-4 text-[#ff8b52]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.heliRocketsLeft })]
 							})
 						] }),
 						mode === "infantry" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#ffd269]/65`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onSelectInfantryWeapon(hud.infantryWeapon === "rpg" ? "rifle" : "rpg");
 								},
-								children: hud.infantryWeapon === "rpg" ? "تفنگ" : "RPG"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-4 h-4 text-[#ffd269]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: hud.infantryWeapon === "rpg" ? "تفنگ" : "RPG" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#62f2ff]/60`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onToggleAds();
 								},
-								children: "نشانه"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-4 h-4 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "زوم" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#ff8b52]/65`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onThrowGrenade();
 								},
-								children: "نارنجک"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bomb, { className: "w-4 h-4 text-[#ff8b52]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نارنجک" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#65e68b]/65`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onUseMedkit();
 								},
-								children: "درمان"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: "w-4 h-4 text-[#65e68b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "درمان" })]
 							})
 						] }),
 						mode === "tank" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							isZ30 ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								"data-mobile-z30-sam": "true",
+								className: `${roundBtn} border-[#62f2ff] text-[#dcfbff] ${hud.aircraftLockState === "locked" ? "animate-pulse shadow-[0_0_16px_rgba(98,242,255,0.75)]" : ""}`,
+								onPointerDown: (e) => {
+									e.stopPropagation();
+									onFireZ30Sam();
+								},
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Rocket, { className: "w-4 h-4 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["SAM ", hud.z30MissilesLeft] })]
+							}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								className: `${roundBtn} border-[#ffd269]/60`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onToggleMg(true);
@@ -18653,34 +19692,34 @@
 									onToggleMg(false);
 								},
 								onPointerCancel: () => onToggleMg(false),
-								children: "رگبار"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-4 h-4 text-[#ffd269]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رگبار" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#e3b459]/65`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onToggleZoom();
 								},
-								children: "زوم"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, { className: "w-4 h-4 text-[#e3b459]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "زوم" })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: `${chipBtn} flex items-center justify-center gap-1`,
+								className: `${roundBtn} border-[#62f2ff]/60`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onTriggerSmoke();
 								},
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-3 h-3 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "دود" })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-4 h-4 text-[#62f2ff]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "دود" })]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
-								className: chipBtn,
+								className: `${roundBtn} border-[#65e68b]/60`,
 								onPointerDown: (e) => {
 									e.stopPropagation();
 									onTriggerRepair();
 								},
-								children: "تعمیر"
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Wrench, { className: "w-4 h-4 text-[#65e68b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تعمیر" })]
 							})
 						] })
 					]
@@ -18704,7 +19743,7 @@
 					})]
 				})]
 			})]
-		});
+		})] });
 	};
 	/**
 	* @license
@@ -65023,6 +66062,9 @@ void main() {
 			this.scoreSp = 100;
 			this.allyTickets = 1e3;
 			this.enemyTickets = 1e3;
+			this.tdmAllyKills = 0;
+			this.tdmEnemyKills = 0;
+			this.tdmTargetKills = 25;
 			this.ticketDrainAccum = 0;
 			this.captureZones = CAPTURE_ZONES.map((z) => ({
 				id: z.id,
@@ -65080,6 +66122,13 @@ void main() {
 			this.missileIncomingCount = 0;
 			this.heliOrdnance = [];
 			this.z30BarrelSide = 1;
+			this.z30MaxMissiles = 6;
+			this.z30MissilesLeft = 6;
+			this.z30MissileCd = 0;
+			this.z30ReloadTimer = 0;
+			this.rmbZoomHeld = false;
+			this.rmbDownX = 0;
+			this.rmbDownY = 0;
 			this.fallingBombs = [];
 			this.minimapSnap = {
 				playerX: 0,
@@ -65192,6 +66241,12 @@ void main() {
 			this._localDir = new Vector3();
 			this._projTmp = new Vector3();
 			this._barrelHitPoint = new Vector3();
+			this.onOrientationChange = () => {
+				this.handleResize();
+				window.setTimeout(() => {
+					if (!this.disposed) this.handleResize();
+				}, 180);
+			};
 			this.onKeyDown = (e) => {
 				const code = e.code;
 				if ([
@@ -65290,6 +66345,7 @@ void main() {
 					else if (code === "KeyF") {
 						if (this.aircraftMode === "heli_pilot") this.fireHeliMissile();
 						else if (this.aircraftMode === "pilot") this.fireGuidedMissile();
+						else if (this.selectedClass === "tank" && this.activeTankId === "z30") this.fireZ30SamMissile();
 						else this.toggleShellCam();
 					} else if (code === "KeyT") this.toggleSlowMo();
 					else if (code === "KeyR") {
@@ -65374,6 +66430,9 @@ void main() {
 					this.lastDragX = e.clientX;
 					this.lastDragY = e.clientY;
 					if (e.button === 2) {
+						this.rmbDownX = e.clientX;
+						this.rmbDownY = e.clientY;
+						this.rmbZoomHeld = true;
 						if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
 							this.commandoAds = true;
 							this.emitHud();
@@ -65391,6 +66450,24 @@ void main() {
 			};
 			this.onPointerUp = (e) => {
 				if (e.pointerType !== "touch") this.pointerDown = false;
+				if (e.button === 2) {
+					const wasQuickClick = this.rmbZoomHeld && Math.hypot(e.clientX - this.rmbDownX, e.clientY - this.rmbDownY) < 9;
+					this.rmbZoomHeld = false;
+					if (wasQuickClick && this.selectedClass === "tank" && this.aircraftMode === "none" && this.phase === "playing") {
+						if (this.cameraMode === "gunner") {
+							if (this.gunnerZoom === 1) this.gunnerZoom = 2;
+							else {
+								this.gunnerZoom = 1;
+								this.cameraMode = "chase";
+							}
+						} else {
+							this.cameraMode = "gunner";
+							this.gunnerZoom = 2;
+						}
+						this.camInit = false;
+						this.emitHud();
+					}
+				}
 				this.isDraggingOrbit = false;
 				if (this.commandoAds && this.selectedClass === "infantry" && e.pointerType !== "touch") {
 					this.commandoAds = false;
@@ -65544,6 +66621,7 @@ void main() {
 											const reward = bot.isCommander ? 270 : 150;
 											this.scoreSp += reward;
 											this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+											this.recordTdmKill("ally");
 											artyKills++;
 											this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
 											this.effects.spawnAmmoRackExplosion(this._v3);
@@ -65920,6 +66998,7 @@ void main() {
 													this.commandoState.alive = false;
 													this.commandoDeadTimer = 2.2;
 													this.allyTickets = Math.max(0, this.allyTickets - 25);
+													this.recordTdmKill("enemy");
 													this.showHitBanner("damage", "کماندو مجروح شد · بازگشت به خط مقدم...", "RESPAWNING", 2.1);
 												}
 											} else {
@@ -65994,6 +67073,7 @@ void main() {
 											if (fu.hp <= 0) {
 												fu.alive = false;
 												this.allyTickets = Math.max(0, this.allyTickets - 45);
+												this.recordTdmKill("enemy");
 												if (tid === this.activeTankId) {
 													if (TANK_ORDER.find((id) => this.fleet[id].alive)) this.autoSwitchTimer = 1.15;
 													else this.setPhase("defeat");
@@ -66013,6 +67093,7 @@ void main() {
 												bot.alive = false;
 												this.kills++;
 												this.enemyTickets = Math.max(0, this.enemyTickets - 75);
+												this.recordTdmKill("ally");
 												this.pushKillFeed(`جوخه RPG یار ⟵ ${bot.spec.code}`, "ally");
 												this.syncEnemyTransform(bot);
 												this.checkWaveAdvance();
@@ -66072,17 +67153,19 @@ void main() {
 								}
 							}
 							this.world.setZoneVisuals(this.captureZones);
-							this.ticketDrainAccum += simDt;
-							if (this.ticketDrainAccum >= .5) {
-								let allyZones = 0;
-								let enemyZones = 0;
-								for (let z = 0; z < this.captureZones.length; z++) if (this.captureZones[z].owner === "ally") allyZones++;
-								else if (this.captureZones[z].owner === "enemy") enemyZones++;
-								if (allyZones > enemyZones) this.enemyTickets = Math.max(0, this.enemyTickets - (allyZones - enemyZones) * 4.5);
-								else if (enemyZones > allyZones) this.allyTickets = Math.max(0, this.allyTickets - (enemyZones - allyZones) * 4);
-								this.ticketDrainAccum = 0;
-								if (this.enemyTickets <= 0) this.setPhase("victory");
-								else if (this.allyTickets <= 0) this.setPhase("defeat");
+							if (this.battleSubMode !== "tdm") {
+								this.ticketDrainAccum += simDt;
+								if (this.ticketDrainAccum >= .5) {
+									let allyZones = 0;
+									let enemyZones = 0;
+									for (let z = 0; z < this.captureZones.length; z++) if (this.captureZones[z].owner === "ally") allyZones++;
+									else if (this.captureZones[z].owner === "enemy") enemyZones++;
+									if (allyZones > enemyZones) this.enemyTickets = Math.max(0, this.enemyTickets - (allyZones - enemyZones) * 4.5);
+									else if (enemyZones > allyZones) this.allyTickets = Math.max(0, this.allyTickets - (enemyZones - allyZones) * 4);
+									this.ticketDrainAccum = 0;
+									if (this.enemyTickets <= 0) this.setPhase("victory");
+									else if (this.allyTickets <= 0) this.setPhase("defeat");
+								}
 							}
 							if (this.battleSubMode !== "ground") {
 								this.allySupportTimer -= simDt;
@@ -66097,6 +67180,7 @@ void main() {
 										if (target.hp <= 0 && target.alive) {
 											target.alive = false;
 											this.enemyTickets = Math.max(0, this.enemyTickets - 85);
+											this.recordTdmKill("ally");
 											this._v3.set(target.state.x, groundHeightAt(target.state.x, target.state.z), target.state.z);
 											this.effects.spawnAmmoRackExplosion(this._v3);
 											this.pushKillFeed(`پشتیبانی هوایی خودی تانک دشمن ${target.spec.code} را منهدم کرد! (+150 SP)`, "ally");
@@ -66178,6 +67262,7 @@ void main() {
 											const reward = bot.isCommander ? 270 : 150;
 											this.scoreSp += reward;
 											this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+											this.recordTdmKill("ally");
 											this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
 											this.effects.spawnAmmoRackExplosion(this._v3);
 											this.pushKillFeed(`نارنجک کماندو ⟵ ${bot.spec.code} (+${reward} SP)`, "ally");
@@ -66329,6 +67414,7 @@ void main() {
 											const reward = bot.isCommander ? 270 : 150;
 											this.scoreSp += reward;
 											this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+											this.recordTdmKill("ally");
 											this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
 											this.effects.spawnAmmoRackExplosion(this._v3);
 											const srcTag = ord.kind === "hellfire" ? "H-52 موشک" : ord.kind === "hydra" ? "H-52 راکت" : "کماندو آرپی‌جی";
@@ -66494,6 +67580,45 @@ void main() {
 								this.aircraftRig.root.position.set(this.aircraftState.x, this.aircraftState.y, this.aircraftState.z);
 								this.aircraftRig.root.rotation.order = "YXZ";
 								this.aircraftRig.root.rotation.set(this.aircraftState.pitch, this.aircraftState.yaw, this.aircraftState.roll);
+							}
+						} else if (this.phase === "playing" && this.selectedClass === "tank" && this.activeTankId === "z30" && this.aircraftMode === "none") {
+							this.z30MissileCd = Math.max(0, this.z30MissileCd - rawDt);
+							if (this.z30MissilesLeft < this.z30MaxMissiles) {
+								this.z30ReloadTimer -= rawDt;
+								if (this.z30ReloadTimer <= 0) {
+									this.z30MissilesLeft++;
+									this.z30ReloadTimer = this.z30MissilesLeft < this.z30MaxMissiles ? 9 : 0;
+								}
+							}
+							const u = this.activeUnit;
+							this.tankRig.getMuzzleWorld(this._v1, this._forward);
+							const airCandidates = [];
+							for (let ji = 0; ji < this.aiJets.length; ji++) {
+								const aj = this.aiJets[ji].state;
+								if (!aj.alive || aj.team !== "enemy") continue;
+								airCandidates.push({
+									id: aj.id,
+									kind: "jet",
+									label: aj.code,
+									x: aj.x,
+									y: aj.y,
+									z: aj.z
+								});
+							}
+							const lockRes = findMissileLockTarget(u.state.x, groundHeightAt(u.state.x, u.state.z) + 3.2, u.state.z, this._forward.x, Math.max(.18, this._forward.y), this._forward.z, airCandidates, 720, Math.cos(.62));
+							if (lockRes.target && this.z30MissilesLeft > 0) {
+								if (this.lockTarget && this.lockTarget.id === lockRes.target.id) this.lockProgress = Math.min(1, this.lockProgress + rawDt * 1.45);
+								else {
+									this.lockTarget = lockRes.target;
+									this.lockProgress = Math.min(.45, rawDt * 1.45);
+								}
+								this.lockDistM = Math.round(lockRes.distM);
+								this.lockState = this.lockProgress >= .99 ? "locked" : "locking";
+							} else {
+								this.lockTarget = null;
+								this.lockProgress = Math.max(0, this.lockProgress - rawDt * 2.5);
+								this.lockState = "none";
+								this.lockDistM = 0;
 							}
 						} else {
 							this.lockState = "none";
@@ -66784,6 +67909,7 @@ void main() {
 												bot.alive = false;
 												this.kills++;
 												this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+												this.recordTdmKill("ally");
 												if (isPlayerOwner) {
 													this.scoreSp += 170;
 													this.audio.playKillDing();
@@ -66851,6 +67977,7 @@ void main() {
 											const reward = bot.isCommander ? 270 : 150;
 											this.scoreSp += reward;
 											this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+											this.recordTdmKill("ally");
 											bombKills++;
 											this.pushKillFeed(`بمب ${JET_SPECS[this.selectedJetId].code} ⟵ ${bot.spec.code} (+${reward} SP)`, "air");
 											this.audio.playKillDing();
@@ -67017,6 +68144,7 @@ void main() {
 												this.kills++;
 												const bounty = bot.isCommander ? 270 : 150;
 												this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+												this.recordTdmKill("ally");
 												if (p.owner === "player") {
 													this.scoreSp += bounty;
 													this.trauma = Math.min(1, this.trauma + .65);
@@ -67068,6 +68196,7 @@ void main() {
 											if (hitUnit.hp <= 0) {
 												hitUnit.alive = false;
 												this.allyTickets = Math.max(0, this.allyTickets - 45);
+												this.recordTdmKill("enemy");
 												impactKind = "prop";
 												this.pushKillFeed(`${attackerSpec.code} ⟵ ${hitUnit.spec.code}`, "enemy");
 												const hasBackup = TANK_ORDER.some((tid) => this.fleet[tid].alive);
@@ -68028,6 +69157,7 @@ void main() {
 				if (sam.state.team === "enemy") {
 					this.kills++;
 					this.enemyTickets = Math.max(0, this.enemyTickets - 90);
+					this.recordTdmKill("ally");
 					if (isPlayerSource) {
 						this.scoreSp += 180;
 						this.audio.playKillDing();
@@ -68037,6 +69167,7 @@ void main() {
 					this.showHitBanner("air", `سامانه پدافند ${sam.state.code} نابود شد! (+180 SP)`, "AIR DEFENSE NEUTRALIZED", 2.8);
 				} else {
 					this.allyTickets = Math.max(0, this.allyTickets - 65);
+					this.recordTdmKill("enemy");
 					this.pushKillFeed(`دشمن ⟵ سامانه پدافند خودی ${sam.state.code}`, "enemy");
 				}
 				return true;
@@ -68060,6 +69191,7 @@ void main() {
 				if (aj.state.team === "enemy") {
 					this.kills++;
 					this.enemyTickets = Math.max(0, this.enemyTickets - 95);
+					this.recordTdmKill("ally");
 					if (isPlayerSource) {
 						this.scoreSp += 220;
 						this.audio.playKillDing();
@@ -68069,6 +69201,7 @@ void main() {
 					this.showHitBanner("air", `جنگنده دشمن ${aj.state.code} سرنگون شد! (+220 SP)`, "SPLASH ONE · AIR VICTORY", 2.8);
 				} else {
 					this.allyTickets = Math.max(0, this.allyTickets - 60);
+					this.recordTdmKill("enemy");
 					this.pushKillFeed(`${sourceLabel} ⟵ جنگنده یار ${aj.state.code}`, "enemy");
 				}
 				return true;
@@ -68086,6 +69219,7 @@ void main() {
 					this.effects.spawnAmmoRackExplosion(this._v3);
 					this.audio.playImpact("prop", "he", 12);
 					this.allyTickets = Math.max(0, this.allyTickets - 55);
+					this.recordTdmKill("enemy");
 					this.pushKillFeed(`${sourceLabel} ⟵ جنگنده شما سرنگون شد!`, "enemy");
 					if (this.battleSubMode === "air" || this.selectedClass === "jet") {
 						this.aircraftRig.root.visible = false;
@@ -68109,6 +69243,7 @@ void main() {
 					this.effects.spawnAmmoRackExplosion(this._v3);
 					this.audio.playImpact("prop", "he", 12);
 					this.allyTickets = Math.max(0, this.allyTickets - 55);
+					this.recordTdmKill("enemy");
 					this.pushKillFeed(`${sourceLabel} ⟵ هلیکوپتر شما سرنگون شد!`, "enemy");
 					this.heliHp = this.heliMaxHp;
 					if (this.selectedClass === "helicopter") {
@@ -68308,6 +69443,85 @@ void main() {
 			this.showHitBanner("air", `موشک شلیک شد ⟵ ${this.lockTarget.label}`, "FOX-2 / FOX-3 AWAY", 1.5);
 			this.emitHud();
 		}
+		fireZ30SamMissile() {
+			if (this.phase !== "playing" || this.selectedClass !== "tank" || this.aircraftMode !== "none" || this.activeTankId !== "z30") return;
+			if (this.z30MissilesLeft <= 0 || this.z30MissileCd > 0) return;
+			let target = this.lockTarget && this.lockTarget.kind === "jet" ? this.lockTarget : null;
+			const u = this.activeUnit;
+			const originX = u.state.x;
+			const originY = groundHeightAt(u.state.x, u.state.z) + 3.2;
+			const originZ = u.state.z;
+			if (!target) {
+				let bestDist = 720;
+				for (let ji = 0; ji < this.aiJets.length; ji++) {
+					const aj = this.aiJets[ji].state;
+					if (!aj.alive || aj.team !== "enemy") continue;
+					const d = Math.hypot(aj.x - originX, aj.y - originY, aj.z - originZ);
+					if (d < bestDist) {
+						bestDist = d;
+						target = {
+							id: aj.id,
+							kind: "jet",
+							label: aj.code,
+							x: aj.x,
+							y: aj.y,
+							z: aj.z
+						};
+					}
+				}
+			}
+			if (!target) {
+				this.showHitBanner("tactical", "هدف هوایی دشمنی در محدوده رادار نیست", "NO AIR TARGET", 1.3);
+				return;
+			}
+			this.z30MissilesLeft = Math.max(0, this.z30MissilesLeft - 1);
+			this.z30MissileCd = .9;
+			this.z30ReloadTimer = 9;
+			const dx = target.x - originX;
+			const dy = target.y - originY;
+			const dz = target.z - originZ;
+			const len = Math.max(1e-4, Math.hypot(dx, dy, dz));
+			const dirX = dx / len;
+			const dirY = Math.max(.28, dy / len);
+			const dirZ = dz / len;
+			const norm = Math.max(1e-4, Math.hypot(dirX, dirY, dirZ));
+			this.launchGuidedMissile({
+				ownerTeam: "ally",
+				sourceLabel: "Z-30 SAM",
+				targetKind: "jet",
+				targetId: target.id,
+				x: originX,
+				y: originY + .6,
+				z: originZ,
+				dirX: dirX / norm,
+				dirY: dirY / norm,
+				dirZ: dirZ / norm,
+				damage: 170,
+				proxRadius: 15,
+				maxTurnRate: 4.8
+			});
+			this.audio.playMissileLaunch();
+			this.trauma = Math.min(1, this.trauma + .18);
+			this.pushKillFeed(`Z-30 موشک زمین‌به‌هوا به سمت ${target.label} شلیک کرد!`, "air");
+			this.showHitBanner("air", `موشک ضدهوایی شلیک شد ⟵ ${target.label}`, "SAM LAUNCH · Z-30", 1.6);
+			this.emitHud();
+		}
+		recordTdmKill(team) {
+			if (this.mode !== "battle" || this.battleSubMode !== "tdm" || this.phase !== "playing") return;
+			if (team === "ally") {
+				this.tdmAllyKills++;
+				if (this.tdmAllyKills >= this.tdmTargetKills) {
+					this.pushKillFeed(`پیروزی تیم خودی در تیم‌دث‌مچ! (${this.tdmAllyKills}/${this.tdmTargetKills})`, "ally");
+					this.setPhase("victory");
+				}
+			} else {
+				this.tdmEnemyKills++;
+				if (this.tdmEnemyKills >= this.tdmTargetKills) {
+					this.pushKillFeed(`تیم دشمن در تیم‌دث‌مچ پیروز شد (${this.tdmEnemyKills}/${this.tdmTargetKills})`, "enemy");
+					this.setPhase("defeat");
+				}
+			}
+		}
 		deployFlares() {
 			if (this.phase !== "playing") return;
 			if (this.aircraftMode === "pilot" && this.aircraftState) {
@@ -68388,6 +69602,12 @@ void main() {
 			this.scoreSp = mode === "battle" && this.battleSubMode === "air" ? 260 : 120;
 			this.allyTickets = 1e3;
 			this.enemyTickets = 1e3;
+			this.tdmAllyKills = 0;
+			this.tdmEnemyKills = 0;
+			this.z30MissilesLeft = this.z30MaxMissiles;
+			this.z30MissileCd = 0;
+			this.z30ReloadTimer = 0;
+			this.rmbZoomHeld = false;
 			this.ticketDrainAccum = 0;
 			this.enemyArtyTimer = 22;
 			this.lastAttackerLabel = "";
@@ -68488,6 +69708,7 @@ void main() {
 				this.spawnAiJets(this.battleSubMode);
 				if (this.battleSubMode === "air") this.pushKillFeed("جنگ تمام‌هوایی: جت‌های خودی و دشمن و پدافند SAM فعال شدند!", "air");
 				else if (this.battleSubMode === "ground") this.pushKillFeed("جنگ تمام‌زمینی: نبرد تانک‌ها و پیاده‌نظام بدون هواپیما", "ally");
+				else if (this.battleSubMode === "tdm") this.pushKillFeed(`تیم‌دث‌مچ: اولین تیم با ${this.tdmTargetKills} امتیاز برنده می‌شود!`, "combo");
 				else this.pushKillFeed("نبرد ترکیبی: تانک‌ها، پیاده‌نظام، جنگنده‌ها و پدافند SAM", "ally");
 			} else {
 				this.world.setRangeTargetsVisible(true);
@@ -69235,6 +70456,11 @@ void main() {
 			const h = Math.max(1, this.container.clientHeight);
 			this.viewWidth = w;
 			this.viewHeight = h;
+			const rawDpr = window.devicePixelRatio || 1;
+			const maxDprCap = this.isMobileDevice ? Math.min(w, h) < 600 ? 1 : 1.25 : 1.5;
+			this.targetMaxDpr = this.isSoftwareGl ? 1 : Math.min(rawDpr, maxDprCap);
+			this.currentDpr = Math.min(this.currentDpr, this.targetMaxDpr);
+			this.renderer.setPixelRatio(this.currentDpr);
 			this.camera.aspect = w / h;
 			this.camera.updateProjectionMatrix();
 			this.renderer.setSize(w, h, false);
@@ -69278,6 +70504,7 @@ void main() {
 			window.addEventListener("keydown", this.onKeyDown);
 			window.addEventListener("keyup", this.onKeyUp);
 			window.addEventListener("blur", this.onBlur);
+			window.addEventListener("orientationchange", this.onOrientationChange);
 			window.addEventListener("pointermove", this.onPointerMove);
 			this.renderer.domElement.addEventListener("pointerdown", this.onPointerDown);
 			window.addEventListener("pointerup", this.onPointerUp);
@@ -69288,6 +70515,7 @@ void main() {
 			window.removeEventListener("keydown", this.onKeyDown);
 			window.removeEventListener("keyup", this.onKeyUp);
 			window.removeEventListener("blur", this.onBlur);
+			window.removeEventListener("orientationchange", this.onOrientationChange);
 			window.removeEventListener("pointermove", this.onPointerMove);
 			this.renderer.domElement.removeEventListener("pointerdown", this.onPointerDown);
 			window.removeEventListener("pointerup", this.onPointerUp);
@@ -69489,7 +70717,7 @@ void main() {
 				}
 				this.camera.position.copy(this.smoothedCamPos);
 				this.camera.lookAt(this.smoothedCamLook);
-				this.setCameraFovSmooth(58, 7, dt);
+				this.setCameraFovSmooth(this.rmbZoomHeld ? 30 : 58, 10, dt);
 				return;
 			}
 			if (this.aircraftMode === "pilot" && this.aircraftState) {
@@ -69510,7 +70738,8 @@ void main() {
 				}
 				this.camera.position.copy(this.smoothedCamPos);
 				this.camera.lookAt(this.smoothedCamLook);
-				this.setCameraFovSmooth(60 + Math.max(0, (a.speed - 32) * .36), 7, dt);
+				const baseJetFov = 60 + Math.max(0, (a.speed - 32) * .36);
+				this.setCameraFovSmooth(this.rmbZoomHeld ? 32 : baseJetFov, 10, dt);
 				return;
 			}
 			if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
@@ -69697,6 +70926,13 @@ void main() {
 				scoreSp: Math.round(this.scoreSp),
 				allyTickets: Math.max(0, Math.round(this.allyTickets)),
 				enemyTickets: Math.max(0, Math.round(this.enemyTickets)),
+				tdmAllyKills: this.tdmAllyKills,
+				tdmEnemyKills: this.tdmEnemyKills,
+				tdmTargetKills: this.tdmTargetKills,
+				z30MissilesLeft: this.z30MissilesLeft,
+				z30MaxMissiles: this.z30MaxMissiles,
+				z30MissileCd: this.z30MissileCd,
+				z30ReloadTimer: this.z30ReloadTimer,
 				captureZones: this.captureZones.map((z) => ({ ...z })),
 				samSites: samSnapshots,
 				aircraftMode: this.aircraftMode,
@@ -69782,17 +71018,17 @@ void main() {
 		checkWaveAdvance() {
 			if (this.battleSubMode === "air") return;
 			if (!this.enemies.some((e) => e.alive) && this.mode === "battle") {
-				if (this.wave < 3) {
+				if (this.battleSubMode === "tdm" || this.wave < 3) {
 					this.wave++;
 					for (const tid of TANK_ORDER) {
 						const f = this.fleet[tid];
 						if (f.alive) f.hp = Math.min(f.spec.maxHp, f.hp + 40);
 					}
-					this.spawnEnemyWave(this.wave);
-					this.spawnBattleInfantry(this.wave);
+					this.spawnEnemyWave(Math.min(3, this.wave));
+					this.spawnBattleInfantry(Math.min(3, this.wave));
 					this.enemyArtyTimer = 18;
-					this.pushKillFeed(`موج ${this.wave} همراه با فرمانده دشمن و پیاده‌نظام آغاز شد`, "enemy");
-					this.showHitBanner("kill", `موج ${this.wave} آغاز شد · تانک فرمانده و جوخه‌های پیاده وارد شدند`, `WAVE ${this.wave} / 3 · COMMANDER ACTIVE`, 3.2);
+					this.pushKillFeed(this.battleSubMode === "tdm" ? `نیروهای تازه دشمن وارد تیم‌دث‌مچ شدند (موج ${this.wave})` : `موج ${this.wave} همراه با فرمانده دشمن و پیاده‌نظام آغاز شد`, "enemy");
+					this.showHitBanner("kill", `موج ${this.wave} آغاز شد · تانک فرمانده و جوخه‌های پیاده وارد شدند`, this.battleSubMode === "tdm" ? `TDM WAVE ${this.wave} · ${this.tdmAllyKills}-${this.tdmEnemyKills}` : `WAVE ${this.wave} / 3 · COMMANDER ACTIVE`, 3.2);
 				} else this.setPhase("victory");
 			}
 		}
@@ -69877,6 +71113,13 @@ void main() {
 		scoreSp: 120,
 		allyTickets: 1e3,
 		enemyTickets: 1e3,
+		tdmAllyKills: 0,
+		tdmEnemyKills: 0,
+		tdmTargetKills: 25,
+		z30MissilesLeft: 6,
+		z30MaxMissiles: 6,
+		z30MissileCd: 0,
+		z30ReloadTimer: 0,
 		captureZones: CAPTURE_ZONES.map((z) => ({
 			id: z.id,
 			labelFa: z.labelFa,
@@ -70225,6 +71468,27 @@ void main() {
 					onCallArtillery: () => engineRef.current?.callArtilleryStrike(),
 					onToggleThermal: () => engineRef.current?.toggleThermal()
 				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(CircularAbilityBar, {
+					hud,
+					onMgHold: (held) => engineRef.current?.setMgFiring(held),
+					onTriggerSmoke: () => engineRef.current?.triggerSmokeScreen(),
+					onTriggerRepair: () => engineRef.current?.triggerFieldRepair(),
+					onCallArtillery: () => engineRef.current?.callArtilleryStrike(),
+					onCallAirStrike: () => engineRef.current?.callAiAirstrike(),
+					onToggleZoom: () => engineRef.current?.cycleGunnerZoom(),
+					onToggleShellCam: () => engineRef.current?.toggleShellCam(),
+					onToggleSlowMo: () => engineRef.current?.toggleSlowMo(),
+					onToggleThermal: () => engineRef.current?.toggleThermal(),
+					onFireGuidedMissile: () => engineRef.current?.fireGuidedMissile(),
+					onFireZ30Sam: () => engineRef.current?.fireZ30SamMissile(),
+					onDeployFlares: () => engineRef.current?.deployFlares(),
+					onDropBomb: () => engineRef.current?.triggerPrimaryFire(),
+					onFireHeliMissile: () => engineRef.current?.fireHeliMissile(),
+					onFireHeliRocket: () => engineRef.current?.fireHeliRocket(),
+					onSelectInfantryWeapon: (w) => engineRef.current?.selectInfantryWeapon(w),
+					onThrowGrenade: () => engineRef.current?.throwCommandoGrenade(),
+					onUseMedkit: () => engineRef.current?.useCommandoMedkit()
+				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(MobileTouchControls, {
 					hud,
 					onVirtualKey: (code, pressed) => engineRef.current?.setVirtualKey(code, pressed),
@@ -70234,6 +71498,7 @@ void main() {
 					onToggleMg: (held) => engineRef.current?.setMgFiring(held),
 					onToggleZoom: () => engineRef.current?.cycleGunnerZoom(),
 					onFireGuidedMissile: () => engineRef.current?.fireGuidedMissile(),
+					onFireZ30Sam: () => engineRef.current?.fireZ30SamMissile(),
 					onDeployFlares: () => engineRef.current?.deployFlares(),
 					onDropBomb: () => engineRef.current?.triggerPrimaryFire(),
 					onFireHeliMissile: () => engineRef.current?.fireHeliMissile(),

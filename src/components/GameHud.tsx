@@ -256,6 +256,7 @@ export function GameHud({
       { id: "combined", label: "ترکیبی", desc: "زمینی + هوایی" },
       { id: "ground", label: "تمام‌زمینی", desc: "بدون هواپیما" },
       { id: "air", label: "تمام‌هوایی", desc: "جنگ جت‌ها" },
+      { id: "tdm", label: "تیم‌دث‌مچ", desc: "۲۵ امتیاز" },
     ];
 
     return (
@@ -330,8 +331,8 @@ export function GameHud({
               })}
             </div>
 
-            {/* 3 Battle Mode Selector: Combined / Ground-Only / Air-Only */}
-            <div data-battle-mode-selector="true" className="pointer-events-auto grid grid-cols-3 gap-1.5 w-full">
+            {/* 4 Battle Mode Selector: Combined / Ground-Only / Air-Only / TDM */}
+            <div data-battle-mode-selector="true" className="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
               {battleModeOptions.map((bm) => {
                 const active = hud.battleSubMode === bm.id;
                 return (
@@ -373,7 +374,9 @@ export function GameHud({
                     ? "ورود به جنگ هوایی"
                     : hud.battleSubMode === "ground"
                       ? "ورود به جنگ زمینی"
-                      : "ورود به نبرد ترکیبی"}
+                      : hud.battleSubMode === "tdm"
+                        ? "ورود به تیم‌دث‌مچ"
+                        : "ورود به نبرد ترکیبی"}
                 </span>
               </button>
 
@@ -799,60 +802,101 @@ export function GameHud({
           className="pointer-events-none fixed top-[78px] sm:top-2.5 lg:top-3 inset-x-0 flex flex-col items-center gap-1 lg:gap-1.5"
         >
           <div className="hud-plate-strong px-2 py-1 lg:px-3.5 lg:py-1.5 flex items-center gap-2 lg:gap-3 border border-[#e3b459]/45">
-            {/* Allied Tickets Bar */}
-            <div className="flex flex-col items-start gap-0.5 min-w-[66px] lg:min-w-[78px]">
-              <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
-                <span className="font-bold text-[#65e68b]">خودی ({hud.alliesAlive})</span>
-                <span className="font-tactical font-bold text-[#e5ffec] tabular-nums" dir="ltr">
-                  {hud.allyTickets}
-                </span>
-              </div>
-              <div className="w-full h-1 lg:h-1.5 bg-[#192b1f] overflow-hidden">
-                <div
-                  className="h-full bg-[#45e68b] transition-all duration-300"
-                  style={{ width: `${Math.min(100, (hud.allyTickets / 1000) * 100)}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Capture Zones A / B / C (LTR to match minimap West->East layout) */}
-            <div className="flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-2.5 border-x border-[#5c4f37]/50" dir="ltr">
-              {hud.captureZones.map((zone) => {
-                const borderColor =
-                  zone.owner === "ally"
-                    ? "border-[#45e68b] bg-[#0f2b1c] text-[#65f0a2]"
-                    : zone.owner === "enemy"
-                      ? "border-[#ff4b38] bg-[#2e120e] text-[#ff7c6b]"
-                      : "border-[#e3b459]/70 bg-[#1f1a12] text-[#f5e7c9]";
-                return (
-                  <div
-                    key={zone.id}
-                    data-zone-badge={zone.id}
-                    className={`relative w-5 h-5 lg:w-7 lg:h-7 flex items-center justify-center border font-tactical text-[10px] lg:text-xs font-extrabold ${borderColor} ${
-                      zone.contested ? "animate-pulse" : ""
-                    }`}
-                  >
-                    <span>{zone.id}</span>
+            {hud.battleSubMode === "tdm" ? (
+              <>
+                <div className="flex flex-col items-start gap-0.5 min-w-[74px] lg:min-w-[92px]">
+                  <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap gap-2">
+                    <span className="font-bold text-[#65e68b]">خودی</span>
+                    <span className="font-tactical text-xs lg:text-sm font-extrabold text-[#e5ffec] tabular-nums" dir="ltr">
+                      {hud.tdmAllyKills}/{hud.tdmTargetKills}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="w-full h-1.5 bg-[#192b1f] overflow-hidden">
+                    <div
+                      className="h-full bg-[#45e68b] transition-all duration-300"
+                      style={{ width: `${Math.min(100, (hud.tdmAllyKills / Math.max(1, hud.tdmTargetKills)) * 100)}%` }}
+                    />
+                  </div>
+                </div>
 
-            {/* Enemy Tickets Bar */}
-            <div className="flex flex-col items-end gap-0.5 min-w-[66px] lg:min-w-[78px]">
-              <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
-                <span className="font-tactical font-bold text-[#ffe2de] tabular-nums" dir="ltr">
-                  {hud.enemyTickets}
-                </span>
-                <span className="font-bold text-[#ff5c48]">دشمن ({hud.enemiesAlive})</span>
-              </div>
-              <div className="w-full h-1 lg:h-1.5 bg-[#2e120e] overflow-hidden flex justify-end">
-                <div
-                  className="h-full bg-[#ff4b38] transition-all duration-300"
-                  style={{ width: `${Math.min(100, (hud.enemyTickets / 1000) * 100)}%` }}
-                />
-              </div>
-            </div>
+                <div className="flex flex-col items-center px-2 lg:px-3 border-x border-[#5c4f37]/50" dir="ltr">
+                  <span className="font-tactical text-[10px] lg:text-xs font-extrabold text-[#ffd269]">TDM</span>
+                  <span className="text-[8px] font-bold text-[#cbb992]">VS</span>
+                </div>
+
+                <div className="flex flex-col items-end gap-0.5 min-w-[74px] lg:min-w-[92px]">
+                  <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap gap-2">
+                    <span className="font-tactical text-xs lg:text-sm font-extrabold text-[#ffe2de] tabular-nums" dir="ltr">
+                      {hud.tdmEnemyKills}/{hud.tdmTargetKills}
+                    </span>
+                    <span className="font-bold text-[#ff5c48]">دشمن</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-[#2e120e] overflow-hidden flex justify-end">
+                    <div
+                      className="h-full bg-[#ff4b38] transition-all duration-300"
+                      style={{ width: `${Math.min(100, (hud.tdmEnemyKills / Math.max(1, hud.tdmTargetKills)) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Allied Tickets Bar */}
+                <div className="flex flex-col items-start gap-0.5 min-w-[66px] lg:min-w-[78px]">
+                  <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
+                    <span className="font-bold text-[#65e68b]">خودی ({hud.alliesAlive})</span>
+                    <span className="font-tactical font-bold text-[#e5ffec] tabular-nums" dir="ltr">
+                      {hud.allyTickets}
+                    </span>
+                  </div>
+                  <div className="w-full h-1 lg:h-1.5 bg-[#192b1f] overflow-hidden">
+                    <div
+                      className="h-full bg-[#45e68b] transition-all duration-300"
+                      style={{ width: `${Math.min(100, (hud.allyTickets / 1000) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Capture Zones A / B / C (LTR to match minimap West->East layout) */}
+                <div className="flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-2.5 border-x border-[#5c4f37]/50" dir="ltr">
+                  {hud.captureZones.map((zone) => {
+                    const borderColor =
+                      zone.owner === "ally"
+                        ? "border-[#45e68b] bg-[#0f2b1c] text-[#65f0a2]"
+                        : zone.owner === "enemy"
+                          ? "border-[#ff4b38] bg-[#2e120e] text-[#ff7c6b]"
+                          : "border-[#e3b459]/70 bg-[#1f1a12] text-[#f5e7c9]";
+                    return (
+                      <div
+                        key={zone.id}
+                        data-zone-badge={zone.id}
+                        className={`relative w-5 h-5 lg:w-7 lg:h-7 flex items-center justify-center border font-tactical text-[10px] lg:text-xs font-extrabold ${borderColor} ${
+                          zone.contested ? "animate-pulse" : ""
+                        }`}
+                      >
+                        <span>{zone.id}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Enemy Tickets Bar */}
+                <div className="flex flex-col items-end gap-0.5 min-w-[66px] lg:min-w-[78px]">
+                  <div className="flex items-center justify-between w-full text-[9px] lg:text-[10px] whitespace-nowrap">
+                    <span className="font-tactical font-bold text-[#ffe2de] tabular-nums" dir="ltr">
+                      {hud.enemyTickets}
+                    </span>
+                    <span className="font-bold text-[#ff5c48]">دشمن ({hud.enemiesAlive})</span>
+                  </div>
+                  <div className="w-full h-1 lg:h-1.5 bg-[#2e120e] overflow-hidden flex justify-end">
+                    <div
+                      className="h-full bg-[#ff4b38] transition-all duration-300"
+                      style={{ width: `${Math.min(100, (hud.enemyTickets / 1000) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-1 lg:gap-2 text-[9px] lg:text-[10px] font-bold flex-wrap justify-center">
@@ -1046,6 +1090,49 @@ export function GameHud({
           </>
         );
       })()}
+
+      {/* Z-30 Anti-Air SAM Seeker Lock-On Badge */}
+      {hud.phase === "playing" &&
+        hud.playerClass === "tank" &&
+        hud.tankId === "z30" &&
+        hud.aircraftMode === "none" &&
+        hud.aircraftLockState !== "none" &&
+        hud.aircraftLockTargetLabel && (
+          <div className="pointer-events-none fixed inset-0 flex flex-col items-center justify-center gap-2">
+            <svg viewBox="0 0 96 96" className="w-24 h-24 opacity-95" aria-hidden="true">
+              <circle
+                cx="48"
+                cy="48"
+                r="34"
+                fill="none"
+                stroke={hud.aircraftLockState === "locked" ? "#ff3b2f" : "#62f2ff"}
+                strokeWidth={hud.aircraftLockState === "locked" ? "2.6" : "1.4"}
+                strokeDasharray={hud.aircraftLockState === "locked" ? undefined : "6 5"}
+              />
+              <circle
+                cx="48"
+                cy="48"
+                r="24"
+                fill="none"
+                stroke={hud.aircraftLockState === "locked" ? "#ff3b2f" : "#ffd269"}
+                strokeWidth="2.6"
+                strokeDasharray={`${Math.round(hud.aircraftLockProgress * 151)} 160`}
+                transform="rotate(-90 48 48)"
+              />
+            </svg>
+            <div
+              data-z30-lock-badge="true"
+              className={`px-2.5 py-0.5 border font-tactical text-[11px] font-extrabold ${
+                hud.aircraftLockState === "locked"
+                  ? "bg-[#380b08]/92 border-[#ff3b2f] text-[#ff8675]"
+                  : "bg-[#10242c]/90 border-[#62f2ff] text-[#62f2ff]"
+              }`}
+              dir="ltr"
+            >
+              SAM {hud.aircraftLockState === "locked" ? "LOCKED" : "LOCKING"} · {hud.aircraftLockTargetLabel} · {hud.aircraftLockTargetDistM}M [F]
+            </div>
+          </div>
+        )}
 
       {/* Piloted H-52 Attack Helicopter Telemetry Strip */}
       {hud.aircraftMode === "heli_pilot" && (
@@ -1683,11 +1770,11 @@ export function GameHud({
         </div>
       </div>
 
-      {/* Collapsible Unified Bottom Control Dock (Desktop only; touch devices use MobileTouchControls) */}
+      {/* Collapsible Unified Bottom Control Dock (Desktop only, seated cleanly above CircularAbilityBar) */}
       <div
-        className="hidden lg:flex fixed bottom-3 inset-x-0 flex-col items-center pointer-events-none dock-panel px-3"
+        className="hidden lg:flex fixed bottom-[76px] inset-x-0 flex-col items-center pointer-events-none dock-panel px-3"
         style={{
-          transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 30px))",
+          transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 26px))",
         }}
       >
         <div className="flex items-end gap-2">
@@ -2002,7 +2089,7 @@ export function GameHud({
                 })}
               </div>
 
-              <div data-tactical-bar="true" className="flex items-center gap-1.5 flex-wrap">
+              <div data-tactical-bar="true" className="hidden items-center gap-1.5 flex-wrap">
                 <button
                   type="button"
                   tabIndex={-1}

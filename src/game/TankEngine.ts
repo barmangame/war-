@@ -278,6 +278,9 @@ export class TankEngine {
   private scoreSp = 100;
   private allyTickets = 1000;
   private enemyTickets = 1000;
+  private tdmAllyKills = 0;
+  private tdmEnemyKills = 0;
+  private readonly tdmTargetKills = 25;
   private ticketDrainAccum = 0;
   private captureZones: CaptureZoneSnapshot[] = CAPTURE_ZONES.map((z) => ({
     id: z.id,
@@ -402,6 +405,13 @@ export class TankEngine {
     targetId?: string;
   }> = [];
   private z30BarrelSide = 1;
+  private readonly z30MaxMissiles = 6;
+  private z30MissilesLeft = 6;
+  private z30MissileCd = 0;
+  private z30ReloadTimer = 0;
+  private rmbZoomHeld = false;
+  private rmbDownX = 0;
+  private rmbDownY = 0;
   private bombRingGeo: THREE.RingGeometry;
   private bombRingMat: THREE.MeshBasicMaterial;
   private bombTargetRing: THREE.Mesh;
@@ -1215,6 +1225,7 @@ export class TankEngine {
       if (sam.state.team === "enemy") {
         this.kills++;
         this.enemyTickets = Math.max(0, this.enemyTickets - 90);
+        this.recordTdmKill("ally");
         if (isPlayerSource) {
           this.scoreSp += 180;
           this.audio.playKillDing();
@@ -1224,6 +1235,7 @@ export class TankEngine {
         this.showHitBanner("air", `سامانه پدافند ${sam.state.code} نابود شد! (+180 SP)`, "AIR DEFENSE NEUTRALIZED", 2.8);
       } else {
         this.allyTickets = Math.max(0, this.allyTickets - 65);
+        this.recordTdmKill("enemy");
         this.pushKillFeed(`دشمن ⟵ سامانه پدافند خودی ${sam.state.code}`, "enemy");
       }
       return true;
@@ -1255,6 +1267,7 @@ export class TankEngine {
       if (aj.state.team === "enemy") {
         this.kills++;
         this.enemyTickets = Math.max(0, this.enemyTickets - 95);
+        this.recordTdmKill("ally");
         if (isPlayerSource) {
           this.scoreSp += 220;
           this.audio.playKillDing();
@@ -1264,6 +1277,7 @@ export class TankEngine {
         this.showHitBanner("air", `جنگنده دشمن ${aj.state.code} سرنگون شد! (+220 SP)`, "SPLASH ONE · AIR VICTORY", 2.8);
       } else {
         this.allyTickets = Math.max(0, this.allyTickets - 60);
+        this.recordTdmKill("enemy");
         this.pushKillFeed(`${sourceLabel} ⟵ جنگنده یار ${aj.state.code}`, "enemy");
       }
       return true;
@@ -1284,6 +1298,7 @@ export class TankEngine {
         this.effects.spawnAmmoRackExplosion(this._v3);
         this.audio.playImpact("prop", "he", 12);
         this.allyTickets = Math.max(0, this.allyTickets - 55);
+        this.recordTdmKill("enemy");
         this.pushKillFeed(`${sourceLabel} ⟵ جنگنده شما سرنگون شد!`, "enemy");
         if (this.battleSubMode === "air" || this.selectedClass === "jet") {
           this.aircraftRig.root.visible = false;
@@ -1309,6 +1324,7 @@ export class TankEngine {
         this.effects.spawnAmmoRackExplosion(this._v3);
         this.audio.playImpact("prop", "he", 12);
         this.allyTickets = Math.max(0, this.allyTickets - 55);
+        this.recordTdmKill("enemy");
         this.pushKillFeed(`${sourceLabel} ⟵ هلیکوپتر شما سرنگون شد!`, "enemy");
         this.heliHp = this.heliMaxHp;
         if (this.selectedClass === "helicopter") {
@@ -1536,6 +1552,89 @@ export class TankEngine {
     this.emitHud();
   }
 
+  public fireZ30SamMissile(): void {
+    if (this.phase !== "playing" || this.selectedClass !== "tank" || this.aircraftMode !== "none" || this.activeTankId !== "z30") {
+      return;
+    }
+    if (this.z30MissilesLeft <= 0 || this.z30MissileCd > 0) return;
+
+    // Prefer locked target; otherwise fall back to closest alive enemy jet within 720m so firing feels snappy
+    let target = this.lockTarget && this.lockTarget.kind === "jet" ? this.lockTarget : null;
+    const u = this.activeUnit;
+    const originX = u.state.x;
+    const originY = groundHeightAt(u.state.x, u.state.z) + 3.2;
+    const originZ = u.state.z;
+
+    if (!target) {
+      let bestDist = 720;
+      for (let ji = 0; ji < this.aiJets.length; ji++) {
+        const aj = this.aiJets[ji].state;
+        if (!aj.alive || aj.team !== "enemy") continue;
+        const d = Math.hypot(aj.x - originX, aj.y - originY, aj.z - originZ);
+        if (d < bestDist) {
+          bestDist = d;
+          target = { id: aj.id, kind: "jet", label: aj.code, x: aj.x, y: aj.y, z: aj.z };
+        }
+      }
+    }
+
+    if (!target) {
+      this.showHitBanner("tactical", "هدف هوایی دشمنی در محدوده رادار نیست", "NO AIR TARGET", 1.3);
+      return;
+    }
+
+    this.z30MissilesLeft = Math.max(0, this.z30MissilesLeft - 1);
+    this.z30MissileCd = 0.9;
+    this.z30ReloadTimer = 9.0;
+
+    const dx = target.x - originX;
+    const dy = target.y - originY;
+    const dz = target.z - originZ;
+    const len = Math.max(1e-4, Math.hypot(dx, dy, dz));
+    const dirX = dx / len;
+    const dirY = Math.max(0.28, dy / len);
+    const dirZ = dz / len;
+    const norm = Math.max(1e-4, Math.hypot(dirX, dirY, dirZ));
+
+    this.launchGuidedMissile({
+      ownerTeam: "ally",
+      sourceLabel: "Z-30 SAM",
+      targetKind: "jet",
+      targetId: target.id,
+      x: originX,
+      y: originY + 0.6,
+      z: originZ,
+      dirX: dirX / norm,
+      dirY: dirY / norm,
+      dirZ: dirZ / norm,
+      damage: 170,
+      proxRadius: 15.0,
+      maxTurnRate: 4.8,
+    });
+    this.audio.playMissileLaunch();
+    this.trauma = Math.min(1, this.trauma + 0.18);
+    this.pushKillFeed(`Z-30 موشک زمین‌به‌هوا به سمت ${target.label} شلیک کرد!`, "air");
+    this.showHitBanner("air", `موشک ضدهوایی شلیک شد ⟵ ${target.label}`, "SAM LAUNCH · Z-30", 1.6);
+    this.emitHud();
+  }
+
+  private recordTdmKill(team: "ally" | "enemy"): void {
+    if (this.mode !== "battle" || this.battleSubMode !== "tdm" || this.phase !== "playing") return;
+    if (team === "ally") {
+      this.tdmAllyKills++;
+      if (this.tdmAllyKills >= this.tdmTargetKills) {
+        this.pushKillFeed(`پیروزی تیم خودی در تیم‌دث‌مچ! (${this.tdmAllyKills}/${this.tdmTargetKills})`, "ally");
+        this.setPhase("victory");
+      }
+    } else {
+      this.tdmEnemyKills++;
+      if (this.tdmEnemyKills >= this.tdmTargetKills) {
+        this.pushKillFeed(`تیم دشمن در تیم‌دث‌مچ پیروز شد (${this.tdmEnemyKills}/${this.tdmTargetKills})`, "enemy");
+        this.setPhase("defeat");
+      }
+    }
+  }
+
   public deployFlares(): void {
     if (this.phase !== "playing") return;
     if (this.aircraftMode === "pilot" && this.aircraftState) {
@@ -1625,6 +1724,12 @@ export class TankEngine {
     this.scoreSp = mode === "battle" && this.battleSubMode === "air" ? 260 : 120;
     this.allyTickets = 1000;
     this.enemyTickets = 1000;
+    this.tdmAllyKills = 0;
+    this.tdmEnemyKills = 0;
+    this.z30MissilesLeft = this.z30MaxMissiles;
+    this.z30MissileCd = 0;
+    this.z30ReloadTimer = 0;
+    this.rmbZoomHeld = false;
     this.ticketDrainAccum = 0;
     this.enemyArtyTimer = 22;
     this.lastAttackerLabel = "";
@@ -1716,6 +1821,8 @@ export class TankEngine {
         this.pushKillFeed("جنگ تمام‌هوایی: جت‌های خودی و دشمن و پدافند SAM فعال شدند!", "air");
       } else if (this.battleSubMode === "ground") {
         this.pushKillFeed("جنگ تمام‌زمینی: نبرد تانک‌ها و پیاده‌نظام بدون هواپیما", "ally");
+      } else if (this.battleSubMode === "tdm") {
+        this.pushKillFeed(`تیم‌دث‌مچ: اولین تیم با ${this.tdmTargetKills} امتیاز برنده می‌شود!`, "combo");
       } else {
         this.pushKillFeed("نبرد ترکیبی: تانک‌ها، پیاده‌نظام، جنگنده‌ها و پدافند SAM", "ally");
       }
@@ -1768,8 +1875,12 @@ export class TankEngine {
         "capture",
         this.battleSubMode === "ground"
           ? "نبرد تمام‌زمینی آغاز شد · ۶ تانک یار و پیاده‌نظام"
-          : "نبرد ترکیبی آغاز شد · [H] تغییر کلاس وسط دست",
-        "1.4KM THEATER · PRESS [H] TO SWITCH CLASS",
+          : this.battleSubMode === "tdm"
+            ? `تیم‌دث‌مچ آغاز شد · اولین تیم با ${this.tdmTargetKills} امتیاز برنده است`
+            : "نبرد ترکیبی آغاز شد · [H] تغییر کلاس وسط دست",
+        this.battleSubMode === "tdm"
+          ? `TEAM DEATHMATCH · FIRST TO ${this.tdmTargetKills}`
+          : "1.4KM THEATER · PRESS [H] TO SWITCH CLASS",
         3.2
       );
     }
@@ -2657,10 +2768,22 @@ export class TankEngine {
     const h = Math.max(1, this.container.clientHeight);
     this.viewWidth = w;
     this.viewHeight = h;
+    const rawDpr = window.devicePixelRatio || 1;
+    const maxDprCap = this.isMobileDevice ? (Math.min(w, h) < 600 ? 1.0 : 1.25) : 1.5;
+    this.targetMaxDpr = this.isSoftwareGl ? 1 : Math.min(rawDpr, maxDprCap);
+    this.currentDpr = Math.min(this.currentDpr, this.targetMaxDpr);
+    this.renderer.setPixelRatio(this.currentDpr);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
   }
+
+  private onOrientationChange = () => {
+    this.handleResize();
+    window.setTimeout(() => {
+      if (!this.disposed) this.handleResize();
+    }, 180);
+  };
 
   private setCameraFovSmooth(targetFov: number, lambda: number, dt: number): void {
     const nextFov = damp(this.camera.fov, targetFov, lambda, dt);
@@ -2751,6 +2874,7 @@ export class TankEngine {
       else if (code === "KeyF") {
         if (this.aircraftMode === "heli_pilot") this.fireHeliMissile();
         else if (this.aircraftMode === "pilot") this.fireGuidedMissile();
+        else if (this.selectedClass === "tank" && this.activeTankId === "z30") this.fireZ30SamMissile();
         else this.toggleShellCam();
       } else if (code === "KeyT") this.toggleSlowMo();
       else if (code === "KeyR") {
@@ -2887,6 +3011,9 @@ export class TankEngine {
       this.lastDragX = e.clientX;
       this.lastDragY = e.clientY;
       if (e.button === 2) {
+        this.rmbDownX = e.clientX;
+        this.rmbDownY = e.clientY;
+        this.rmbZoomHeld = true;
         if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
           this.commandoAds = true;
           this.emitHud();
@@ -2919,6 +3046,33 @@ export class TankEngine {
     if (e.pointerType !== "touch") {
       this.pointerDown = false;
     }
+    if (e.button === 2) {
+      const wasQuickClick =
+        this.rmbZoomHeld &&
+        Math.hypot(e.clientX - this.rmbDownX, e.clientY - this.rmbDownY) < 9;
+      this.rmbZoomHeld = false;
+      if (
+        wasQuickClick &&
+        this.selectedClass === "tank" &&
+        this.aircraftMode === "none" &&
+        this.phase === "playing"
+      ) {
+        // War Thunder right-click zoom: toggle chase <-> gunner zoom, or cycle 1x <-> 2x
+        if (this.cameraMode === "gunner") {
+          if (this.gunnerZoom === 1) {
+            this.gunnerZoom = 2;
+          } else {
+            this.gunnerZoom = 1;
+            this.cameraMode = "chase";
+          }
+        } else {
+          this.cameraMode = "gunner";
+          this.gunnerZoom = 2;
+        }
+        this.camInit = false;
+        this.emitHud();
+      }
+    }
     this.isDraggingOrbit = false;
     if (this.commandoAds && this.selectedClass === "infantry" && e.pointerType !== "touch") {
       this.commandoAds = false;
@@ -2942,6 +3096,7 @@ export class TankEngine {
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("keyup", this.onKeyUp);
     window.addEventListener("blur", this.onBlur);
+    window.addEventListener("orientationchange", this.onOrientationChange);
     window.addEventListener("pointermove", this.onPointerMove);
     this.renderer.domElement.addEventListener("pointerdown", this.onPointerDown);
     window.addEventListener("pointerup", this.onPointerUp);
@@ -2953,6 +3108,7 @@ export class TankEngine {
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);
     window.removeEventListener("blur", this.onBlur);
+    window.removeEventListener("orientationchange", this.onOrientationChange);
     window.removeEventListener("pointermove", this.onPointerMove);
     this.renderer.domElement.removeEventListener("pointerdown", this.onPointerDown);
     window.removeEventListener("pointerup", this.onPointerUp);
@@ -3220,7 +3376,7 @@ export class TankEngine {
       }
       this.camera.position.copy(this.smoothedCamPos);
       this.camera.lookAt(this.smoothedCamLook);
-      this.setCameraFovSmooth(58, 7, dt);
+      this.setCameraFovSmooth(this.rmbZoomHeld ? 30 : 58, 10, dt);
       return;
     }
 
@@ -3247,7 +3403,8 @@ export class TankEngine {
       }
       this.camera.position.copy(this.smoothedCamPos);
       this.camera.lookAt(this.smoothedCamLook);
-      this.setCameraFovSmooth(60 + Math.max(0, (a.speed - 32) * 0.36), 7, dt);
+      const baseJetFov = 60 + Math.max(0, (a.speed - 32) * 0.36);
+      this.setCameraFovSmooth(this.rmbZoomHeld ? 32 : baseJetFov, 10, dt);
       return;
     }
 
@@ -3532,6 +3689,13 @@ export class TankEngine {
       scoreSp: Math.round(this.scoreSp),
       allyTickets: Math.max(0, Math.round(this.allyTickets)),
       enemyTickets: Math.max(0, Math.round(this.enemyTickets)),
+      tdmAllyKills: this.tdmAllyKills,
+      tdmEnemyKills: this.tdmEnemyKills,
+      tdmTargetKills: this.tdmTargetKills,
+      z30MissilesLeft: this.z30MissilesLeft,
+      z30MaxMissiles: this.z30MaxMissiles,
+      z30MissileCd: this.z30MissileCd,
+      z30ReloadTimer: this.z30ReloadTimer,
       captureZones: this.captureZones.map((z) => ({ ...z })),
       samSites: samSnapshots,
       aircraftMode: this.aircraftMode,
@@ -3816,6 +3980,7 @@ export class TankEngine {
                   const reward = bot.isCommander ? 270 : 150;
                   this.scoreSp += reward;
                   this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                  this.recordTdmKill("ally");
                   artyKills++;
                   this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
                   this.effects.spawnAmmoRackExplosion(this._v3);
@@ -4309,6 +4474,7 @@ export class TankEngine {
                       this.commandoState.alive = false;
                       this.commandoDeadTimer = 2.2;
                       this.allyTickets = Math.max(0, this.allyTickets - 25);
+                      this.recordTdmKill("enemy");
                       this.showHitBanner("damage", "کماندو مجروح شد · بازگشت به خط مقدم...", "RESPAWNING", 2.1);
                     }
                   } else {
@@ -4391,6 +4557,7 @@ export class TankEngine {
                     if (fu.hp <= 0) {
                       fu.alive = false;
                       this.allyTickets = Math.max(0, this.allyTickets - 45);
+                      this.recordTdmKill("enemy");
                       if (tid === this.activeTankId) {
                         const nextAlive = TANK_ORDER.find((id) => this.fleet[id].alive);
                         if (nextAlive) this.autoSwitchTimer = 1.15;
@@ -4412,6 +4579,7 @@ export class TankEngine {
                       bot.alive = false;
                       this.kills++;
                       this.enemyTickets = Math.max(0, this.enemyTickets - 75);
+                      this.recordTdmKill("ally");
                       this.pushKillFeed(`جوخه RPG یار ⟵ ${bot.spec.code}`, "ally");
                       this.syncEnemyTransform(bot);
                       this.checkWaveAdvance();
@@ -4471,25 +4639,27 @@ export class TankEngine {
           }
           this.world.setZoneVisuals(this.captureZones);
 
-          // Ticket drain based on zone control differential
-          this.ticketDrainAccum += simDt;
-          if (this.ticketDrainAccum >= 0.5) {
-            let allyZones = 0;
-            let enemyZones = 0;
-            for (let z = 0; z < this.captureZones.length; z++) {
-              if (this.captureZones[z].owner === "ally") allyZones++;
-              else if (this.captureZones[z].owner === "enemy") enemyZones++;
-            }
-            if (allyZones > enemyZones) {
-              this.enemyTickets = Math.max(0, this.enemyTickets - (allyZones - enemyZones) * 4.5);
-            } else if (enemyZones > allyZones) {
-              this.allyTickets = Math.max(0, this.allyTickets - (enemyZones - allyZones) * 4.0);
-            }
-            this.ticketDrainAccum = 0;
-            if (this.enemyTickets <= 0) {
-              this.setPhase("victory");
-            } else if (this.allyTickets <= 0) {
-              this.setPhase("defeat");
+          // Ticket drain based on zone control differential (skipped in TDM mode!)
+          if (this.battleSubMode !== "tdm") {
+            this.ticketDrainAccum += simDt;
+            if (this.ticketDrainAccum >= 0.5) {
+              let allyZones = 0;
+              let enemyZones = 0;
+              for (let z = 0; z < this.captureZones.length; z++) {
+                if (this.captureZones[z].owner === "ally") allyZones++;
+                else if (this.captureZones[z].owner === "enemy") enemyZones++;
+              }
+              if (allyZones > enemyZones) {
+                this.enemyTickets = Math.max(0, this.enemyTickets - (allyZones - enemyZones) * 4.5);
+              } else if (enemyZones > allyZones) {
+                this.allyTickets = Math.max(0, this.allyTickets - (enemyZones - allyZones) * 4.0);
+              }
+              this.ticketDrainAccum = 0;
+              if (this.enemyTickets <= 0) {
+                this.setPhase("victory");
+              } else if (this.allyTickets <= 0) {
+                this.setPhase("defeat");
+              }
             }
           }
 
@@ -4507,6 +4677,7 @@ export class TankEngine {
                 if (target.hp <= 0 && target.alive) {
                   target.alive = false;
                   this.enemyTickets = Math.max(0, this.enemyTickets - 85);
+                  this.recordTdmKill("ally");
                   this._v3.set(target.state.x, groundHeightAt(target.state.x, target.state.z), target.state.z);
                   this.effects.spawnAmmoRackExplosion(this._v3);
                   this.pushKillFeed(`پشتیبانی هوایی خودی تانک دشمن ${target.spec.code} را منهدم کرد! (+150 SP)`, "ally");
@@ -4602,6 +4773,7 @@ export class TankEngine {
                   const reward = bot.isCommander ? 270 : 150;
                   this.scoreSp += reward;
                   this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                  this.recordTdmKill("ally");
                   this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
                   this.effects.spawnAmmoRackExplosion(this._v3);
                   this.pushKillFeed(`نارنجک کماندو ⟵ ${bot.spec.code} (+${reward} SP)`, "ally");
@@ -4790,6 +4962,7 @@ export class TankEngine {
                   const reward = bot.isCommander ? 270 : 150;
                   this.scoreSp += reward;
                   this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                  this.recordTdmKill("ally");
                   this._v3.set(bot.state.x, groundHeightAt(bot.state.x, bot.state.z), bot.state.z);
                   this.effects.spawnAmmoRackExplosion(this._v3);
                   const srcTag =
@@ -4974,6 +5147,55 @@ export class TankEngine {
               this.aircraftState.yaw,
               this.aircraftState.roll
             );
+          }
+        } else if (
+          this.phase === "playing" &&
+          this.selectedClass === "tank" &&
+          this.activeTankId === "z30" &&
+          this.aircraftMode === "none"
+        ) {
+          // Z-30 Surface-to-Air Guided Missile Seeker & Auto-Reload!
+          this.z30MissileCd = Math.max(0, this.z30MissileCd - rawDt);
+          if (this.z30MissilesLeft < this.z30MaxMissiles) {
+            this.z30ReloadTimer -= rawDt;
+            if (this.z30ReloadTimer <= 0) {
+              this.z30MissilesLeft++;
+              this.z30ReloadTimer = this.z30MissilesLeft < this.z30MaxMissiles ? 9.0 : 0;
+            }
+          }
+          const u = this.activeUnit;
+          this.tankRig.getMuzzleWorld(this._v1, this._forward);
+          const airCandidates: LockCandidate[] = [];
+          for (let ji = 0; ji < this.aiJets.length; ji++) {
+            const aj = this.aiJets[ji].state;
+            if (!aj.alive || aj.team !== "enemy") continue;
+            airCandidates.push({ id: aj.id, kind: "jet", label: aj.code, x: aj.x, y: aj.y, z: aj.z });
+          }
+          const lockRes = findMissileLockTarget(
+            u.state.x,
+            groundHeightAt(u.state.x, u.state.z) + 3.2,
+            u.state.z,
+            this._forward.x,
+            Math.max(0.18, this._forward.y),
+            this._forward.z,
+            airCandidates,
+            720,
+            Math.cos(0.62)
+          );
+          if (lockRes.target && this.z30MissilesLeft > 0) {
+            if (this.lockTarget && this.lockTarget.id === lockRes.target.id) {
+              this.lockProgress = Math.min(1, this.lockProgress + rawDt * 1.45);
+            } else {
+              this.lockTarget = lockRes.target;
+              this.lockProgress = Math.min(0.45, rawDt * 1.45);
+            }
+            this.lockDistM = Math.round(lockRes.distM);
+            this.lockState = this.lockProgress >= 0.99 ? "locked" : "locking";
+          } else {
+            this.lockTarget = null;
+            this.lockProgress = Math.max(0, this.lockProgress - rawDt * 2.5);
+            this.lockState = "none";
+            this.lockDistM = 0;
           }
         } else {
           this.lockState = "none";
@@ -5218,6 +5440,7 @@ export class TankEngine {
                     bot.alive = false;
                     this.kills++;
                     this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                    this.recordTdmKill("ally");
                     if (isPlayerOwner) {
                       this.scoreSp += 170;
                       this.audio.playKillDing();
@@ -5293,6 +5516,7 @@ export class TankEngine {
                   const reward = bot.isCommander ? 270 : 150;
                   this.scoreSp += reward;
                   this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                  this.recordTdmKill("ally");
                   bombKills++;
                   this.pushKillFeed(`بمب ${JET_SPECS[this.selectedJetId].code} ⟵ ${bot.spec.code} (+${reward} SP)`, "air");
                   this.audio.playKillDing();
@@ -5533,6 +5757,7 @@ export class TankEngine {
                     this.kills++;
                     const bounty = bot.isCommander ? 270 : 150;
                     this.enemyTickets = Math.max(0, this.enemyTickets - (bot.isCommander ? 110 : 75));
+                    this.recordTdmKill("ally");
                     if (p.owner === "player") {
                       this.scoreSp += bounty;
                       this.trauma = Math.min(1, this.trauma + 0.65);
@@ -5603,6 +5828,7 @@ export class TankEngine {
                   if (hitUnit.hp <= 0) {
                     hitUnit.alive = false;
                     this.allyTickets = Math.max(0, this.allyTickets - 45);
+                    this.recordTdmKill("enemy");
                     impactKind = "prop";
                     this.pushKillFeed(`${attackerSpec.code} ⟵ ${hitUnit.spec.code}`, "enemy");
                     const hasBackup = TANK_ORDER.some((tid) => this.fleet[tid].alive);
@@ -5987,20 +6213,27 @@ export class TankEngine {
     if (this.battleSubMode === "air") return;
     const stillAlive = this.enemies.some((e) => e.alive);
     if (!stillAlive && this.mode === "battle") {
-      if (this.wave < MAX_WAVES) {
+      if (this.battleSubMode === "tdm" || this.wave < MAX_WAVES) {
         this.wave++;
         for (const tid of TANK_ORDER) {
           const f = this.fleet[tid];
           if (f.alive) f.hp = Math.min(f.spec.maxHp, f.hp + 40);
         }
-        this.spawnEnemyWave(this.wave);
-        this.spawnBattleInfantry(this.wave);
+        this.spawnEnemyWave(Math.min(MAX_WAVES, this.wave));
+        this.spawnBattleInfantry(Math.min(MAX_WAVES, this.wave));
         this.enemyArtyTimer = 18;
-        this.pushKillFeed(`موج ${this.wave} همراه با فرمانده دشمن و پیاده‌نظام آغاز شد`, "enemy");
+        this.pushKillFeed(
+          this.battleSubMode === "tdm"
+            ? `نیروهای تازه دشمن وارد تیم‌دث‌مچ شدند (موج ${this.wave})`
+            : `موج ${this.wave} همراه با فرمانده دشمن و پیاده‌نظام آغاز شد`,
+          "enemy"
+        );
         this.showHitBanner(
           "kill",
           `موج ${this.wave} آغاز شد · تانک فرمانده و جوخه‌های پیاده وارد شدند`,
-          `WAVE ${this.wave} / ${MAX_WAVES} · COMMANDER ACTIVE`,
+          this.battleSubMode === "tdm"
+            ? `TDM WAVE ${this.wave} · ${this.tdmAllyKills}-${this.tdmEnemyKills}`
+            : `WAVE ${this.wave} / ${MAX_WAVES} · COMMANDER ACTIVE`,
           3.2
         );
       } else {
