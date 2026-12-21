@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RotateCw } from "lucide-react";
 import { CircularAbilityBar } from "./components/CircularAbilityBar";
 import { GameHud, MAX_ENEMY_MARKERS, type MinimapDomRefs } from "./components/GameHud";
 import { MobileTouchControls } from "./components/MobileTouchControls";
@@ -145,6 +146,82 @@ export default function App() {
     aircraft: null,
   });
   const [hud, setHud] = useState<HudSnapshot>(INITIAL_HUD);
+  const [forceLandscape, setForceLandscape] = useState(false);
+  const [isPortraitMobile, setIsPortraitMobile] = useState(false);
+  const rotateTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const checkOrientation = () => {
+      const portrait = window.innerHeight > window.innerWidth;
+      const smallPhone = Math.min(window.innerWidth, window.innerHeight) <= 920;
+      setIsPortraitMobile(portrait && smallPhone);
+      if (!portrait) {
+        setForceLandscape(false);
+      }
+    };
+    checkOrientation();
+    window.addEventListener("resize", checkOrientation);
+    window.addEventListener("orientationchange", checkOrientation);
+    return () => {
+      window.removeEventListener("resize", checkOrientation);
+      window.removeEventListener("orientationchange", checkOrientation);
+      if (rotateTimerRef.current !== null) {
+        window.clearTimeout(rotateTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    engineRef.current?.setForceLandscape(forceLandscape);
+  }, [forceLandscape]);
+
+  const handleToggleRotate = async () => {
+    if (rotateTimerRef.current !== null) {
+      window.clearTimeout(rotateTimerRef.current);
+      rotateTimerRef.current = null;
+    }
+
+    if (forceLandscape) {
+      setForceLandscape(false);
+      try {
+        const orient = screen.orientation as ScreenOrientation & { unlock?: () => void };
+        orient?.unlock?.();
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignore unlock/fullscreen errors in restricted WebViews/iframes
+      }
+      return;
+    }
+
+    // First try native fullscreen + orientation lock (works on Chrome Android)
+    try {
+      const el = document.documentElement as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void>;
+      };
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+      }
+      const orient = screen.orientation as ScreenOrientation & {
+        lock?: (orientation: string) => Promise<void>;
+      };
+      if (orient?.lock) {
+        await orient.lock("landscape");
+      }
+    } catch {
+      // Blocked on iOS Safari, iframes, or WebViews — CSS fallback kicks in below
+    }
+
+    // Fallback: if still portrait after 200ms, rotate the entire game viewport 90° clockwise
+    rotateTimerRef.current = window.setTimeout(() => {
+      rotateTimerRef.current = null;
+      if (window.innerHeight > window.innerWidth) {
+        setForceLandscape(true);
+      }
+    }, 200);
+  };
 
   useEffect(() => {
     const container = mountRef.current;
@@ -373,16 +450,54 @@ export default function App() {
     };
   }, []);
 
+  const mainStyle = forceLandscape
+    ? {
+        position: "fixed" as const,
+        width: "100dvh",
+        height: "100vw",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%) rotate(90deg)",
+        transformOrigin: "center center",
+      }
+    : undefined;
+
   return (
-    <main className="relative w-screen h-[100dvh] overflow-hidden bg-[#1c1914]">
+    <main
+      data-force-landscape={forceLandscape ? "true" : "false"}
+      style={mainStyle}
+      className={
+        forceLandscape
+          ? "overflow-hidden bg-[#1c1914]"
+          : "relative w-screen h-[100dvh] overflow-hidden bg-[#1c1914]"
+      }
+    >
       {/* Isolated WebGL canvas mount outside React HUD re-renders */}
       <div
         ref={mountRef}
         data-testid="game-canvas-mount"
         className="absolute inset-0 w-full h-full"
       />
+      {(isPortraitMobile || forceLandscape) && (
+        <button
+          type="button"
+          data-rotate-landscape="true"
+          onClick={(e) => {
+            e.currentTarget.blur();
+            void handleToggleRotate();
+          }}
+          className={`pointer-events-auto cursor-pointer fixed left-2.5 z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-[#16130e]/90 hover:bg-[#2a2319] border border-[#e3b459]/80 text-[#fff6df] text-[11px] font-bold shadow-[0_6px_18px_rgba(0,0,0,0.55)] active:scale-95 transition-transform ${
+            hud.phase === "title" ? "top-3 left-3" : "top-[48px]"
+          }`}
+          aria-label={forceLandscape ? "بازگشت به حالت عمودی" : "چرخش افقی صفحه"}
+        >
+          <RotateCw className="w-3.5 h-3.5 text-[#e3b459] shrink-0" />
+          <span className="whitespace-nowrap">{forceLandscape ? "بازگشت عمودی" : "چرخش افقی"}</span>
+        </button>
+      )}
       <GameHud
         hud={hud}
+        forceLandscape={forceLandscape}
         aimRef={aimRef}
         barrelRef={barrelRef}
         enemyMarkerRefs={enemyMarkerRefs}
@@ -445,6 +560,7 @@ export default function App() {
       />
       <MobileTouchControls
         hud={hud}
+        forceLandscape={forceLandscape}
         onVirtualKey={(code, pressed) => engineRef.current?.setVirtualKey(code, pressed)}
         onVirtualFireHeld={(held) => engineRef.current?.setVirtualFireHeld(held)}
         onTriggerSmoke={() => engineRef.current?.triggerSmokeScreen()}

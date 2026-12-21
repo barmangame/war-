@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Crosshair, Flame, RotateCw, Zap } from "lucide-react";
+import { Crosshair, Flame, Zap } from "lucide-react";
 import type { HudSnapshot } from "../game/types";
 import { RadialAbilityWheel } from "./CircularAbilityBar";
 
 interface MobileTouchControlsProps {
   hud: HudSnapshot;
+  forceLandscape?: boolean;
   onVirtualKey: (code: string, pressed: boolean) => void;
   onVirtualFireHeld: (held: boolean) => void;
   onTriggerSmoke: () => void;
@@ -28,17 +29,15 @@ interface MobileTouchControlsProps {
   onToggleAds: () => void;
 }
 
-function useTouchState(): { isTouch: boolean; isPortrait: boolean } {
-  const [state, setState] = useState({ isTouch: false, isPortrait: false });
+function useTouchState(): boolean {
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
     const check = () => {
       const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
       const small = window.innerWidth <= 920;
       const hasTouch = navigator.maxTouchPoints > 0;
-      const isTouch = coarse || (hasTouch && window.innerWidth <= 1280) || small;
-      const isPortrait = window.innerHeight > window.innerWidth;
-      setState({ isTouch, isPortrait });
+      setIsTouch(coarse || (hasTouch && window.innerWidth <= 1280) || small);
     };
     check();
     window.addEventListener("resize", check);
@@ -49,31 +48,12 @@ function useTouchState(): { isTouch: boolean; isPortrait: boolean } {
     };
   }, []);
 
-  return state;
-}
-
-async function requestLandscapeRotation(): Promise<void> {
-  try {
-    const el = document.documentElement as HTMLElement & {
-      webkitRequestFullscreen?: () => Promise<void>;
-    };
-    if (!document.fullscreenElement) {
-      if (el.requestFullscreen) await el.requestFullscreen();
-      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-    }
-    const orient = screen.orientation as ScreenOrientation & {
-      lock?: (orientation: string) => Promise<void>;
-    };
-    if (orient?.lock) {
-      await orient.lock("landscape");
-    }
-  } catch {
-    // Browser blocked auto-rotation lock; user can freely rotate phone physically
-  }
+  return isTouch;
 }
 
 export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
   hud,
+  forceLandscape = false,
   onVirtualKey,
   onVirtualFireHeld,
   onTriggerSmoke,
@@ -96,7 +76,7 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
   onUseMedkit,
   onToggleAds,
 }) => {
-  const { isTouch, isPortrait } = useTouchState();
+  const isTouch = useTouchState();
   const knobRef = useRef<HTMLDivElement | null>(null);
   const joyPointerId = useRef<number | null>(null);
   const joyCenter = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -149,9 +129,13 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
     e.currentTarget.setPointerCapture(e.pointerId);
     const r = e.currentTarget.getBoundingClientRect();
     joyCenter.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    const maxR = r.width * 0.36;
-    const dx = Math.max(-maxR, Math.min(maxR, e.clientX - joyCenter.current.x));
-    const dy = Math.max(-maxR, Math.min(maxR, e.clientY - joyCenter.current.y));
+    const maxR = Math.min(r.width, r.height) * 0.36;
+    const rawX = e.clientX - joyCenter.current.x;
+    const rawY = e.clientY - joyCenter.current.y;
+    const gameX = forceLandscape ? rawY : rawX;
+    const gameY = forceLandscape ? -rawX : rawY;
+    const dx = Math.max(-maxR, Math.min(maxR, gameX));
+    const dy = Math.max(-maxR, Math.min(maxR, gameY));
     if (knobRef.current) knobRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     updateDirections(dx, dy);
   };
@@ -160,13 +144,15 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
     if (joyPointerId.current !== e.pointerId) return;
     e.stopPropagation();
     const r = e.currentTarget.getBoundingClientRect();
-    const maxR = r.width * 0.36;
+    const maxR = Math.min(r.width, r.height) * 0.36;
     const rawX = e.clientX - joyCenter.current.x;
     const rawY = e.clientY - joyCenter.current.y;
-    const dist = Math.hypot(rawX, rawY) || 1;
+    const gameX = forceLandscape ? rawY : rawX;
+    const gameY = forceLandscape ? -rawX : rawY;
+    const dist = Math.hypot(gameX, gameY) || 1;
     const clamped = Math.min(maxR, dist);
-    const dx = (rawX / dist) * clamped;
-    const dy = (rawY / dist) * clamped;
+    const dx = (gameX / dist) * clamped;
+    const dy = (gameY / dist) * clamped;
     if (knobRef.current) knobRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     updateDirections(dx, dy);
   };
@@ -191,22 +177,6 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
 
   return (
     <>
-      {/* Optional non-blocking rotate-to-landscape button on portrait phones */}
-      {isPortrait && (
-        <button
-          type="button"
-          data-rotate-landscape="true"
-          onClick={(e) => {
-            e.stopPropagation();
-            void requestLandscapeRotation();
-          }}
-          className="pointer-events-auto fixed top-[48px] left-2.5 z-30 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16130e]/85 border border-[#e3b459]/60 text-[10px] font-bold text-[#f8e6bd] shadow-lg active:scale-95"
-        >
-          <RotateCw className="w-3 h-3 text-[#e3b459]" />
-          <span>چرخش افقی</span>
-        </button>
-      )}
-
       <div
         dir="ltr"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-2.5 pb-2.5 sm:px-5 sm:pb-4"

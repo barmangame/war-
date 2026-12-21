@@ -77,6 +77,7 @@ const WADI_SVG_PATH = (() => {
 
 interface GameHudProps {
   hud: HudSnapshot;
+  forceLandscape?: boolean;
   aimRef: React.RefObject<HTMLDivElement | null>;
   barrelRef: React.RefObject<HTMLDivElement | null>;
   enemyMarkerRefs: React.RefObject<Array<HTMLDivElement | null>>;
@@ -126,6 +127,7 @@ const CAMERA_LABELS: Array<{ id: CameraMode; label: string }> = [
 
 export function GameHud({
   hud,
+  forceLandscape = false,
   aimRef,
   barrelRef,
   enemyMarkerRefs,
@@ -260,14 +262,18 @@ export function GameHud({
     ];
 
     return (
-      <div className="pointer-events-none fixed inset-0 flex flex-col justify-between p-3 sm:p-4 md:p-6">
+      <div
+        className={`pointer-events-none fixed inset-0 flex flex-col justify-between ${
+          forceLandscape ? "p-2.5" : "p-3 sm:p-4 md:p-6"
+        }`}
+      >
         {/* Top Row: Brand + Class Switcher + CTAs (RTL Right) & Stat Card (RTL Left) */}
-        <div className="flex items-start justify-between gap-2 sm:gap-4">
-          <div className="flex flex-col items-start gap-2 sm:gap-3 w-full max-w-md">
-            <div className="flex items-center gap-2.5 sm:gap-3.5">
+        <div className={`flex items-start justify-between ${forceLandscape ? "gap-3" : "gap-2 sm:gap-4"}`}>
+          <div className={`flex flex-col items-start w-full ${forceLandscape ? "gap-1.5 max-w-[440px]" : "gap-2 sm:gap-3 max-w-md"}`}>
+            <div className={`flex items-center ${forceLandscape ? "gap-2" : "gap-2.5 sm:gap-3.5"}`}>
               <svg
                 viewBox="0 0 84 84"
-                className="w-10 h-10 sm:w-13 sm:h-13 md:w-15 md:h-15 shrink-0"
+                className={forceLandscape ? "w-9 h-9 shrink-0" : "w-10 h-10 sm:w-13 sm:h-13 md:w-15 md:h-15 shrink-0"}
                 aria-hidden="true"
               >
                 <polygon
@@ -288,17 +294,17 @@ export function GameHud({
                 <rect x="52" y="35.5" width="20" height="3.2" fill="#f4e6c8" />
               </svg>
               <div className="flex flex-col">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#fbf3e2] hud-text-shadow leading-none">
+                <h1 className={`${forceLandscape ? "text-xl" : "text-2xl sm:text-3xl md:text-4xl"} font-extrabold tracking-tight text-[#fbf3e2] hud-text-shadow leading-none`}>
                   آهنین
                 </h1>
-                <span className="font-tactical text-[10px] sm:text-xs md:text-sm tracking-[0.2em] text-[#e3b459] hud-text-shadow mt-0.5 sm:mt-1" dir="ltr">
+                <span className={`font-tactical ${forceLandscape ? "text-[9px] mt-0.5" : "text-[10px] sm:text-xs md:text-sm mt-0.5 sm:mt-1"} tracking-[0.2em] text-[#e3b459] hud-text-shadow`} dir="ltr">
                   IRONCLAD · COMBINED ARMS
                 </span>
               </div>
             </div>
 
             {/* 4-Class Hangar Selector (Tanks / Commando Infantry / Attack Helicopter / Fighter Jet) */}
-            <div data-class-selector="true" className="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+            <div data-class-selector="true" className={`pointer-events-auto grid ${forceLandscape ? "grid-cols-4 gap-1" : "grid-cols-2 sm:grid-cols-4 gap-1.5"} w-full`}>
               {classTabs.map((ct) => {
                 const active = hud.playerClass === ct.id;
                 return (
@@ -332,7 +338,7 @@ export function GameHud({
             </div>
 
             {/* 4 Battle Mode Selector: Combined / Ground-Only / Air-Only / TDM */}
-            <div data-battle-mode-selector="true" className="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+            <div data-battle-mode-selector="true" className={`pointer-events-auto grid ${forceLandscape ? "grid-cols-4 gap-1" : "grid-cols-2 sm:grid-cols-4 gap-1.5"} w-full`}>
               {battleModeOptions.map((bm) => {
                 const active = hud.battleSubMode === bm.id;
                 return (
@@ -344,20 +350,20 @@ export function GameHud({
                       e.currentTarget.blur();
                       onSelectBattleSubMode(bm.id);
                     }}
-                    className={`cursor-pointer px-2 py-1.5 border flex flex-col items-center gap-0.5 transition-colors ${
+                    className={`cursor-pointer ${forceLandscape ? "px-1.5 py-1" : "px-2 py-1.5"} border flex flex-col items-center gap-0.5 transition-colors ${
                       active
                         ? "bg-[#e36434]/30 border-[#ff9f5a] text-[#fff6e5]"
                         : "bg-[#1a1610]/85 border-[#5c4f37]/70 hover:border-[#e3b459] text-[#cbb992]"
                     }`}
                   >
-                    <span className="text-xs font-extrabold">{bm.label}</span>
+                    <span className={`${forceLandscape ? "text-[11px]" : "text-xs"} font-extrabold`}>{bm.label}</span>
                     <span className="text-[9px] opacity-85">{bm.desc}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col gap-2 w-full sm:w-[270px]">
+            <div className={`flex ${forceLandscape ? "flex-row items-center gap-2 w-auto" : "flex-col gap-2 w-full sm:w-[270px]"}`}>
               <button
                 ref={startBattleRef}
                 type="button"
@@ -366,7 +372,7 @@ export function GameHud({
                   e.currentTarget.blur();
                   onStartBattle();
                 }}
-                className="pointer-events-auto cursor-pointer flex items-center justify-center gap-2.5 px-7 py-3 text-base font-extrabold tracking-wide text-[#19120c] bg-[#e36434] hover:bg-[#f27846] active:scale-[0.98] transition-transform rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-[#ffb085]"
+                className={`pointer-events-auto cursor-pointer flex items-center justify-center gap-2 ${forceLandscape ? "px-5 py-2 text-sm" : "px-7 py-3 text-base"} font-extrabold tracking-wide text-[#19120c] bg-[#e36434] hover:bg-[#f27846] active:scale-[0.98] transition-transform rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-[#ffb085] whitespace-nowrap`}
               >
                 <Swords className="w-5 h-5" />
                 <span>
@@ -475,7 +481,7 @@ export function GameHud({
         {/* Bottom-Center: 6-Tank Crew Lineup OR Selected Unit Arsenal Overview */}
         <div className="w-full flex flex-col items-center gap-1.5 sm:gap-2">
           {hud.playerClass === "tank" ? (
-            <div className="pointer-events-auto grid grid-cols-3 md:grid-cols-6 gap-1.5 sm:gap-2 w-full max-w-[1040px]">
+            <div className={`pointer-events-auto grid ${forceLandscape ? "grid-cols-6 gap-1.5" : "grid-cols-3 md:grid-cols-6 gap-1.5 sm:gap-2"} w-full max-w-[1040px]`}>
               {TANK_ORDER.map((tid, idx) => {
                 const t = TANK_SPECS[tid];
                 const selected = hud.tankId === tid;
@@ -799,7 +805,9 @@ export function GameHud({
       {hud.mode === "battle" && (
         <div
           data-battle-scoreboard="true"
-          className="pointer-events-none fixed top-[78px] sm:top-2.5 lg:top-3 inset-x-0 flex flex-col items-center gap-1 lg:gap-1.5"
+          className={`pointer-events-none fixed ${
+            forceLandscape ? "top-2.5" : "top-[78px] sm:top-2.5 lg:top-3"
+          } inset-x-0 flex flex-col items-center gap-1 lg:gap-1.5`}
         >
           <div className="hud-plate-strong px-2 py-1 lg:px-3.5 lg:py-1.5 flex items-center gap-2 lg:gap-3 border border-[#e3b459]/45">
             {hud.battleSubMode === "tdm" ? (
@@ -976,7 +984,9 @@ export function GameHud({
       {hud.phase === "playing" && hud.missileIncomingWarning && (
         <div
           data-missile-warning="true"
-          className="pointer-events-none fixed top-[188px] sm:top-[116px] lg:top-32 inset-x-0 flex justify-center px-2"
+          className={`pointer-events-none fixed ${
+            forceLandscape ? "top-[116px]" : "top-[188px] sm:top-[116px] lg:top-32"
+          } inset-x-0 flex justify-center px-2`}
         >
           <div className="px-3 lg:px-4 py-1 lg:py-1.5 bg-[#380b08]/92 border-2 border-[#ff3b2f] animate-pulse flex items-center gap-2 text-[#ffe5dc] font-extrabold text-[10px] lg:text-xs">
             <Zap className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ffd269]" />
@@ -994,7 +1004,9 @@ export function GameHud({
           <>
             <div
               data-aircraft-hud="true"
-              className="pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2"
+              className={`pointer-events-none fixed ${
+                forceLandscape ? "top-[78px]" : "top-[144px] sm:top-[78px] lg:top-20"
+              } inset-x-0 flex justify-center px-2`}
             >
               <div className="hud-plate-strong px-2 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]">
                 <div className="flex items-center gap-1 text-[#62f2ff] font-bold text-[11px] sm:text-xs">
@@ -1138,7 +1150,9 @@ export function GameHud({
       {hud.aircraftMode === "heli_pilot" && (
         <div
           data-heli-hud="true"
-          className="pointer-events-none fixed top-[144px] sm:top-[78px] lg:top-20 inset-x-0 flex justify-center px-2"
+          className={`pointer-events-none fixed ${
+            forceLandscape ? "top-[78px]" : "top-[144px] sm:top-[78px] lg:top-20"
+          } inset-x-0 flex justify-center px-2`}
         >
           <div className="hud-plate-strong px-2.5 lg:px-4 py-1 lg:py-1.5 flex flex-wrap items-center justify-center gap-2 lg:gap-4 border border-[#62f2ff]">
             <div className="flex items-center gap-1.5 text-[#62f2ff] font-bold text-xs">
@@ -1180,10 +1194,10 @@ export function GameHud({
           key={hud.hitBanner.id}
           className={`pointer-events-none fixed ${
             hud.aircraftMode === "pilot" || hud.aircraftMode === "heli_pilot"
-              ? "top-[188px] sm:top-[116px] lg:top-32"
+              ? forceLandscape ? "top-[116px]" : "top-[188px] sm:top-[116px] lg:top-32"
               : hud.mode === "battle"
-                ? "top-[146px] sm:top-[78px] lg:top-24"
-                : "top-[78px] sm:top-[68px] lg:top-16"
+                ? forceLandscape ? "top-[78px]" : "top-[146px] sm:top-[78px] lg:top-24"
+                : forceLandscape ? "top-[68px]" : "top-[78px] sm:top-[68px] lg:top-16"
           } inset-x-0 flex justify-center px-2`}
         >
           <div

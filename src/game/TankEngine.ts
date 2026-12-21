@@ -513,6 +513,7 @@ export class TankEngine {
   private isDraggingOrbit = false;
   private lastDragX = 0;
   private lastDragY = 0;
+  private forceLandscape = false;
   private smoothedCamPos = new THREE.Vector3(12, 6, 36);
   private smoothedCamLook = new THREE.Vector3(0, 1.8, 22);
   private camInit = false;
@@ -2763,6 +2764,14 @@ export class TankEngine {
     this.emitHud();
   }
 
+  public setForceLandscape(active: boolean): void {
+    this.forceLandscape = active;
+    this.handleResize();
+    window.setTimeout(() => {
+      if (!this.disposed) this.handleResize();
+    }, 60);
+  }
+
   private handleResize(): void {
     const w = Math.max(1, this.container.clientWidth);
     const h = Math.max(1, this.container.clientHeight);
@@ -2957,15 +2966,24 @@ export class TankEngine {
     if (e.pointerType !== "touch") {
       const rect = this.renderer.domElement.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      this.pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      this.pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      if (this.forceLandscape) {
+        const localX = e.clientY - rect.top;
+        const localY = rect.right - e.clientX;
+        this.pointerNdc.x = (localX / Math.max(1, rect.height)) * 2 - 1;
+        this.pointerNdc.y = -(localY / Math.max(1, rect.width)) * 2 + 1;
+      } else {
+        this.pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        this.pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      }
     }
 
     if (this.isDraggingOrbit) {
-      const dx = e.clientX - this.lastDragX;
-      const dy = e.clientY - this.lastDragY;
+      const rawDx = e.clientX - this.lastDragX;
+      const rawDy = e.clientY - this.lastDragY;
       this.lastDragX = e.clientX;
       this.lastDragY = e.clientY;
+      const dx = this.forceLandscape ? rawDy : rawDx;
+      const dy = this.forceLandscape ? -rawDx : rawDy;
       if (e.pointerType === "touch") {
         // Touch drag smoothly aims/steers the turret, reticle, commando, or aircraft
         if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
