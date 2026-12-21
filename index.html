@@ -22,20 +22,30 @@
       rel="stylesheet"
     />
   </head>
-  <body data-state="title">
+  <body data-state="title" style="margin:0;background:#1c1914;color:#f4ead6;">
     <div id="root"></div>
     <!-- FILE_REDIRECT_START -->
     <script>
-      if (window.location.protocol === "file:") {
-        window.location.replace("./play.html");
-      }
+      (function () {
+        var goStandalone = function () {
+          if (!/\/play\.html$/i.test(window.location.pathname)) {
+            window.location.replace("./play.html" + window.location.search + window.location.hash);
+          }
+        };
+        window.__IRONCLAD_FALLBACK__ = goStandalone;
+        var p = window.location.protocol;
+        var h = window.location.hostname;
+        if (p === "file:" || /\.github\.io$/i.test(h)) {
+          goStandalone();
+        }
+      })();
     </script>
     <noscript>
       <div style="font-family: Tahoma, sans-serif; padding: 24px; color: #f4ead6; background: #1c1914; text-align: center;">
-        برای اجرای آفلاین بازی، فایل <strong>play.html</strong> را باز کنید.
+        برای اجرای بازی، فایل <a href="./play.html" style="color: #e3b459;">play.html</a> را باز کنید.
       </div>
     </noscript>
     <!-- FILE_REDIRECT_END -->
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx" onerror="window.__IRONCLAD_FALLBACK__ && window.__IRONCLAD_FALLBACK__()"></script>
   </body>
 </html>
