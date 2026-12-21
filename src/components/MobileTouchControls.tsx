@@ -1,20 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  Bomb,
-  Crosshair,
-  Eye,
-  Flame,
-  Heart,
-  Rocket,
-  RotateCw,
-  Shield,
-  Wrench,
-  Zap,
-  ZoomIn,
-} from "lucide-react";
+import { Crosshair, Flame, RotateCw, Zap } from "lucide-react";
 import type { HudSnapshot } from "../game/types";
+import { RadialAbilityWheel } from "./CircularAbilityBar";
 
 interface MobileTouchControlsProps {
   hud: HudSnapshot;
@@ -24,6 +11,11 @@ interface MobileTouchControlsProps {
   onTriggerRepair: () => void;
   onToggleMg: (held: boolean) => void;
   onToggleZoom: () => void;
+  onCallArtillery: () => void;
+  onCallAirStrike: () => void;
+  onToggleShellCam: () => void;
+  onToggleSlowMo: () => void;
+  onToggleThermal: () => void;
   onFireGuidedMissile: () => void;
   onFireZ30Sam: () => void;
   onDeployFlares: () => void;
@@ -88,6 +80,11 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
   onTriggerRepair,
   onToggleMg,
   onToggleZoom,
+  onCallArtillery,
+  onCallAirStrike,
+  onToggleShellCam,
+  onToggleSlowMo,
+  onToggleThermal,
   onFireGuidedMissile,
   onFireZ30Sam,
   onDeployFlares,
@@ -188,10 +185,9 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
         : hud.playerClass === "infantry"
           ? "infantry"
           : "tank";
-  const isZ30 = mode === "tank" && hud.tankId === "z30";
 
-  const roundBtn =
-    "pointer-events-auto relative select-none touch-none active:scale-90 transition-transform w-12 h-12 sm:w-13 sm:h-13 rounded-full border bg-[#16130e]/85 flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold text-[#fbf3e2] shadow-[0_6px_16px_rgba(0,0,0,0.48)]";
+  const roundChip =
+    "pointer-events-auto relative select-none touch-none active:scale-90 transition-transform w-11 h-11 rounded-full border bg-[#16130e]/85 flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold text-[#fbf3e2] shadow-[0_6px_16px_rgba(0,0,0,0.48)]";
 
   return (
     <>
@@ -213,15 +209,15 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
 
       <div
         dir="ltr"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-3 pb-3 sm:px-5 sm:pb-4"
-        style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-2.5 pb-2.5 sm:px-5 sm:pb-4"
+        style={{ paddingBottom: "max(10px, env(safe-area-inset-bottom))" }}
       >
-        {/* Left Thumb: Multi-Touch Virtual Joystick + Circular Boost/Brake */}
+        {/* Left Thumb: Multi-Touch Virtual Joystick + Boost/Brake */}
         <div className="flex flex-col items-center gap-1.5">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              className={`${roundBtn} border-[#f2c15f]/65 w-11 h-11`}
+              className={`${roundChip} border-[#f2c15f]/65`}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 onVirtualKey("ShiftLeft", true);
@@ -238,7 +234,7 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
             {mode === "jet" && (
               <button
                 type="button"
-                className={`${roundBtn} border-[#62f2ff]/60 w-11 h-11`}
+                className={`${roundChip} border-[#62f2ff]/60`}
                 onPointerDown={(e) => {
                   e.stopPropagation();
                   onVirtualKey("ControlLeft", true);
@@ -259,240 +255,42 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
             onPointerUp={handleJoyUp}
             onPointerCancel={handleJoyUp}
             onLostPointerCapture={handleJoyUp}
-            className="pointer-events-auto touch-none relative w-28 h-28 sm:w-30 sm:h-30 rounded-full bg-[#16130e]/60 border-2 border-[#e3b459]/45 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+            className="pointer-events-auto touch-none relative w-26 h-26 sm:w-30 sm:h-30 rounded-full bg-[#16130e]/60 border-2 border-[#e3b459]/45 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
           >
-            <div className="w-12 h-12 rounded-full border border-[#e3b459]/25 pointer-events-none" />
+            <div className="w-11 h-11 rounded-full border border-[#e3b459]/25 pointer-events-none" />
             <div
               ref={knobRef}
-              className="absolute w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#e3b459]/75 border-2 border-[#fff4d8] shadow-[0_4px_12px_rgba(0,0,0,0.5)] pointer-events-none"
+              className="absolute w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#e3b459]/75 border-2 border-[#fff4d8] shadow-[0_4px_12px_rgba(0,0,0,0.5)] pointer-events-none"
             />
           </div>
         </div>
 
-        {/* Right Thumb: Circular Class-Aware Tactical Buttons + Big Round Fire Trigger */}
+        {/* Right Thumb: Single Unified Ability Circle + Big Round Fire Trigger */}
         <div className="flex items-end gap-2">
-          <div className="grid grid-cols-2 gap-1.5">
-            {mode === "jet" && (
-              <>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#62f2ff]/70 text-[#dcfbff] ${
-                    hud.aircraftLockState === "locked" ? "animate-pulse shadow-[0_0_16px_rgba(98,242,255,0.65)]" : ""
-                  }`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onFireGuidedMissile();
-                  }}
-                >
-                  <Rocket className="w-4 h-4 text-[#62f2ff]" />
-                  <span>{hud.aircraftMissilesLeft}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#f2c15f]/70 text-[#fff3cf] ${
-                    hud.missileIncomingWarning ? "animate-pulse" : ""
-                  }`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onDeployFlares();
-                  }}
-                >
-                  <Shield className="w-4 h-4 text-[#f2c15f]" />
-                  <span>{hud.aircraftFlaresLeft}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#ff8b52]/70 text-[#ffe6d6] col-span-2 justify-self-end`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onDropBomb();
-                  }}
-                >
-                  <Bomb className="w-4 h-4 text-[#ff8b52]" />
-                  <span>{hud.aircraftBombsLeft}</span>
-                </button>
-              </>
-            )}
-
-            {mode === "heli" && (
-              <>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#e3b459]/55`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onVirtualKey("KeyE", true);
-                  }}
-                  onPointerUp={(e) => {
-                    e.stopPropagation();
-                    onVirtualKey("KeyE", false);
-                  }}
-                  onPointerCancel={() => onVirtualKey("KeyE", false)}
-                >
-                  <ArrowUp className="w-4 h-4 text-[#e3b459]" />
-                  <span>بالا</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#e3b459]/55`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onVirtualKey("KeyQ", true);
-                  }}
-                  onPointerUp={(e) => {
-                    e.stopPropagation();
-                    onVirtualKey("KeyQ", false);
-                  }}
-                  onPointerCancel={() => onVirtualKey("KeyQ", false)}
-                >
-                  <ArrowDown className="w-4 h-4 text-[#e3b459]" />
-                  <span>پایین</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#62f2ff]/70 text-[#dcfbff]`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onFireHeliMissile();
-                  }}
-                >
-                  <Rocket className="w-4 h-4 text-[#62f2ff]" />
-                  <span>{hud.heliMissilesLeft}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#ff8b52]/70 text-[#ffe6d6]`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onFireHeliRocket();
-                  }}
-                >
-                  <Flame className="w-4 h-4 text-[#ff8b52]" />
-                  <span>{hud.heliRocketsLeft}</span>
-                </button>
-              </>
-            )}
-
-            {mode === "infantry" && (
-              <>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#ffd269]/65`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onSelectInfantryWeapon(hud.infantryWeapon === "rpg" ? "rifle" : "rpg");
-                  }}
-                >
-                  <Crosshair className="w-4 h-4 text-[#ffd269]" />
-                  <span>{hud.infantryWeapon === "rpg" ? "تفنگ" : "RPG"}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#62f2ff]/60`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onToggleAds();
-                  }}
-                >
-                  <Eye className="w-4 h-4 text-[#62f2ff]" />
-                  <span>زوم</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#ff8b52]/65`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onThrowGrenade();
-                  }}
-                >
-                  <Bomb className="w-4 h-4 text-[#ff8b52]" />
-                  <span>نارنجک</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#65e68b]/65`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onUseMedkit();
-                  }}
-                >
-                  <Heart className="w-4 h-4 text-[#65e68b]" />
-                  <span>درمان</span>
-                </button>
-              </>
-            )}
-
-            {mode === "tank" && (
-              <>
-                {isZ30 ? (
-                  <button
-                    type="button"
-                    data-mobile-z30-sam="true"
-                    className={`${roundBtn} border-[#62f2ff] text-[#dcfbff] ${
-                      hud.aircraftLockState === "locked" ? "animate-pulse shadow-[0_0_16px_rgba(98,242,255,0.75)]" : ""
-                    }`}
-                    onPointerDown={(e) => {
-                      e.stopPropagation();
-                      onFireZ30Sam();
-                    }}
-                  >
-                    <Rocket className="w-4 h-4 text-[#62f2ff]" />
-                    <span>SAM {hud.z30MissilesLeft}</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className={`${roundBtn} border-[#ffd269]/60`}
-                    onPointerDown={(e) => {
-                      e.stopPropagation();
-                      onToggleMg(true);
-                    }}
-                    onPointerUp={(e) => {
-                      e.stopPropagation();
-                      onToggleMg(false);
-                    }}
-                    onPointerCancel={() => onToggleMg(false)}
-                  >
-                    <Crosshair className="w-4 h-4 text-[#ffd269]" />
-                    <span>رگبار</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#e3b459]/65`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onToggleZoom();
-                  }}
-                >
-                  <ZoomIn className="w-4 h-4 text-[#e3b459]" />
-                  <span>زوم</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#62f2ff]/60`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onTriggerSmoke();
-                  }}
-                >
-                  <Shield className="w-4 h-4 text-[#62f2ff]" />
-                  <span>دود</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${roundBtn} border-[#65e68b]/60`}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onTriggerRepair();
-                  }}
-                >
-                  <Wrench className="w-4 h-4 text-[#65e68b]" />
-                  <span>تعمیر</span>
-                </button>
-              </>
-            )}
-          </div>
+          <RadialAbilityWheel
+            hud={hud}
+            compact={true}
+            onMgHold={onToggleMg}
+            onTriggerSmoke={onTriggerSmoke}
+            onTriggerRepair={onTriggerRepair}
+            onCallArtillery={onCallArtillery}
+            onCallAirStrike={onCallAirStrike}
+            onToggleZoom={onToggleZoom}
+            onToggleShellCam={onToggleShellCam}
+            onToggleSlowMo={onToggleSlowMo}
+            onToggleThermal={onToggleThermal}
+            onFireGuidedMissile={onFireGuidedMissile}
+            onFireZ30Sam={onFireZ30Sam}
+            onDeployFlares={onDeployFlares}
+            onDropBomb={onDropBomb}
+            onFireHeliMissile={onFireHeliMissile}
+            onFireHeliRocket={onFireHeliRocket}
+            onSelectInfantryWeapon={onSelectInfantryWeapon}
+            onThrowGrenade={onThrowGrenade}
+            onUseMedkit={onUseMedkit}
+            onToggleAds={onToggleAds}
+            onVirtualKey={onVirtualKey}
+          />
 
           <button
             type="button"
@@ -507,10 +305,10 @@ export const MobileTouchControls: React.FC<MobileTouchControlsProps> = ({
             }}
             onPointerCancel={() => onVirtualFireHeld(false)}
             onLostPointerCapture={() => onVirtualFireHeld(false)}
-            className="pointer-events-auto touch-none active:scale-95 transition-transform w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-[#e36434]/90 border-2 border-[#ffd8b0] shadow-[0_8px_24px_rgba(227,100,52,0.5)] flex flex-col items-center justify-center gap-0.5 text-[#fff6e5]"
+            className="pointer-events-auto touch-none active:scale-95 transition-transform w-18 h-18 sm:w-22 sm:h-22 rounded-full bg-[#e36434]/90 border-2 border-[#ffd8b0] shadow-[0_8px_24px_rgba(227,100,52,0.5)] flex flex-col items-center justify-center gap-0.5 text-[#fff6e5]"
           >
-            {mode === "tank" ? <Crosshair className="w-7 h-7" /> : <Flame className="w-7 h-7" />}
-            <span className="text-xs font-extrabold">آتش</span>
+            {mode === "tank" ? <Crosshair className="w-6 h-6 sm:w-7 sm:h-7" /> : <Flame className="w-6 h-6 sm:w-7 sm:h-7" />}
+            <span className="text-[11px] font-extrabold">آتش</span>
           </button>
         </div>
       </div>

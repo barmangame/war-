@@ -441,7 +441,7 @@ export class TankEngine {
   private gunnerZoom = 1; // 1 = standard 36°, 2 = high-mag 18°
   private shellCamEnabled = false;
   private slowMoEnabled = false;
-  private dockOpen = true;
+  private dockOpen = false;
   private lastImpactType: "none" | "ground" | "steel" | "prop" = "none";
   private hitBanner: HitFeedbackBanner | null = null;
   private hitBannerTimer = 0;

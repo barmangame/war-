@@ -1770,13 +1770,8 @@ export function GameHud({
         </div>
       </div>
 
-      {/* Collapsible Unified Bottom Control Dock (Desktop only, seated cleanly above CircularAbilityBar) */}
-      <div
-        className="hidden lg:flex fixed bottom-[76px] inset-x-0 flex-col items-center pointer-events-none dock-panel px-3"
-        style={{
-          transform: hud.dockOpen ? "translateY(0)" : "translateY(calc(100% - 26px))",
-        }}
-      >
+      {/* Collapsible Unified Bottom Control Dock (Desktop only, seated cleanly above the single radial ability circle) */}
+      <div className="hidden lg:flex fixed bottom-[190px] inset-x-0 flex-col items-center pointer-events-none dock-panel px-3">
         <div className="flex items-end gap-2">
           {/* War Thunder CAS Aircraft & Helicopter Streak Bar (Battle Mode) */}
           {hud.mode === "battle" && hud.dockOpen && (
@@ -1883,12 +1878,12 @@ export function GameHud({
             className="pointer-events-auto cursor-pointer hud-plate border-b-0 px-3.5 py-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#e3c992] hover:text-[#fff3d6]"
           >
             {hud.dockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-            <span>{hud.dockOpen ? "مخفی کردن" : "کنترل‌ها"}</span>
+            <span>{hud.dockOpen ? "مخفی کردن" : "ناوگان و مهمات"}</span>
           </button>
         </div>
 
         {/* Dedicated Dock Panel per Active Class */}
-        {hud.aircraftMode === "heli_pilot" ? (
+        {!hud.dockOpen ? null : hud.aircraftMode === "heli_pilot" ? (
           <div className="pointer-events-auto hud-plate-strong w-full max-w-[780px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 border border-[#62f2ff]/60">
             <div className="flex items-center gap-2">
               <button

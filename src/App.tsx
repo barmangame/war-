@@ -101,7 +101,7 @@ const INITIAL_HUD: HudSnapshot = {
   slowMoEnabled: false,
   thermalEnabled: false,
   muted: false,
-  dockOpen: true,
+  dockOpen: false,
   classSwitcherOpen: false,
   barrelHeat: 0,
   mgHeat: 0,
@@ -451,6 +451,11 @@ export default function App() {
         onTriggerRepair={() => engineRef.current?.triggerFieldRepair()}
         onToggleMg={(held) => engineRef.current?.setMgFiring(held)}
         onToggleZoom={() => engineRef.current?.cycleGunnerZoom()}
+        onCallArtillery={() => engineRef.current?.callArtilleryStrike()}
+        onCallAirStrike={() => engineRef.current?.callAiAirstrike()}
+        onToggleShellCam={() => engineRef.current?.toggleShellCam()}
+        onToggleSlowMo={() => engineRef.current?.toggleSlowMo()}
+        onToggleThermal={() => engineRef.current?.toggleThermal()}
         onFireGuidedMissile={() => engineRef.current?.fireGuidedMissile()}
         onFireZ30Sam={() => engineRef.current?.fireZ30SamMissile()}
         onDeployFlares={() => engineRef.current?.deployFlares()}
