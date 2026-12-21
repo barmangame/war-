@@ -35,12 +35,12 @@
           if (!root || root.children.length > 0) return;
           root.innerHTML =
             '<div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#1c1914;color:#f4ead6;">' +
-              '<div style="max-width:520px;width:100%;background:#14110c;border:1px solid #e3b459;padding:28px;border-radius:6px;line-height:1.9;text-align:right;box-shadow:0 16px 40px rgba(0,0,0,0.5);">' +
-                '<h1 style="margin:0 0 12px;font-size:20px;color:#e3b459;">فایل اجرایی بازی پیدا نشد</h1>' +
-                '<p style="margin:0 0 12px;font-size:14px;color:#e8dcc2;">روی گیت‌هاب فقط فایل <strong>index.html</strong> آپلود شده است. برای اجرای کامل بازی، یکی از این دو کار را انجام دهید:</p>' +
+              '<div style="max-width:540px;width:100%;background:#14110c;border:1px solid #e3b459;padding:28px;border-radius:6px;line-height:1.9;text-align:right;box-shadow:0 16px 40px rgba(0,0,0,0.5);">' +
+                '<h1 style="margin:0 0 12px;font-size:20px;color:#e3b459;">پروژه هنوز برای اجرا بیلد نشده است</h1>' +
+                '<p style="margin:0 0 12px;font-size:14px;color:#e8dcc2;">این بازی با Vite و TypeScript ساخته شده و GitHub Pages بدون بیلد نمی‌تواند فایل‌های سورس را اجرا کند.</p>' +
                 '<ol style="margin:0;padding-right:20px;font-size:14px;color:#fbf3e2;">' +
-                  '<li>فایل <strong>play.html</strong> را هم در کنار <strong>index.html</strong> روی گیت‌هاب آپلود کنید.</li>' +
-                  '<li>یا در تنظیمات ریپو ← <strong>Pages</strong> گزینه <strong>Source</strong> را روی <strong>GitHub Actions</strong> بگذارید تا بازی خودکار ساخته و منتشر شود.</li>' +
+                  '<li><strong>روی GitHub Pages:</strong> به <strong>Settings ← Pages</strong> بروید، گزینه <strong>Source</strong> را روی <strong>GitHub Actions</strong> بگذارید تا ورک‌فلوی آماده بازی را خودکار بسازد و منتشر کند.</li>' +
+                  '<li><strong>اجرای مستقیم روی کامپیوتر:</strong> در پوشه پروژه دستورهای <code dir="ltr">npm install</code> و سپس <code dir="ltr">npm run build</code> را بزنید و فایل <strong>dist/index.html</strong> را باز کنید.</li>' +
                 '</ol>' +
               '</div>' +
             '</div>';
