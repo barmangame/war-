@@ -1,0 +1,6 @@
+{
+  "name": "آهنین M-74 — 3D Tank Proving Ground",
+  "description": "High-detail 3D main battle tank proving ground with independent turret aiming, ballistic projectiles, discarding sabot petals, procedural foley audio, and AI soundtrack generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
