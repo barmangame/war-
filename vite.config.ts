@@ -72,7 +72,7 @@ function standaloneSingleFilePlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/war-/',
     plugins: [
       react(),
       tailwindcss(),
