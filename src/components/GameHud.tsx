@@ -92,6 +92,7 @@ interface GameHudProps {
   onSelectJet: (id: JetId) => void;
   onSelectBattleSubMode: (sub: BattleSubMode) => void;
   onSelectAmmo: (ammo: AmmoType) => void;
+  onCycleAmmo?: () => void;
   onSelectCamera: (mode: CameraMode) => void;
   onToggleZoom: () => void;
   onToggleShellCam: () => void;
@@ -142,6 +143,7 @@ export function GameHud({
   onSelectJet,
   onSelectBattleSubMode,
   onSelectAmmo,
+  onCycleAmmo,
   onSelectCamera,
   onToggleZoom,
   onToggleShellCam,
@@ -1382,18 +1384,39 @@ export function GameHud({
           )}
         </div>
 
-        {/* Compact Mobile/Tablet HP Bar (shown when bottom-left desktop armor panel is hidden) */}
-        <div className="flex lg:hidden hud-plate px-2 py-0.5 items-center gap-1.5 min-w-[122px]">
-          <span className="text-[9px] text-[#d4b882] font-bold">زره</span>
-          <div className="h-1.5 flex-1 bg-[#241f18] overflow-hidden border border-[#5c4f37]/50">
-            <div
-              className="h-full transition-all duration-150"
-              style={{ width: `${hpRatio * 100}%`, backgroundColor: hpColor }}
-            />
+        {/* Compact Mobile/Tablet HP Bar + Tap-to-Cycle Tank Ammo */}
+        <div className="flex lg:hidden items-center gap-1">
+          {hud.playerClass === "tank" && hud.aircraftMode === "none" && onCycleAmmo && (
+            <button
+              type="button"
+              data-mobile-cycle-ammo="true"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onCycleAmmo();
+              }}
+              className="pointer-events-auto cursor-pointer hud-plate px-2 py-0.5 flex items-center gap-1 active:scale-95 transition-transform border border-[#e3b459]/60"
+            >
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: `#${activeAmmo.tracerColor.toString(16).padStart(6, "0")}` }}
+              />
+              <span className="font-tactical text-[10px] font-extrabold text-[#fff4d8]" dir="ltr">
+                {activeAmmo.code}
+              </span>
+            </button>
+          )}
+          <div className="hud-plate px-2 py-0.5 flex items-center gap-1.5 min-w-[116px]">
+            <span className="text-[9px] text-[#d4b882] font-bold">زره</span>
+            <div className="h-1.5 flex-1 bg-[#241f18] overflow-hidden border border-[#5c4f37]/50">
+              <div
+                className="h-full transition-all duration-150"
+                style={{ width: `${hpRatio * 100}%`, backgroundColor: hpColor }}
+              />
+            </div>
+            <span className="font-tactical text-[10px] font-bold tabular-nums text-[#fbf3e2]" dir="ltr">
+              {hud.activeHp}
+            </span>
           </div>
-          <span className="font-tactical text-[10px] font-bold tabular-nums text-[#fbf3e2]" dir="ltr">
-            {hud.activeHp}
-          </span>
         </div>
       </div>
 
@@ -1459,7 +1482,7 @@ export function GameHud({
       {hud.classSwitcherOpen && hud.phase === "playing" && (
         <div
           data-class-switcher-drawer="true"
-          className="pointer-events-auto fixed top-16 left-4 z-50 bg-[#14110c] border border-[#e3b459] shadow-[0_12px_32px_rgba(0,0,0,0.65)] p-3.5 w-[310px] flex flex-col gap-3"
+          className="pointer-events-auto fixed top-14 left-3 z-50 bg-[#14110c]/96 border border-[#e3b459] shadow-[0_12px_32px_rgba(0,0,0,0.65)] p-3 w-[300px] max-w-[calc(100%-24px)] max-h-[calc(100%-68px)] overflow-y-auto flex flex-col gap-2.5"
         >
           <div className="flex items-center justify-between border-b border-[#5c4f37]/60 pb-2">
             <span className="text-sm font-extrabold text-[#fbf3e2]">تغییر سریع نیرو و جنگنده</span>

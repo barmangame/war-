@@ -3,6 +3,7 @@ import { RotateCw } from "lucide-react";
 import { CircularAbilityBar } from "./components/CircularAbilityBar";
 import { GameHud, MAX_ENEMY_MARKERS, type MinimapDomRefs } from "./components/GameHud";
 import { MobileTouchControls } from "./components/MobileTouchControls";
+import { SplashIntro } from "./components/SplashIntro";
 import { JET_SPECS } from "./game/airCombat";
 import { CAPTURE_ZONES, PLAYABLE_RADIUS } from "./game/terrainMath";
 import { TankEngine } from "./game/TankEngine";
@@ -146,6 +147,7 @@ export default function App() {
     aircraft: null,
   });
   const [hud, setHud] = useState<HudSnapshot>(INITIAL_HUD);
+  const [showSplash, setShowSplash] = useState(true);
   const [forceLandscape, setForceLandscape] = useState(false);
   const [isPortraitMobile, setIsPortraitMobile] = useState(false);
   const rotateTimerRef = useRef<number | null>(null);
@@ -512,6 +514,7 @@ export default function App() {
         onSelectJet={(id) => engineRef.current?.selectJet(id)}
         onSelectBattleSubMode={(sub) => engineRef.current?.setBattleSubMode(sub)}
         onSelectAmmo={(a) => engineRef.current?.selectAmmo(a)}
+        onCycleAmmo={() => engineRef.current?.cycleAmmo()}
         onSelectCamera={(m) => engineRef.current?.setCameraMode(m)}
         onToggleZoom={() => engineRef.current?.cycleGunnerZoom()}
         onToggleShellCam={() => engineRef.current?.toggleShellCam()}
@@ -583,6 +586,7 @@ export default function App() {
         onUseMedkit={() => engineRef.current?.useCommandoMedkit()}
         onToggleAds={() => engineRef.current?.toggleCommandoAds()}
       />
+      {showSplash && <SplashIntro onFinish={() => setShowSplash(false)} />}
     </main>
   );
 }

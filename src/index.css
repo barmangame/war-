@@ -49,3 +49,54 @@
 .dock-panel {
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
 }
+
+@keyframes bnb-letter-rise {
+  0% {
+    transform: translate3d(0, 125%, 0) scale(0.9);
+    opacity: 0;
+  }
+  70% {
+    transform: translate3d(0, -6%, 0) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bnb-letter-drop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(0, -8%, 0) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 130%, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.bnb-letter-enter {
+  opacity: 0;
+  transform: translate3d(0, 125%, 0);
+  animation: bnb-letter-rise 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bnb-letter-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  animation: bnb-letter-drop 460ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bnb-letter-enter,
+  .bnb-letter-exit {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}

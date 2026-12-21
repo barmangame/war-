@@ -420,10 +420,10 @@ export const RadialAbilityWheel: React.FC<CircularAbilityBarProps> = ({
     }
   }
 
-  const size = compact ? 138 : 176;
+  const size = compact ? 146 : 176;
   const center = size / 2;
-  const outerR = compact ? 64 : 83;
-  const innerR = compact ? 22 : 28;
+  const outerR = compact ? 68 : 83;
+  const innerR = compact ? 23 : 28;
   const midR = (innerR + outerR) / 2;
   const gap = 0.045;
   const count = slices.length;
@@ -436,7 +436,7 @@ export const RadialAbilityWheel: React.FC<CircularAbilityBarProps> = ({
   return (
     <div
       data-unified-ability-circle={compact ? "mobile" : "desktop"}
-      className="relative flex flex-col items-center select-none pointer-events-auto"
+      className="relative flex flex-col items-center select-none touch-none pointer-events-auto"
       style={{ width: size, height: size }}
     >
       {/* Floating Hover Tooltip */}
@@ -478,6 +478,9 @@ export const RadialAbilityWheel: React.FC<CircularAbilityBarProps> = ({
                 onPointerDown={(e) => {
                   e.stopPropagation();
                   if (s.disabled) return;
+                  if (compact) {
+                    try { navigator.vibrate?.(12); } catch { /* ignore */ }
+                  }
                   if (s.onHold) s.onHold(true);
                   else if (compact && s.onClick) s.onClick();
                 }}

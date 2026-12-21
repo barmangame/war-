@@ -513,6 +513,12 @@ export class TankEngine {
   private isDraggingOrbit = false;
   private lastDragX = 0;
   private lastDragY = 0;
+  private touchAimPointerId: number | null = null;
+  private lastTouchAimX = 0;
+  private lastTouchAimY = 0;
+  private lastCanvasTapMs = 0;
+  private lastCanvasTapX = 0;
+  private lastCanvasTapY = 0;
   private forceLandscape = false;
   private smoothedCamPos = new THREE.Vector3(12, 6, 36);
   private smoothedCamLook = new THREE.Vector3(0, 1.8, 22);
@@ -2012,12 +2018,28 @@ export class TankEngine {
     this.hitBannerTimer = duration;
   }
 
+  private vibrate(pattern: number | number[]): void {
+    if (!this.isMobileDevice) return;
+    try {
+      navigator.vibrate?.(pattern);
+    } catch {
+      // Ignore blocked vibration in restricted browsers/WebViews
+    }
+  }
+
   public selectAmmo(ammo: AmmoType): void {
     if (this.ammo === ammo) return;
     this.ammo = ammo;
     const spec = this.getEffectiveAmmoSpec(ammo);
     this.activeUnit.reloadTimer = Math.max(this.activeUnit.reloadTimer, spec.reloadTime * 0.45);
+    this.vibrate(10);
     this.emitHud();
+  }
+
+  public cycleAmmo(): void {
+    const idx = AMMO_ORDER.indexOf(this.ammo);
+    const next = AMMO_ORDER[(idx + 1) % AMMO_ORDER.length];
+    this.selectAmmo(next);
   }
 
   public setCameraMode(mode: CameraMode): void {
@@ -2734,6 +2756,9 @@ export class TankEngine {
     this.trauma = Math.min(1, this.trauma + Math.min(1.0, spec.camTrauma * (u.spec.isAutocannon ? 0.22 : 0.75 + u.spec.cannonBoomMult * 0.25)));
     if (!u.spec.isAutocannon) {
       this.hitstopTimer = spec.id === "he" || u.spec.cannonBoomMult > 1.2 ? 0.045 : 0.025;
+      this.vibrate(spec.id === "he" ? [28, 12, 18] : 22);
+    } else {
+      this.vibrate(8);
     }
 
     // Trigger muzzle flash, shock ring, dust wave, smoke, sparks & 3D projectile!
@@ -2916,6 +2941,7 @@ export class TankEngine {
     this.keysHeld.clear();
     this.pointerDown = false;
     this.isDraggingOrbit = false;
+    this.touchAimPointerId = null;
   };
 
   public setVirtualKey(code: string, pressed: boolean): void {
@@ -2977,6 +3003,32 @@ export class TankEngine {
       }
     }
 
+    if (e.pointerType === "touch") {
+      if (e.pointerId !== this.touchAimPointerId) return;
+      const rawDx = e.clientX - this.lastTouchAimX;
+      const rawDy = e.clientY - this.lastTouchAimY;
+      this.lastTouchAimX = e.clientX;
+      this.lastTouchAimY = e.clientY;
+      const dx = this.forceLandscape ? rawDy : rawDx;
+      const dy = this.forceLandscape ? -rawDx : rawDy;
+      const speed = Math.hypot(dx, dy);
+      // Precision curve: steady fine micro-aim, fast turret whip on swipes
+      const gain = 0.85 + Math.min(0.85, speed * 0.045);
+      if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
+        this.commandoAimYaw = wrapAngle(this.commandoAimYaw - dx * 0.0072 * gain);
+        this.commandoAimPitch = THREE.MathUtils.clamp(this.commandoAimPitch - dy * 0.005 * gain, -0.55, 0.62);
+      } else if (this.cameraMode === "orbit" && this.aircraftMode === "none") {
+        this.orbitYaw -= dx * 0.0075 * gain;
+        this.orbitPitch = THREE.MathUtils.clamp(this.orbitPitch + dy * 0.0065 * gain, 0.06, 0.85);
+      } else {
+        const effW = Math.max(1, viewW);
+        const effH = Math.max(1, viewH);
+        this.pointerNdc.x = THREE.MathUtils.clamp(this.pointerNdc.x + (dx / effW) * 2.15 * gain, -0.92, 0.92);
+        this.pointerNdc.y = THREE.MathUtils.clamp(this.pointerNdc.y - (dy / effH) * 2.15 * gain, -0.78, 0.78);
+      }
+      return;
+    }
+
     if (this.isDraggingOrbit) {
       const rawDx = e.clientX - this.lastDragX;
       const rawDy = e.clientY - this.lastDragY;
@@ -2984,20 +3036,6 @@ export class TankEngine {
       this.lastDragY = e.clientY;
       const dx = this.forceLandscape ? rawDy : rawDx;
       const dy = this.forceLandscape ? -rawDx : rawDy;
-      if (e.pointerType === "touch") {
-        // Touch drag smoothly aims/steers the turret, reticle, commando, or aircraft
-        if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
-          this.commandoAimYaw = wrapAngle(this.commandoAimYaw - dx * 0.008);
-          this.commandoAimPitch = THREE.MathUtils.clamp(this.commandoAimPitch - dy * 0.0055, -0.55, 0.62);
-        } else if (this.cameraMode === "orbit" && this.aircraftMode === "none") {
-          this.orbitYaw -= dx * 0.008;
-          this.orbitPitch = THREE.MathUtils.clamp(this.orbitPitch + dy * 0.007, 0.06, 0.85);
-        } else {
-          this.pointerNdc.x = THREE.MathUtils.clamp(this.pointerNdc.x + (dx / viewW) * 2.2, -0.92, 0.92);
-          this.pointerNdc.y = THREE.MathUtils.clamp(this.pointerNdc.y - (dy / viewH) * 2.2, -0.78, 0.78);
-        }
-        return;
-      }
       if (this.cameraMode === "orbit") {
         this.orbitYaw -= dx * 0.007;
         this.orbitPitch = THREE.MathUtils.clamp(this.orbitPitch + dy * 0.006, 0.06, 0.85);
@@ -3016,11 +3054,30 @@ export class TankEngine {
     this.audio.unlock();
     if (this.phase !== "playing") return;
 
-    // On phones/tablets, dragging on the canvas aims smoothly without accidental firing
+    // Independent multi-touch aiming + double-tap zoom (never interrupted by joystick/fire fingers!)
     if (e.pointerType === "touch") {
-      this.isDraggingOrbit = true;
-      this.lastDragX = e.clientX;
-      this.lastDragY = e.clientY;
+      const now = performance.now();
+      const dist = Math.hypot(e.clientX - this.lastCanvasTapX, e.clientY - this.lastCanvasTapY);
+      if (now - this.lastCanvasTapMs < 280 && dist < 44) {
+        this.lastCanvasTapMs = 0;
+        if (this.selectedClass === "tank" && this.aircraftMode === "none") {
+          this.cycleGunnerZoom();
+          this.vibrate(14);
+        } else if (this.selectedClass === "infantry" && this.aircraftMode === "none") {
+          this.toggleCommandoAds();
+          this.vibrate(14);
+        }
+      } else {
+        this.lastCanvasTapMs = now;
+        this.lastCanvasTapX = e.clientX;
+        this.lastCanvasTapY = e.clientY;
+      }
+
+      if (this.touchAimPointerId === null) {
+        this.touchAimPointerId = e.pointerId;
+        this.lastTouchAimX = e.clientX;
+        this.lastTouchAimY = e.clientY;
+      }
       return;
     }
 
@@ -3061,9 +3118,13 @@ export class TankEngine {
   };
 
   private onPointerUp = (e: PointerEvent) => {
-    if (e.pointerType !== "touch") {
-      this.pointerDown = false;
+    if (e.pointerType === "touch") {
+      if (e.pointerId === this.touchAimPointerId) {
+        this.touchAimPointerId = null;
+      }
+      return;
     }
+    this.pointerDown = false;
     if (e.button === 2) {
       const wasQuickClick =
         this.rmbZoomHeld &&
@@ -3092,7 +3153,7 @@ export class TankEngine {
       }
     }
     this.isDraggingOrbit = false;
-    if (this.commandoAds && this.selectedClass === "infantry" && e.pointerType !== "touch") {
+    if (this.commandoAds && this.selectedClass === "infantry") {
       this.commandoAds = false;
       this.emitHud();
     }
@@ -3118,6 +3179,7 @@ export class TankEngine {
     window.addEventListener("pointermove", this.onPointerMove);
     this.renderer.domElement.addEventListener("pointerdown", this.onPointerDown);
     window.addEventListener("pointerup", this.onPointerUp);
+    window.addEventListener("pointercancel", this.onPointerUp);
     this.renderer.domElement.addEventListener("contextmenu", this.onContextMenu);
     this.renderer.domElement.addEventListener("wheel", this.onWheel, { passive: true });
   }
@@ -3130,6 +3192,7 @@ export class TankEngine {
     window.removeEventListener("pointermove", this.onPointerMove);
     this.renderer.domElement.removeEventListener("pointerdown", this.onPointerDown);
     window.removeEventListener("pointerup", this.onPointerUp);
+    window.removeEventListener("pointercancel", this.onPointerUp);
     this.renderer.domElement.removeEventListener("contextmenu", this.onContextMenu);
     this.renderer.domElement.removeEventListener("wheel", this.onWheel);
   }
